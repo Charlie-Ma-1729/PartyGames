@@ -218,3 +218,13 @@ test('有人離開剩不到 4 人：直接結束', async () => {
   room._remove(players[3].id);
   assert.equal(game.phase, 'final');
 });
+
+test('房主可以跳過討論直接投票；其他人不行', async () => {
+  const ctx = await play(4);
+  await drawAll(ctx);
+  assert.equal(ctx.room.game.phase, 'discuss');
+  G(ctx.room, ctx.conns[1], { t: 'skipdiscuss' });
+  assert.equal(ctx.room.game.phase, 'discuss', '非房主無效');
+  G(ctx.room, ctx.conns[0], { t: 'skipdiscuss' });
+  assert.equal(ctx.room.game.phase, 'vote');
+});

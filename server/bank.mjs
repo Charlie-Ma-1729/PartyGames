@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CATEGORIES, SONG_CATS, choiceOf } from '../js/questions.js';
 import { applyToBank } from './songstats.mjs';
+import { getOverride } from './overrides.mjs';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export { CATEGORIES };
@@ -97,6 +98,12 @@ export function loadBank() {
       byId.set(q.id, { q, cat: c.id });
       const a = q.answer || {};
       index.push({ q, cat: c.id, hay: norm([a.title, a.artist, a.artistEn, a.work].filter(Boolean).join(' ')) });
+    }
+  }
+  for (const list of Object.values(nb)) {
+    for (const q of list) { // 後台手動調整的難度（優先於動態統計）
+      const ov = getOverride(`song:${q.id}`);
+      if (ov) { if (q.baseDifficulty === undefined) q.baseDifficulty = q.difficulty ?? 1; q.difficulty = ov.difficulty; q.pinned = true; }
     }
   }
   applyToBank(nb); // 把累積的玩家統計（動態難度）套回重新載入的題目

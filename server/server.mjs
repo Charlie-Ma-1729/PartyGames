@@ -12,6 +12,8 @@ import { loadStats, saveStats, applyToBank } from './songstats.mjs';
 import { Room } from './room.mjs';
 import { parseMsg, normCode, randomCode, cleanNick } from './protocol.mjs';
 import { handleDubbingHttp, cleanupOld } from './media.mjs';
+import { handleClipsHttp } from './clips.mjs';
+import { handleAdminHttp } from './admin.mjs';
 
 const PORT = Number(process.env.PORT || 6713);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -33,7 +35,7 @@ export const rooms = new Map();
 // ===== 靜態檔（只開放白名單路徑）=====
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8' };
 const ALLOW_PATH = [
-  /^\/$/, /^\/index\.html$/, /^\/css\/[\w.-]+\.css$/, /^\/js\/(?:[\w-]+\/)*[\w.-]+\.js$/, /^\/data\/(?:anime|song|tw|en|vocaloid|ost|movie)\.json$/, /^\/preview\.html$/,
+  /^\/$/, /^\/index\.html$/, /^\/css\/[\w.-]+\.css$/, /^\/js\/(?:[\w-]+\/)*[\w.-]+\.js$/, /^\/data\/(?:anime|song|tw|en|vocaloid|ost|movie)\.json$/, /^\/preview\.html$/, /^\/admin\.html$/,
 ];
 const fileCache = new Map(); // path → {mtime, raw, gz}
 
@@ -49,7 +51,8 @@ function serveStatic(req, res) {
     return;
   }
   if (p === '/api/config') { res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }).end(JSON.stringify({ needPassword: !!CREATE_PASSWORD })); return; }
-  if ((p.startsWith('/api/') || p.startsWith('/media/')) && handleDubbingHttp(req, res, url, rooms)) return;
+  if (p === '/admin' || p === '/admin/') p = '/admin.html'; // 隱藏後台入口（沒有任何頁面連到這裡）
+  if ((p.startsWith('/api/') || p.startsWith('/media/')) && (handleAdminHttp(req, res, url) || handleClipsHttp(req, res, url, rooms) || handleDubbingHttp(req, res, url, rooms))) return;
   if (!ALLOW_PATH.some((re) => re.test(p))) { res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' }).end('Not found'); return; }
   if (p === '/') p = '/index.html';
   const file = path.join(ROOT, p);

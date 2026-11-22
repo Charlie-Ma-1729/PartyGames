@@ -15,7 +15,7 @@ const SETTINGS_HTML = `
   <h2>盲畫指揮規則 <span id="bp-lockhint" class="note"></span></h2>
   <div class="grid">
     <label>輪幾輪（每輪每人當一次指揮者）<select id="bp-rounds"><option value="1">1 輪</option><option value="2">2 輪</option><option value="3">3 輪</option></select></label>
-    <label>圖片難度<select id="bp-level"><option value="easy">簡單（簡化剪影）</option><option value="normal">普通（角色圖）</option><option value="hard">困難（作品海報）</option><option value="mixed">全部混合</option></select></label>
+    <label>圖片難度<select id="bp-level"><option value="icons">簡單卡通（海綿寶寶、凱蒂貓…）</option><option value="easy">簡化剪影（動漫角色）</option><option value="normal">普通（角色圖）</option><option value="hard">困難（作品海報）</option><option value="mixed">全部混合</option></select></label>
     <label>畫家游標<select id="bp-cursor"><option value="show">簡單：看得到游標</option><option value="hide">困難：連游標也看不到</option></select></label>
     <label>作畫時間<select id="bp-paint">${[60, 90, 120, 150].map((n) => `<option value="${n}">${n} 秒</option>`).join('')}</select></label>
     <label>指揮者先看圖<select id="bp-peek">${[5, 10, 15, 20].map((n) => `<option value="${n}">${n} 秒</option>`).join('')}</select></label>
@@ -127,7 +127,7 @@ function fillSettings(s, ctx) {
   $('bp-peek').value = String(s.peekSec);
   for (const id of ['bp-rounds', 'bp-level', 'bp-cursor', 'bp-paint', 'bp-peek']) $(id).disabled = !ctx.host;
   const im = (ctx.info && ctx.info.images) || { total: 0 };
-  $('bp-imginfo').textContent = im.total ? `圖庫共 ${im.total} 張（簡單 ${im.easy}／普通 ${im.normal}／困難 ${im.hard}）` : '⚠ 圖庫是空的：請在伺服器執行 node scripts/fetch-images.mjs';
+  $('bp-imginfo').textContent = im.total ? `圖庫共 ${im.total} 張（簡單卡通 ${im.icons}／簡化 ${im.easy}／普通 ${im.normal}／困難 ${im.hard}）` : '⚠ 圖庫是空的：請在伺服器執行 node scripts/fetch-images.mjs';
 }
 const readSettings = () => ({ rounds: Number($('bp-rounds').value), level: $('bp-level').value, cursor: $('bp-cursor').value, paintSec: Number($('bp-paint').value), peekSec: Number($('bp-peek').value) });
 

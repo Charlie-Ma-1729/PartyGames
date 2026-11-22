@@ -7,7 +7,7 @@
 // 題目只傳給真畫家（sendTo + snapshot 重連補發），假畫家的連線拿不到題目；題庫沿用合力塗鴉（data/draw.json）。
 import { MAX_PLAYERS, num, oneOf, shuffle } from '../protocol.mjs';
 import { GameBase } from './base.mjs';
-import { CoopDrawGame, bank } from './coopdraw.mjs';
+import { CoopDrawGame, CONCRETE, CONCRETE_CATS, bank } from './coopdraw.mjs';
 import { matches } from '../fuzzy.mjs';
 import { Ballot, isMajority } from './votes.mjs';
 import { PALETTE, newStroke, sanitizeBatch, logOp } from '../../js/games/common/strokes.js';
@@ -18,7 +18,7 @@ const MAX_OPS = 1500;
 
 export const SCORE = { catch: 2, guessRight: 2, escape: 3 };
 const LEVELS = { easy: ['easy'], all: ['easy', 'medium'], hard: ['medium', 'hard'], any: ['easy', 'medium', 'hard'] };
-const DEFAULTS = { category: ALL, difficulty: 'all', rounds: 0, drawSec: 15, laps: 2, discussSec: 90 };
+const DEFAULTS = { category: CONCRETE, difficulty: 'easy', rounds: 0, drawSec: 15, laps: 2, discussSec: 90 };
 
 /** 計分（純函式）：caught = 假畫家被抓到；guessed = 假畫家猜中題目。回傳 id → 分數增減 */
 export function scoreRound({ faker, players, caught, guessed }) {
@@ -46,7 +46,7 @@ export class FakeArtistGame extends GameBase {
     const s = input && typeof input === 'object' ? input : {};
     const cat = s.category ?? prev.category;
     return {
-      category: cat === ALL || bank[cat] ? cat : prev.category,
+      category: cat === ALL || cat === CONCRETE || bank[cat] ? cat : prev.category,
       difficulty: oneOf(s.difficulty ?? prev.difficulty, Object.keys(LEVELS), prev.difficulty),
       rounds: num(s.rounds ?? prev.rounds, 0, 8, prev.rounds), // 0 = 每人當一次假畫家
       drawSec: num(s.drawSec ?? prev.drawSec, 8, 30, prev.drawSec),
@@ -74,7 +74,7 @@ export class FakeArtistGame extends GameBase {
   poolWords() {
     const s = this.settings;
     const lv = LEVELS[s.difficulty] || LEVELS.all;
-    const cats = s.category === ALL ? Object.entries(bank) : [[s.category, bank[s.category] || []]];
+    const cats = s.category === ALL ? Object.entries(bank) : s.category === CONCRETE ? CONCRETE_CATS.map((c) => [c, bank[c] || []]) : [[s.category, bank[s.category] || []]];
     const seen = new Set();
     const out = [];
     for (const [cat, list] of cats) for (const w of list) if (lv.includes(w.lvl) && !seen.has(w.word)) { seen.add(w.word); out.push({ ...w, cat }); }
@@ -344,6 +344,7 @@ export class FakeArtistGame extends GameBase {
       case 'ops': this._onOps(p, msg); break;
       case 'up': if (this.phase === 'draw' && this.round && p.id === this.round.drawer) this._nextTurn(); break;
       case 'ready': this._ready(p); break;
+      case 'skipdiscuss': if (host && this.phase === 'discuss') this._vote(); break; // 房主直接結束討論、進入投票
       case 'vote': this._onVote(p, msg); break;
       case 'guess': this._onGuess(p, msg); break;
       case 'sync': if (this.round) this.send(conn, { t: 'canvas', idx: this.round.idx, ops: this.round.ops }); break;

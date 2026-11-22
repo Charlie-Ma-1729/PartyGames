@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>資源庫後台</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="adm">
+  <main id="a-login" class="a-login">
+    <h1>🔐 資源庫後台</h1>
+    <form id="a-form" autocomplete="off">
+      <input id="a-pw" type="password" placeholder="密碼" autofocus>
+      <button class="primary" type="submit">登入</button>
+    </form>
+    <p id="a-err" class="a-err"></p>
+  </main>
+
+  <div id="a-app" class="a-app hidden">
+    <header class="a-top">
+      <h1>📚 資源庫總覽</h1>
+      <div class="a-top-r">
+        <button id="a-comments-btn" class="ghost" type="button">💬 留言總覽 <b id="a-open-n">0</b></button>
+        <button id="a-logout" class="ghost" type="button">登出</button>
+      </div>
+    </header>
+    <nav id="a-tabs" class="a-tabs"></nav>
+    <p id="a-note" class="a-note"></p>
+    <section class="a-bar">
+      <input id="a-q" type="search" placeholder="搜尋標題／分類／編號…">
+      <select id="a-cat" class="f"></select>
+      <select id="a-diff" class="f">
+        <option value="">全部難度</option><option value="1">難度 1 簡單</option><option value="2">難度 2 普通</option><option value="3">難度 3 困難</option>
+        <option value="pinned">只看手動調整過</option><option value="commented">只看有留言的</option>
+      </select>
+      <select id="a-sort" class="f"></select>
+      <button id="a-dir" class="ghost" type="button" title="升冪／降冪">↑</button>
+      <span id="a-count" class="a-count"></span>
+    </section>
+    <div class="a-tablewrap"><table id="a-table"><thead></thead><tbody></tbody></table></div>
+    <div class="a-pager"><button id="a-prev" class="ghost" type="button">‹ 上一頁</button><span id="a-page"></span><button id="a-next" class="ghost" type="button">下一頁 ›</button></div>
+  </div>
+
+  <aside id="a-player" class="a-player hidden"><button id="a-player-x" class="ghost" type="button">✕</button><iframe id="a-yt" allow="autoplay; encrypted-media" allowfullscreen></iframe></aside>
+
+  <div id="a-modal" class="a-modal hidden"><div class="a-card">
+    <header><h2 id="a-modal-title"></h2><button id="a-modal-x" class="ghost" type="button">✕</button></header>
+    <div id="a-modal-body"></div>
+  </div></div>
+
+  <script type="module" src="js/admin/main.js"></script>
+</body>
+</html>

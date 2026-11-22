@@ -74,7 +74,7 @@ export function createExplorer({ root, countEl, onChange, onPreview }) {
   }
 
   function changed() {
-    countEl.textContent = String(selected.size);
+    if (countEl) countEl.textContent = String(selected.size);
     render();
     onChange();
   }
@@ -86,7 +86,7 @@ export function createExplorer({ root, countEl, onChange, onPreview }) {
       const sig = paths.join('|');
       const same = sig === [...selected].join('|') && canEdit === editable;
       selected = new Set(paths); editable = canEdit;
-      countEl.textContent = String(selected.size);
+      if (countEl) countEl.textContent = String(selected.size);
       if (!same) render();
     },
     async load() {

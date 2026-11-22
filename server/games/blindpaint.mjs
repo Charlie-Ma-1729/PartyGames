@@ -13,7 +13,7 @@ import { newStroke, sanitizeBatch, logOp } from '../../js/games/common/strokes.j
 
 const MAX_OPS = 2500;
 export const PENALTY = 1;
-const DEFAULTS = { rounds: 1, level: 'mixed', cursor: 'show', paintSec: 90, peekSec: 10 };
+const DEFAULTS = { rounds: 1, level: 'icons', cursor: 'show', paintSec: 90, peekSec: 10 };
 
 const r2 = (n) => Math.round(n * 100) / 100;
 /** 計分（純函式）：avg = 平均星數（沒人評分 = null）；penalized = 被過半檢舉。回傳 { conductor, painter } */

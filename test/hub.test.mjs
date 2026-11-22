@@ -50,7 +50,7 @@ test('joined 帶遊戲清單；房主選遊戲、改設定，其他人不能', (
   assert.equal(conns[1].last('hub').gameId, 'headsup');
   room.handle(conns[0], { t: 'settings', settings: { duration: 9999, rounds: 2, category: '不存在' } });
   const s = conns[1].last('hub').settings;
-  assert.equal(s.duration, 180, '夾限');
+  assert.equal(s.duration, 300, '夾限（最長 5 分鐘）');
   assert.equal(s.rounds, 2);
   assert.equal(s.category, '__pick__', '不存在的分類被擋掉（維持預設：每輪自選）');
   // 各遊戲的設定各存各的
@@ -169,7 +169,9 @@ test('你說我猜：只有出題者拿得到題目；答對／跳過換下一�
   G(room, host, { t: 'skip' });
   const te = host.last('turnEnd');
   assert.equal(te.correct, 2); assert.equal(te.passed, 1);
-  assert.deepEqual(te.words.map((x) => x.ok), [true, false, true]);
+  assert.deepEqual(te.words.map((x) => x.ok), [true, false, true, false], '時間結束時正在猜的那題也列在結算裡');
+  assert.equal(te.words[3].timeout, true);
+  assert.equal(te.correct, 2); assert.equal(te.passed, 1, '沒猜出的最後一題不算跳過');
   const score = (id) => g.seats.get(id).score;
   assert.equal(score(st.d.id), 2); assert.equal(score(st.g.id), 2, '出題者與猜題者同分');
   const other = players.find((p) => p.id !== st.d.id && p.id !== st.g.id);

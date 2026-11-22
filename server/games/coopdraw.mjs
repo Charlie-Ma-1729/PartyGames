@@ -12,9 +12,13 @@ import path from 'node:path';
 import { ROOT } from '../bank.mjs';
 import { MAX_PLAYERS, num, oneOf, shuffle } from '../protocol.mjs';
 import { GameBase } from './base.mjs';
-import { CARDS, PALETTE, PING_EMOJI, INK_MAX, INK_REGEN, W, H, inkAt, sanitizeOp } from '../../js/games/coopdraw/rules.js';
+import { getOverride } from '../overrides.mjs';
+import { CARDS, PALETTE, PING_EMOJI, W, H, inkAt, inkParams, sanitizeOp } from '../../js/games/coopdraw/rules.js';
 
 const ALL = '__all__';
+/** 「動物與物品」：只出看得見摸得著的具體東西（動物、食物、日常用品、交通工具），新手最好畫；預設用它 */
+export const CONCRETE = '__concrete__';
+export const CONCRETE_CATS = ['動物', '食物', '日常用品', '交通工具'];
 const MAX_OPS = 4000; // 一回合畫布操作紀錄的上限（重連時要整份重播）
 const MAX_OPS_PER_MSG = 25;
 
@@ -38,7 +42,8 @@ export function loadDrawBank() {
             const names = String(raw).split('|').map((x) => x.trim()).filter(Boolean);
             if (!names.length || seen.has(names[0])) continue;
             seen.add(names[0]);
-            list.push({ word: names[0], answers: [...new Set(names.map(norm))], lvl });
+            const ov = getOverride(`draw:${names[0]}`); // 後台手動調整的難度
+            list.push({ word: names[0], answers: [...new Set(names.map(norm))], lvl: ov ? ['easy', 'medium', 'hard'][ov.difficulty - 1] : lvl, baseLvl: lvl });
           }
         }
         if (list.length) out[name] = list;
@@ -52,7 +57,7 @@ process.on('SIGHUP', () => { try { loadDrawBank(); } catch (e) { console.error(e
 
 /** 難度 → 會出哪些等級的題目 */
 const LEVELS = { easy: ['easy'], all: ['easy', 'medium'], hard: ['medium', 'hard'], any: ['easy', 'medium', 'hard'] };
-const DEFAULTS = { category: ALL, difficulty: 'easy', duration: 75, rounds: 1 };
+const DEFAULTS = { category: CONCRETE, difficulty: 'easy', duration: 75, rounds: 1 };
 const freshSeat = (extra = {}) => ({ score: 0, guessed: 0, assists: 0, spectator: false, ...extra });
 
 function rank(rows) {
@@ -71,7 +76,7 @@ export class CoopDrawGame extends GameBase {
     const s = input && typeof input === 'object' ? input : {};
     const cat = s.category ?? prev.category;
     return {
-      category: cat === ALL || bank[cat] ? cat : prev.category,
+      category: cat === ALL || cat === CONCRETE || bank[cat] ? cat : prev.category,
       difficulty: oneOf(s.difficulty ?? prev.difficulty, Object.keys(LEVELS), prev.difficulty),
       duration: num(s.duration ?? prev.duration, 30, 180, prev.duration),
       rounds: num(s.rounds ?? prev.rounds, 1, 3, prev.rounds),
@@ -98,7 +103,7 @@ export class CoopDrawGame extends GameBase {
 
   poolWords() {
     const s = this.settings;
-    const lists = s.category === ALL ? Object.values(bank) : [bank[s.category] || []];
+    const lists = s.category === ALL ? Object.values(bank) : s.category === CONCRETE ? CONCRETE_CATS.map((c) => bank[c] || []) : [bank[s.category] || []];
     const lv = LEVELS[s.difficulty] || LEVELS.easy;
     const seen = new Set(); // 不同分類可能有同一題，只留一份
     return lists.flat().filter((w) => lv.includes(w.lvl) && !seen.has(w.word) && seen.add(w.word));
@@ -153,7 +158,7 @@ export class CoopDrawGame extends GameBase {
     if (!this._active(g) || drawers.length < 2) { this.broadcast({ t: 'skipped', reason: '人數不夠或有人不在線上，略過這一回合' }); this.ti++; return this._beginTurn(); }
     const w = this._nextWord();
     this.turn = {
-      idx: this.ti + 1, g, drawers, cards: this._deal(drawers),
+      idx: this.ti + 1, g, drawers, cards: this._deal(drawers), inkP: inkParams(drawers.length), // 墨水量依這回合的畫家人數決定（人少給多、人多給少）
       ink: new Map(), strokes: new Map(), ops: [], lastPath: new Map(),
       guesses: [], gid: 0, lastGuessAt: 0, pingAt: new Map(),
       word: w.word, answers: new Set(w.answers), solved: false, gain: null,
@@ -171,7 +176,7 @@ export class CoopDrawGame extends GameBase {
     const seat = this.seats.get(id);
     const c = t && t.cards.get(id);
     if (!seat || !c) return;
-    this.sendTo(seat, { t: 'card', idx: t.idx, id: c.card.id, color: c.color, inkMax: INK_MAX, regen: INK_REGEN });
+    this.sendTo(seat, { t: 'card', idx: t.idx, id: c.card.id, color: c.color, inkMax: t.inkP.max, regen: t.inkP.regen });
     this.sendTo(seat, { t: 'word', idx: t.idx, word: t.word });
   }
 
@@ -182,9 +187,9 @@ export class CoopDrawGame extends GameBase {
     this.phase = 'draw';
     const now = Date.now();
     t.endsAt = now + this.settings.duration * 1000;
-    for (const id of t.drawers) t.ink.set(id, { v: INK_MAX, t: now });
+    for (const id of t.drawers) t.ink.set(id, { v: t.inkP.max, t: now, max: t.inkP.max, regen: t.inkP.regen });
     this._broadcastState();
-    for (const id of t.drawers) this.sendTo(this.seats.get(id), { t: 'ink', v: INK_MAX, at: now, rej: 0 });
+    for (const id of t.drawers) this.sendTo(this.seats.get(id), { t: 'ink', v: t.inkP.max, at: now, rej: 0 });
     this.after('round', this.settings.duration * 1000, () => this._endRound('time'));
   }
 

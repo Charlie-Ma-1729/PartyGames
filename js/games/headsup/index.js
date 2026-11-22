@@ -34,7 +34,7 @@ const SETTINGS_HTML = `
     <div id="hu-cat" class="chips hu-cats"></div>
   </div>
   <div class="grid">
-    <label>每輪時間<select id="hu-dur"><option value="30">30 秒</option><option value="45">45 秒</option><option value="60">60 秒</option><option value="90">90 秒</option><option value="120">120 秒</option></select></label>
+    <label>每輪時間<select id="hu-dur"><option value="30">30 秒</option><option value="45">45 秒</option><option value="60">60 秒</option><option value="90">90 秒</option><option value="120">120 秒</option><option value="180">3 分鐘</option><option value="240">4 分鐘</option><option value="300">5 分鐘</option></select></label>
     <label><span id="hu-roundslabel">每人當猜題者幾次</span><select id="hu-rounds"><option value="1">1 次</option><option value="2">2 次</option><option value="3">3 次</option></select></label>
     <label id="hu-gmodewrap">誰來猜<select id="hu-gmode"><option value="rotate">輪流（每個人輪流）</option><option value="fixed">指定一位猜題者</option></select></label>
     <label id="hu-gwrap">猜題者是<select id="hu-gid"></select></label>
@@ -397,7 +397,7 @@ function onTurnEnd(m) {
   $('hu-result-score').textContent = `答對 ${m.correct} 題　跳過 ${m.passed} 題`;
   const words = $('hu-words'); words.replaceChildren();
   if (!m.words.length) words.append(el('p', 'note', '這輪沒有作答'));
-  m.words.forEach((w) => words.append(el('span', 'hu-w ' + (w.ok ? 'ok' : 'no'), (w.ok ? '✔ ' : '⏭ ') + w.word + (w.by ? `　← ${w.by}` : ''))));
+  m.words.forEach((w) => words.append(el('span', 'hu-w ' + (w.ok ? 'ok' : 'no'), (w.ok ? '✔ ' : w.timeout ? '⏱ ' : '⏭ ') + w.word + (w.timeout ? '（時間到，沒猜出）' : '') + (w.by ? `　← ${w.by}` : ''))));
   const rank = $('hu-rank'); rank.replaceChildren();
   m.ranking.forEach((r) => {
     const row = el('div', 'mrow' + (r.id === meId() ? ' me' : ''));

@@ -37,6 +37,7 @@ const SCREENS_HTML = `
   <section id="fa-discuss" class="cd-panel hidden">
     <p class="tip">💬 自由討論！互相質疑，找出誰在亂畫。</p>
     <button id="fa-ready" class="big primary" type="button">我討論完了，進入投票</button>
+    <button id="fa-skipdiscuss" class="ghost host-only" type="button">⏭ 房主：直接進入投票</button>
     <p id="fa-readyn" class="tip"></p>
   </section>
   <section id="fa-votebox" class="cd-panel hidden">
@@ -111,7 +112,7 @@ function fillSettings(s, ctx) {
   const cats = ctx.info.categories || [];
   const sig = JSON.stringify(cats.map((c) => c.name));
   if (sel.dataset.built !== sig) {
-    sel.replaceChildren(new Option('🎲 全部混合', '__all__'), ...cats.map((c) => new Option(c.name, c.name)));
+    sel.replaceChildren(new Option('🐾 動物與物品（簡單）', '__concrete__'), new Option('🎲 全部混合', '__all__'), ...cats.map((c) => new Option(c.name, c.name)));
     sel.dataset.built = sig;
   }
   sel.value = s.category;
@@ -343,6 +344,7 @@ function init(api) {
     $('fa-guessbox').classList.add('hidden');
   });
   $('fa-replay').addEventListener('click', () => { if (D.reveal) playback(D.reveal); });
+  $('fa-skipdiscuss').addEventListener('click', () => A.send({ t: 'skipdiscuss' }));
   $('fa-next').addEventListener('click', () => A.send({ t: 'next' }));
   $('fa-skip').addEventListener('click', () => { if (confirm('略過這一回合（不計分）？')) A.send({ t: 'skip' }); });
   $('fa-end').addEventListener('click', () => { if (confirm('結束遊戲並顯示最終排行榜？')) A.send({ t: 'end' }); });

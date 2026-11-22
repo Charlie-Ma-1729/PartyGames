@@ -12,8 +12,8 @@
 export const W = 800;
 export const H = 600;
 export const BG = '#ffffff';
-export const INK_MAX = 100;
-export const INK_REGEN = 9; // 每秒恢復多少（約 11 秒回滿）
+export const INK_MAX = 100; // 基準墨水量（約 5 位畫家時）；實際每回合依畫家人數調整，見 inkParams
+export const INK_REGEN = 9; // 基準每秒恢復多少（約 11 秒回滿）
 export const PALETTE = ['#111111', '#e63946', '#f4a261', '#ffd166', '#2a9d8f', '#4cc9f0', '#6a4c93', '#ff8fab', '#8d6e63'];
 export const STAMPS = ['star', 'heart', 'tri', 'circle', 'drop', 'moon'];
 export const STAMP_LABEL = { star: '⭐', heart: '❤️', tri: '🔺', circle: '⚪', drop: '💧', moon: '🌙' };
@@ -39,9 +39,21 @@ export const CARDS = [
 ];
 export const cardById = (id) => CARDS.find((c) => c.id === id) || null;
 
-/** 目前的墨水量。st = {v: 上次記錄的量, t: 當時的時間(毫秒)} */
+/**
+ * 這一回合每位畫家的墨水量：畫家越少給越多、越多給越少（5 位 = 基準 100；2 位 160、3 位 136、8 位 75、19 位 50）。
+ * 恢復速度跟著上限一起縮放，所以不管人數多少，墨水用完後都約 11 秒回滿。
+ */
+export function inkParams(drawers) {
+  const n = Math.max(1, Math.round(Number(drawers)) || 1);
+  const max = Math.round(INK_MAX * clamp(Math.pow(5 / n, 0.6), 0.5, 1.6));
+  return { max, regen: (max * INK_REGEN) / INK_MAX };
+}
+
+/** 目前的墨水量。st = {v: 上次記錄的量, t: 當時的時間(毫秒), max?: 上限, regen?: 每秒恢復}（沒寫 max／regen 就用基準值） */
 export function inkAt(st, now) {
-  return Math.max(0, Math.min(INK_MAX, st.v + ((now - st.t) * INK_REGEN) / 1000));
+  const max = st.max ?? INK_MAX;
+  const regen = st.regen ?? INK_REGEN;
+  return Math.max(0, Math.min(max, st.v + ((now - st.t) * regen) / 1000));
 }
 
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));

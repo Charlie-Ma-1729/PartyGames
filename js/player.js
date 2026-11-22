@@ -33,10 +33,12 @@ export class ClipPlayer {
   /**
    * @param {string} elId 放播放器的元素 id
    * @param {{onPlaying?:Function, onClipEnd?:Function, onError?:(code:number)=>void, onStuck?:Function}} handlers
+   * @param {object} [vars] 額外的 YouTube playerVars（例如配音大師的片段登記要 controls: 1）
    */
-  constructor(elId, handlers = {}) {
+  constructor(elId, handlers = {}, vars = {}) {
     this.elId = elId;
     this.h = handlers;
+    this.vars = vars;
     this.yt = null;
     this.clip = null;
     this.free = false; // true = 不限制長度（揭曉後讓它自然播完）
@@ -54,7 +56,7 @@ export class ClipPlayer {
         height: '100%',
         playerVars: {
           controls: 0, disablekb: 1, rel: 0, playsinline: 1, fs: 0,
-          modestbranding: 1, iv_load_policy: 3, origin: location.origin,
+          modestbranding: 1, iv_load_policy: 3, origin: location.origin, ...this.vars,
         },
         events: {
           onReady: () => {
@@ -143,6 +145,13 @@ export class ClipPlayer {
     this.clip = null;
     clearTimeout(this.stuckTimer);
     try { this.yt.stopVideo(); } catch { /* ignore */ }
+  }
+
+  /** 整個拆掉（連 iframe 一起移除）；之後不能再用這個實例 */
+  destroy() {
+    clearInterval(this.timer); clearTimeout(this.stuckTimer);
+    this.clip = null; this.ready = false;
+    try { this.yt.destroy(); } catch { /* ignore */ }
   }
 
   _armStuck() {

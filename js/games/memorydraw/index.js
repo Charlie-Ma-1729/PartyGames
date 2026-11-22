@@ -15,7 +15,7 @@ const SETTINGS_HTML = `
   <h2>記憶重畫規則 <span id="md-lockhint" class="note"></span></h2>
   <div class="grid">
     <label>回合數（幾張圖）<select id="md-rounds">${[1, 2, 3, 4, 5, 6, 8].map((n) => `<option value="${n}">${n} 張</option>`).join('')}</select></label>
-    <label>圖片難度<select id="md-level"><option value="easy">簡單（簡化剪影）</option><option value="normal">普通（角色圖）</option><option value="hard">困難（作品海報）</option><option value="mixed">全部混合</option></select></label>
+    <label>圖片難度<select id="md-level"><option value="icons">簡單卡通（海綿寶寶、凱蒂貓…）</option><option value="easy">簡化剪影（動漫角色）</option><option value="normal">普通（角色圖）</option><option value="hard">困難（作品海報）</option><option value="mixed">全部混合</option></select></label>
     <label>看圖時間<select id="md-show"><option value="3">3 秒（很難）</option><option value="5">5 秒</option><option value="8">8 秒（輕鬆）</option></select></label>
     <label>作畫時間<select id="md-draw">${[45, 60, 75, 90, 120].map((n) => `<option value="${n}">${n} 秒</option>`).join('')}</select></label>
   </div>
@@ -109,7 +109,7 @@ function fillSettings(s, ctx) {
   $('md-draw').value = String(s.drawSec);
   for (const id of ['md-rounds', 'md-level', 'md-show', 'md-draw']) $(id).disabled = !ctx.host;
   const im = (ctx.info && ctx.info.images) || { total: 0 };
-  $('md-imginfo').textContent = im.total ? `圖庫共 ${im.total} 張（簡單 ${im.easy}／普通 ${im.normal}／困難 ${im.hard}）` : '⚠ 圖庫是空的：請在伺服器執行 node scripts/fetch-images.mjs';
+  $('md-imginfo').textContent = im.total ? `圖庫共 ${im.total} 張（簡單卡通 ${im.icons}／簡化 ${im.easy}／普通 ${im.normal}／困難 ${im.hard}）` : '⚠ 圖庫是空的：請在伺服器執行 node scripts/fetch-images.mjs';
 }
 const readSettings = () => ({ rounds: Number($('md-rounds').value), level: $('md-level').value, showSec: Number($('md-show').value), drawSec: Number($('md-draw').value) });
 

@@ -60,7 +60,7 @@ export class HeadsUpGame extends GameBase {
     return {
       mode: oneOf(s.mode ?? prev.mode, MODES, prev.mode),
       category: cat === ALL || cat === PICK || bank[cat] ? cat : prev.category,
-      duration: num(s.duration ?? prev.duration, 20, 180, prev.duration),
+      duration: num(s.duration ?? prev.duration, 20, 300, prev.duration),
       rounds: num(s.rounds ?? prev.rounds, 1, 3, prev.rounds),
       guesserMode: oneOf(s.guesserMode ?? prev.guesserMode, ['rotate', 'fixed'], prev.guesserMode),
       guesserId: s.guesserId === undefined ? prev.guesserId : cleanId(s.guesserId),
@@ -237,6 +237,7 @@ export class HeadsUpGame extends GameBase {
     this.clearTimers();
     const t = this.turn;
     const award = (id) => { const s = this.seats.get(id); if (s) { s.score++; s.correct++; } };
+    const unfinished = t.word ? { word: t.word, ok: false, by: null, byId: null, timeout: true } : null; // 時間到時正在猜的那一題：不算過關也不算得分，但要顯示在結算
     for (const w of t.words) {
       if (!w.ok) continue;
       if (t.mode === 'team') award(t.g); // 只有猜的人得分，描述的人是來幫忙的
@@ -250,7 +251,7 @@ export class HeadsUpGame extends GameBase {
     this.lastTurnEnd = {
       t: 'turnEnd', idx: t.idx, total: this.turns.length, reason, last, mode: t.mode, cat: t.cat,
       d: this._who(t.ds[0]), ds: t.ds.map((id) => this._who(id)), g: t.g ? this._who(t.g) : null,
-      correct: t.correct, passed: t.passed, words: t.words.map((w) => ({ word: w.word, ok: w.ok, by: w.by })),
+      correct: t.correct, passed: t.passed, words: [...t.words, ...(unfinished ? [unfinished] : [])].map((w) => ({ word: w.word, ok: w.ok, by: w.by, timeout: !!w.timeout })),
       ranking: this._ranking(), nextAt: Date.now() + this.T.turnEndMs, serverNow: Date.now(),
     };
     this.broadcast(this.lastTurnEnd);

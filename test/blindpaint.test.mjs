@@ -10,6 +10,7 @@ const dir = mkdtempSync(path.join(tmpdir(), 'partygames-bp-'));
 const fixture = [1, 2, 3, 4, 5, 6].map((n) => ({ id: `img${n}`, title: `作品${n}`, alias: [], character: null, kind: 'character', file: `img${n}.png`, w: 1, h: 1, difficulty: 2, source: 'test' }));
 for (const f of fixture) writeFileSync(path.join(dir, f.file), Buffer.concat([PNG, Buffer.from(f.id)])); // 加上 id 讓每張的內容不同
 writeFileSync(path.join(dir, 'index.json'), JSON.stringify({ images: fixture }));
+process.env.ICONS_DIR = path.join(tmpdir(), 'partygames-no-icons'); // 不要載入真實的簡單卡通
 process.env.IMAGES_DIR = dir;
 process.env.DUBBING_DIR = mkdtempSync(path.join(tmpdir(), 'partygames-bp-d-'));
 process.env.FFMPEG_PATH = 'ffmpeg-does-not-exist';
@@ -38,7 +39,7 @@ async function play(n, settings = {}) {
     conns.push(c); players.push(r.player);
   }
   room.handle(conns[0], { t: 'pick', game: 'blindpaint' });
-  room.handle(conns[0], { t: 'settings', settings });
+  room.handle(conns[0], { t: 'settings', settings: { level: 'mixed', ...settings } });
   room.handle(conns[0], { t: 'start' });
   await sleep(60);
   const game = room.game;

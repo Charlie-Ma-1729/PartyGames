@@ -64,6 +64,7 @@ export function effectiveDifficulty(base, entry) {
 }
 
 function applyOne(q) {
+  if (q.pinned) return; // 後台手動指定了難度：不再被動態統計蓋掉
   const e = stats[q.id];
   if (!e) return;
   if (q.baseDifficulty === undefined) q.baseDifficulty = q.difficulty ?? 1;

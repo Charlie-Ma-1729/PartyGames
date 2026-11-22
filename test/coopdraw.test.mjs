@@ -149,6 +149,22 @@ test('rules：印章可以蓋所有形狀，不認得的形狀退回星星', () 
   assert.ok(rules.STAMPS.length >= 6 && rules.STAMPS.every((s) => rules.STAMP_LABEL[s]));
 });
 
+test('rules：墨水量依畫家人數調整——人少給多、人多給少，恢復時間差不多', () => {
+  let prev = Infinity;
+  for (let n = 1; n <= 19; n++) {
+    const p = rules.inkParams(n);
+    assert.ok(p.max <= prev, `${n} 位畫家的墨水不會比 ${n - 1} 位的多`);
+    prev = p.max;
+    assert.ok(Math.abs(p.max / p.regen - INK_MAX / rules.INK_REGEN) < 0.01, '不管人數，約 11 秒回滿');
+  }
+  assert.equal(rules.inkParams(5).max, INK_MAX, '5 位 = 基準');
+  assert.ok(rules.inkParams(2).max > 140 && rules.inkParams(2).max <= 160);
+  assert.ok(rules.inkParams(19).max >= 50 && rules.inkParams(19).max < 60);
+  assert.equal(rules.inkParams(0).max, rules.inkParams(1).max, '壞資料不會當掉');
+  assert.equal(inkAt({ v: 0, t: 0, max: 160, regen: 16 }, 5000), 80);
+  assert.equal(inkAt({ v: 150, t: 0, max: 160, regen: 16 }, 5000), 160, '用自己的上限封頂');
+});
+
 test('rules：墨水會隨時間恢復，不會超過上限', () => {
   assert.equal(inkAt({ v: 0, t: 0 }, 1000), rules.INK_REGEN);
   assert.equal(inkAt({ v: 90, t: 0 }, 60000), INK_MAX);
@@ -202,6 +218,7 @@ test('作畫：卡不符的操作被拒絕、符合的會廣播給所有人（�
   const [d1, d2] = drawerIds;
   giveCard(t, d1, 'ruler');
   giveCard(t, d2, 'compass');
+  Object.assign(t.ink.get(d1), { v: 100, t: Date.now(), max: 100, regen: 9 }); // 固定成基準墨水量，方便算花費（實際量依人數而定）
   const c1 = connOf(d1); const c2 = connOf(d2);
   G(room, c1, { t: 'ops', ops: [{ k: 'circle', p: [100, 100], r: 30 }] }); // 直線尺畫圓 ✗
   assert.equal(guesser.all('ops').length, 0);
@@ -425,7 +442,7 @@ test('設定夾限：回合數、時間、難度、分類', () => {
     room.handle(a, { t: 'settings', settings: { difficulty: d } });
     assert.equal(a.last('hub').settings.difficulty, d);
   }
-  assert.equal(s.category, '__all__');
+  assert.equal(s.category, '__concrete__', '預設是簡單的「動物與物品」');
   room.handle(a, { t: 'settings', settings: { difficulty: 'all', category: Object.keys(bank)[0] } });
   assert.equal(a.last('hub').settings.difficulty, 'all');
 });
@@ -445,4 +462,33 @@ test('難度：簡單只出 easy、中等＋困難不出 easy、全部包含三�
   const info = CoopDrawGame.info().categories;
   assert.ok(info.every((c) => c.easy + c.medium + c.hard === bank[c.name].length));
   assert.ok(info.reduce((n, c) => n + c.hard, 0) >= 100, '有足夠的困難題');
+});
+
+test('伺服器：每回合的墨水量依畫家人數決定，工具卡訊息與實際墨水一致', async () => {
+  const a = await play(3);
+  const b = await play(7);
+  const c = await play(20);
+  for (const g of [a, b, c]) {
+    const n = g.t.drawers.length;
+    const expect = rules.inkParams(n);
+    for (const id of g.t.drawers) {
+      const card = g.connOf(id).last('card');
+      assert.equal(card.inkMax, expect.max);
+      assert.equal(card.regen, expect.regen);
+      assert.equal(g.t.ink.get(id).max, expect.max);
+      assert.equal(g.connOf(id).last('ink').v, expect.max, '開始時是滿的');
+    }
+  }
+  assert.ok(a.t.ink.values().next().value.max > b.t.ink.values().next().value.max);
+  assert.ok(b.t.ink.values().next().value.max > c.t.ink.values().next().value.max);
+  // 人少時真的可以多畫：2 位畫家時一條 800px 的直線之後還剩很多墨水
+  const d = a.t.drawers[0];
+  giveCard(a.t, d, 'ruler');
+  G(a.room, a.connOf(d), { t: 'ops', ops: [{ k: 'line', a: [0, 10], b: [800, 10] }] });
+  assert.ok(a.connOf(d).last('ink').v > 80, '人少時墨水比較多');
+  // 墨水封頂用自己的上限，不是固定 100
+  a.t.ink.get(d).t -= 60000;
+  G(a.room, a.connOf(d), { t: 'ops', ops: [{ k: 'line', a: [0, 20], b: [10, 20] }] });
+  assert.ok(a.connOf(d).last('ink').v > 100, '回滿後可以超過基準的 100');
+  for (const g of [a, b, c]) g.room.destroy();
 });

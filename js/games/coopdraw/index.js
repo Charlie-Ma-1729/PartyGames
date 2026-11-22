@@ -9,7 +9,7 @@ let over = null;
 let input = null;
 
 const D = {
-  state: null, idx: 0, card: null, def: null, word: null, ink: { v: INK_MAX, t: Date.now() },
+  state: null, idx: 0, card: null, def: null, word: null, ink: { v: INK_MAX, t: Date.now() }, inkMax: INK_MAX, regen: INK_REGEN,
   mode: 'draw', pingE: PING_EMOJI[0], opts: { ci: 0, f: false, sh: 'random' },
   guesses: [], roundEnd: null, final: null, tick: null, guessCd: 0, previewCost: null,
 };
@@ -128,14 +128,17 @@ function fillSettings(s, ctx) {
       label.append(input, el('span', null, text), n);
       box.append(label);
     };
+    add('__concrete__', '🐾 動物與物品（簡單）');
     add('__all__', '🎲 全部混合');
     cats.forEach((c) => add(c.name, c.name));
     box.dataset.built = sig;
   }
   box.querySelectorAll('input').forEach((i) => { i.checked = i.value === s.category; i.disabled = !ctx.host; });
-  box.querySelectorAll('.cd-catn').forEach((n) => { const c = cats.find((x) => x.name === n.dataset.cat); n.textContent = String(c ? count(c) : total); });
-  const cur = s.category === '__all__' ? null : cats.find((c) => c.name === s.category);
-  $('cd-catpick').textContent = cur ? `${cur.name}（${count(cur)} 題）` : `🎲 全部混合（${total} 題）`;
+  const CONCRETE = ['動物', '食物', '日常用品', '交通工具']; // 要與 server/games/coopdraw.mjs 的 CONCRETE_CATS 一致
+  const concreteN = cats.filter((c) => CONCRETE.includes(c.name)).reduce((n, c) => n + count(c), 0);
+  box.querySelectorAll('.cd-catn').forEach((n) => { const c = cats.find((x) => x.name === n.dataset.cat); n.textContent = String(n.dataset.cat === '__concrete__' ? concreteN : c ? count(c) : total); });
+  const cur = s.category === '__all__' || s.category === '__concrete__' ? null : cats.find((c) => c.name === s.category);
+  $('cd-catpick').textContent = cur ? `${cur.name}（${count(cur)} 題）` : s.category === '__concrete__' ? `🐾 動物與物品（${concreteN} 題）` : `🎲 全部混合（${total} 題）`;
   const on = box.querySelector('input:checked');
   if (on && box.dataset.shown !== s.category) { box.dataset.shown = s.category; if (!ctx.host) on.parentElement.scrollIntoView({ block: 'nearest' }); }
   $('cd-diff').value = s.difficulty;
@@ -150,6 +153,7 @@ function resetRound(idx) {
   D.idx = idx;
   D.card = null; D.def = null; D.word = null;
   D.ink = { v: INK_MAX, t: Date.now() };
+  D.inkMax = INK_MAX; D.regen = INK_REGEN;
   D.mode = 'draw'; D.guesses = []; D.roundEnd = null; D.previewCost = null;
   D.opts = { ci: 0, f: false, sh: 'random' };
   if (input) input.resetStrokes();
@@ -174,7 +178,7 @@ function message(m) {
   switch (m.t) {
     case 'state': return onState(m);
     case 'canvas': if (m.idx !== D.idx) resetRound(m.idx); board.clear(); over.clear(); board.drawOps(m.ops || []); return;
-    case 'card': if (m.idx !== D.idx) resetRound(m.idx); D.card = m; D.def = cardById(m.id); D.opts.ci = 0; renderTool(); renderIntro(); return;
+    case 'card': if (m.idx !== D.idx) resetRound(m.idx); D.card = m; D.def = cardById(m.id); D.opts.ci = 0; D.inkMax = m.inkMax || INK_MAX; D.regen = m.regen || INK_REGEN; D.ink = { v: D.inkMax, t: Date.now() }; // 回合開始時是滿的；中途重連的話，緊接著收到的 ink 訊息會校正 renderTool(); renderIntro(); return;
     case 'word': if (m.idx !== D.idx) resetRound(m.idx); D.word = m.word; renderWordbar(); return;
     case 'ops': if (m.u !== meId()) board.drawOps(m.ops); return;
     case 'ink': D.ink = { v: m.v, t: A.toLocal(m.at) }; if (m.rej) A.send({ t: 'sync' }); updateInk(); return;
@@ -293,20 +297,20 @@ function showPing(m) {
 }
 
 // ----- 工具卡／墨水 -----
-const inkNow = () => Math.max(0, Math.min(INK_MAX, D.ink.v + ((Date.now() - D.ink.t) * INK_REGEN) / 1000));
+const inkNow = () => Math.max(0, Math.min(D.inkMax, D.ink.v + ((Date.now() - D.ink.t) * D.regen) / 1000));
 function spend(cost) { D.ink = { v: inkNow() - cost, t: Date.now() }; updateInk(); }
 function flashInk() { const b = $('cd-ink'); b.classList.add('bad'); setTimeout(() => b.classList.remove('bad'), 350); }
 
 function updateInk() {
   const ink = inkNow();
-  $('cd-inkfill').style.width = `${(ink / INK_MAX) * 100}%`;
+  $('cd-inkfill').style.width = `${(ink / D.inkMax) * 100}%`;
   $('cd-inktxt').textContent = String(Math.floor(ink));
   const prev = $('cd-inkprev');
   const c = D.previewCost;
   if (c == null) { prev.style.width = '0'; prev.classList.remove('bad'); return; }
   const lo = Math.max(0, ink - c);
-  prev.style.left = `${(lo / INK_MAX) * 100}%`;
-  prev.style.width = `${((ink - lo) / INK_MAX) * 100}%`;
+  prev.style.left = `${(lo / D.inkMax) * 100}%`;
+  prev.style.width = `${((ink - lo) / D.inkMax) * 100}%`;
   prev.classList.toggle('bad', c > ink);
 }
 

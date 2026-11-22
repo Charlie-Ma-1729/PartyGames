@@ -6,13 +6,17 @@
 import { MAX_PLAYERS, num, shuffle } from '../protocol.mjs';
 import { audioExists, audioPath, isVideoPath, mergeAudioVideo, outputPath, videoExists, videoPath } from '../media.mjs';
 import { GameBase } from './base.mjs';
+import { clipTitle } from '../clips.mjs';
+import { isClipRef } from '../../js/games/dubbing/clipref.js';
 
 const DEFAULTS = { videos: [], timeLimit: 5 };
 const MAX_VIDEOS = 40;
 const UPLOAD_GRACE_MS = 30 * 1000; // 每關限時結束後，再給上傳錄音的時間
 const EXHIBIT_MAX_MS = 10 * 60 * 1000; // 一個作品的評分等待上限（防止有人睡著卡住大家）
 
-const avg3 = (sum, n) => (n > 0 ? Number((sum / n).toFixed(3)) : 0);
+/** 關卡顯示名稱：本機影片用檔名、YouTube 片段用片段庫裡的標題 */
+const labelOf = (v) => (isClipRef(v) ? clipTitle(v) : String(v).split('/').pop());
+const avg3 =(sum, n) => (n > 0 ? Number((sum / n).toFixed(3)) : 0);
 
 export class DubbingGame extends GameBase {
   static meta = {
@@ -23,7 +27,7 @@ export class DubbingGame extends GameBase {
   static clean(input, prev = DEFAULTS) {
     const s = input && typeof input === 'object' ? input : {};
     let videos = prev.videos;
-    if (Array.isArray(s.videos)) videos = [...new Set(s.videos.filter((v) => typeof v === 'string' && isVideoPath(v)))].slice(0, MAX_VIDEOS);
+    if (Array.isArray(s.videos)) videos = [...new Set(s.videos.filter((v) => typeof v === 'string' && (isClipRef(v) || isVideoPath(v))))].slice(0, MAX_VIDEOS);
     return { videos, timeLimit: num(s.timeLimit ?? prev.timeLimit, 1, 15, prev.timeLimit) };
   }
   static info() { return {}; }
@@ -48,7 +52,7 @@ export class DubbingGame extends GameBase {
   check() {
     const s = this.settings;
     if (!s.videos.length) return { code: 'NO_VIDEO', msg: '至少要勾選一部影片' };
-    const missing = s.videos.find((v) => !videoExists(v));
+    const missing = s.videos.find((v) => !isClipRef(v) && !videoExists(v)); // YouTube 片段不在伺服器上，沒得檢查
     if (missing) return { code: 'NO_VIDEO', msg: `找不到影片檔：${missing}` };
     return null;
   }
@@ -77,7 +81,7 @@ export class DubbingGame extends GameBase {
     this.phase = 'record';
     for (const s of this.seats.values()) { s.finished = false; s.voted = false; this.names.set(s.id, s.nick); }
     const ms = this.settings.timeLimit * 60 * 1000 + UPLOAD_GRACE_MS;
-    this.roundMsg = { t: 'round', idx: this.idx, total: this.videos.length, video: this.videos[this.idx], timeLimit: this.settings.timeLimit, endsAt: Date.now() + ms, serverNow: Date.now() };
+    this.roundMsg = { t: 'round', idx: this.idx, total: this.videos.length, video: this.videos[this.idx], label: labelOf(this.videos[this.idx]), timeLimit: this.settings.timeLimit, endsAt: Date.now() + ms, serverNow: Date.now() };
     this.broadcast(this.roundMsg);
     this._broadcastProgress();
     this.after('record', ms, () => this._endRecord());
@@ -141,7 +145,7 @@ export class DubbingGame extends GameBase {
     const file = this.seats.get(target).files[this.idx];
     this.exhibitMsg = {
       t: 'exhibit', idx: this.idx, k: this.exhIdx + 1, n: this.queue.length, target: this._who(target),
-      video: this.videos[this.idx], audio: file, voters: this.exh.voters,
+      video: this.videos[this.idx], label: labelOf(this.videos[this.idx]), audio: file, voters: this.exh.voters,
     };
     this.broadcast(this.exhibitMsg);
     this._broadcastVotes();
@@ -197,7 +201,7 @@ export class DubbingGame extends GameBase {
         const file = s.files[v];
         const outFile = `${this.hub.code}_${s.id}_${v}.mp4`;
         rows.push({
-          targetId: s.id, vIndex: v, playerName: this.names.get(s.id) || s.nick, videoName: this.videos[v], hasRecord: !!file,
+          targetId: s.id, vIndex: v, playerName: this.names.get(s.id) || s.nick, videoName: this.videos[v], videoLabel: labelOf(this.videos[v]), yt: isClipRef(this.videos[v]), hasRecord: !!file,
           funnyAvg, actingAvg, totalScore: Number((funnyAvg + actingAvg).toFixed(3)), audio: file || null, outFile, merged: false,
         });
         const p = per.get(s.id); p.funny += funnyAvg; p.acting += actingAvg; p.n++; // 沒作品的關卡以 0 分計
@@ -218,7 +222,7 @@ export class DubbingGame extends GameBase {
     const res = this._calcResults();
     // 逐一合成；ffmpeg 沒裝或某個檔案壞掉只影響那一份（前端會退回「影片＋錄音同步播放」）
     for (const r of res.rows) {
-      if (!r.hasRecord || this.destroyed) continue;
+      if (!r.hasRecord || r.yt || this.destroyed) continue; // YouTube 片段沒有影片檔可合成（前端改用「嵌入＋錄音」同步播放）
       const video = videoPath(r.videoName);
       const audio = audioPath(r.audio);
       const out = outputPath(r.outFile);
@@ -227,7 +231,7 @@ export class DubbingGame extends GameBase {
     }
     if (this.destroyed) return;
     this.phase = 'results';
-    this.lastResults = { t: 'results', ...res, mergeOk: res.rows.filter((r) => r.hasRecord).every((r) => r.merged) };
+    this.lastResults = { t: 'results', ...res, mergeOk: res.rows.filter((r) => r.hasRecord && !r.yt).every((r) => r.merged) };
     this.broadcast(this.lastResults);
   }
 

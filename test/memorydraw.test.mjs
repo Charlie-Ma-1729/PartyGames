@@ -11,6 +11,7 @@ const dir = mkdtempSync(path.join(tmpdir(), 'partygames-md-'));
 const fixture = ['A', 'B', 'C'].flatMap((w, i) => [1, 2].map((d) => ({ id: `${w}${d}`, title: `作品${w}`, alias: [], character: `角色${w}${d}`, kind: 'character', file: `${w}${d}.png`, w: 1, h: 1, difficulty: d, source: 'test' })));
 for (const f of fixture) writeFileSync(path.join(dir, f.file), PNG);
 writeFileSync(path.join(dir, 'index.json'), JSON.stringify({ images: fixture }));
+process.env.ICONS_DIR = path.join(tmpdir(), 'partygames-no-icons'); // 不要載入真實的簡單卡通
 process.env.IMAGES_DIR = dir;
 process.env.DUBBING_DIR = mkdtempSync(path.join(tmpdir(), 'partygames-md-d-'));
 process.env.FFMPEG_PATH = 'ffmpeg-does-not-exist';

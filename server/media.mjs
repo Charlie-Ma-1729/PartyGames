@@ -7,7 +7,8 @@ import { ROOT } from './bank.mjs';
 import { cleanId, normCode } from './protocol.mjs';
 
 const BASE = process.env.DUBBING_DIR ? path.resolve(process.env.DUBBING_DIR) : path.join(ROOT, 'data', 'dubbing');
-export const DUB = { videos: path.join(BASE, 'videos'), audio: path.join(BASE, 'temp_audio'), outputs: path.join(BASE, 'outputs') };
+export const DUB_BASE = BASE;
+export const DUB ={ videos: path.join(BASE, 'videos'), audio: path.join(BASE, 'temp_audio'), outputs: path.join(BASE, 'outputs') };
 for (const d of Object.values(DUB)) { try { mkdirSync(d, { recursive: true }); } catch { /* ignore */ } }
 
 const FFMPEG = process.env.FFMPEG_PATH || 'ffmpeg';

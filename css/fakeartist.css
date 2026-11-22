@@ -1,0 +1,10 @@
+/* 假畫家（版面沿用合力塗鴉的 .cd-*） */
+.fa-over { position: absolute; inset: 0; touch-action: none; }
+.fa-over.mine { cursor: crosshair; outline: 4px solid #ffd166; outline-offset: -4px; }
+.fa-turnline { margin: 8px 0 0; color: var(--muted); font-size: 16px; min-height: 1.4em; }
+.fa-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.4); }
+.cd-pchip.fa-cur { outline: 2px solid #ffd166; }
+.fa-votes { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 8px 0; }
+.fa .rank-table { margin: 0 auto 14px; }
+#fa-result { text-align: center; }
+#fa-guessbox h3 { color: #ffd166; font-size: 17px; }

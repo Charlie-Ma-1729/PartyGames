@@ -4,5 +4,6 @@ import dubbing from './dubbing/index.js';
 import headsup from './headsup/index.js';
 import coopdraw from './coopdraw/index.js';
 import soramimi from './soramimi/index.js';
+import fakeartist from './fakeartist/index.js';
 
-export const GAME_MODULES = { songguess, dubbing, headsup, coopdraw, soramimi };
+export const GAME_MODULES = { songguess, dubbing, headsup, coopdraw, soramimi, fakeartist };

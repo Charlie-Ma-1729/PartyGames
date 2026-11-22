@@ -1,0 +1,19 @@
+/* 假畫家／盲畫指揮／記憶重畫共用：筆畫工具列、星等、挑選列 */
+.fd-palette, .fd-sizes { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: 8px 0; }
+.fd-sw { width: 32px; height: 32px; border-radius: 50%; border: 3px solid transparent; padding: 0; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35); font-size: 16px; line-height: 1; }
+.fd-sw.on { border-color: #fff; transform: scale(1.12); }
+.fd-size { width: 44px; height: 44px; border-radius: 12px; background: var(--card); border: 2px solid transparent; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+.fd-size i { display: block; border-radius: 50%; background: var(--text); }
+.fd-size.on { border-color: #ffd166; background: rgba(255, 209, 102, 0.18); }
+.fd-clear { margin-top: 6px; }
+
+.vt-stars { display: inline-flex; gap: 6px; }
+.vt-star { font-size: 34px; line-height: 1; padding: 6px 8px; border-radius: 12px; background: var(--card); color: #6b6f99; border: 2px solid transparent; }
+.vt-star.on { color: #ffd166; border-color: rgba(255, 209, 102, 0.5); }
+.vt-star:disabled { opacity: 0.75; }
+
+.vt-pick { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 10px 0; }
+.vt-opt { background: var(--card); color: var(--text); padding: 12px 20px; border-radius: 14px; font-size: 18px; border: 2px solid transparent; display: inline-flex; flex-direction: column; align-items: center; gap: 2px; }
+.vt-opt small { color: var(--muted); font-size: 12px; }
+.vt-opt.on { border-color: #ffd166; background: rgba(255, 209, 102, 0.18); }
+.vt-opt:disabled:not(.on) { opacity: 0.45; }

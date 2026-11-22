@@ -1,0 +1,345 @@
+{
+ "generated": "2026-11-22T17:49:24.137Z",
+ "source": "Fandom / Wikipedia",
+ "images": [
+  {
+   "id": "cartoon-spongebob",
+   "title": "海綿寶寶",
+   "alias": [
+    "SpongeBob",
+    "SpongeBob SquarePants"
+   ],
+   "character": null,
+   "kind": "cartoon",
+   "file": "spongebob.jpg",
+   "w": 371,
+   "h": 480,
+   "difficulty": 1,
+   "source": "https://en.wikipedia.org/wiki/SpongeBob_SquarePants_(character)"
+  },
+  {
+   "id": "cartoon-patrick",
+   "title": "派大星",
+   "alias": [
+    "Patrick Star",
+    "Patrick"
+   ],
+   "character": null,
+   "kind": "cartoon",
+   "file": "patrick.jpg",
+   "w": 480,
+   "h": 480,
+   "difficulty": 1,
+   "source": "https://spongebob.fandom.com/wiki/Patrick_Star"
+  },
+  {
+   "id": "cartoon-sid",
+   "title": "喜德",
+   "alias": [
+    "Sid",
+    "冰原歷險記",
+    "Ice Age"
+   ],
+   "character": null,
+   "kind": "cartoon",
+   "file": "sid.jpg",
+   "w": 423,
+   "h": 480,
+   "difficulty": 1,
+   "source": "https://iceage.fandom.com/wiki/Sid"
+  },
+  {
+   "id": "cartoon-manny",
+   "title": "曼尼",
+   "alias": [
+    "Manny",
+    "冰原歷險記",
+    "Ice Age"
+   ],
+   "character": null,
+   "kind": "cartoon",
+   "file": "manny.jpg",
+   "w": 480,
+   "h": 480,
+   "difficulty": 1,
+   "source": "https://iceage.fandom.com/wiki/Manny"
+  },
+  {
+   "id": "cartoon-scrat",
+   "title": "斯誇特",
+   "alias": [
+    "Scrat",
+    "冰原歷險記",
+    "Ice Age"
+   ],
+   "character": null,
+   "kind": "cartoon",
+   "file": "scrat.jpg",
+   "w": 300,
+   "h": 272,
+   "difficulty": 1,
+   "source": "https://iceage.fandom.com/wiki/Scrat"
+  },
+  {
+   "id": "cartoon-diego",
+   "title": "迪亞哥",
+   "alias": [
+    "Diego",
+    "冰原歷險記",
+    "Ice Age"
+   ],
+   "character": null,
+   "kind": "cartoon",
+   "file": "diego.jpg",
+   "w": 419,
+   "h": 350,
+   "difficulty": 2,
+   "source": "https://iceage.fandom.com/wiki/Diego"
+  },
+  {
+   "id": "cartoon-pikachu",
+   "title": "皮卡丘",
+   "alias": [
+    "Pikachu",
+    "寶可夢"
+   ],
+   "character": null,
+   "kind": "cartoon",
+   "file": "pikachu.jpg",
+   "w": 480,
+   "h": 480,
+   "difficulty": 1,
+   "source": "https://pokemon.fandom.com/wiki/Pikachu"
+  },
+  {
+   "id": "cartoon-mickey",
+   "title": "米老鼠",
+   "alias": [
+    "米奇",
+    "Mickey Mouse"
+   ],
+   "character": null,
+   "kind": "cartoon",
+   "file": "mickey.jpg",
+   "w": 425,
+   "h": 480,
+   "difficulty": 1,
+   "source": "https://disney.fandom.com/wiki/Mickey_Mouse"
+  },
+  {
+   "id": "cartoon-donald",
+   "title": "唐老鴨",
+   "alias": [
+    "Donald Duck"
+   ],
+   "character": null,
+   "kind": "cartoon",
+   "file": "donald.jpg",
+   "w": 432,
+   "h": 480,
+   "difficulty": 1,
+   "source": "https://disney.fandom.com/wiki/Donald_Duck"
+  },
+  {
+   "id": "cartoon-kirby",
+   "title": "星之卡比",
+   "alias": [
+    "卡比",
+    "Kirby"
+   ],
+   "character": null,
+   "kind": "cartoon",
+   "file": "kirby.jpg",
+   "w": 480,
+   "h": 445,
+   "difficulty": 1,
+   "source": "https://kirby.fandom.com/wiki/Kirby"
+  },
+  {
+   "id": "cartoon-minion",
+   "title": "小小兵",
+   "alias": [
+    "Minion",
+    "Minions",
+    "神偷奶爸"
+   ],
+   "character": null,
+   "kind": "cartoon",
+   "file": "minion.jpg",
+   "w": 390,
+   "h": 480,
+   "difficulty": 1,
+   "source": "https://despicableme.fandom.com/wiki/Minions"
+  },
+  {
+   "id": "cartoon-hellokitty",
+   "title": "Hello Kitty",
+   "alias": [
+    "凱蒂貓",
+    "Kitty"
+   ],
+   "character": null,
+   "kind": "cartoon",
+   "file": "hellokitty.jpg",
+   "w": 414,
+   "h": 479,
+   "difficulty": 1,
+   "source": "https://hellokitty.fandom.com/wiki/Hello_Kitty"
+  },
+  {
+   "id": "cartoon-doraemon",
+   "title": "哆啦A夢",
+   "alias": [
+    "小叮噹",
+    "機器貓",
+    "Doraemon"
+   ],
+   "character": null,
+   "kind": "cartoon",
+   "file": "doraemon.jpg",
+   "w": 337,
+   "h": 480,
+   "difficulty": 1,
+   "source": "https://doraemon.fandom.com/wiki/Doraemon"
+  },
+  {
+   "id": "cartoon-shinchan",
+   "title": "蠟筆小新",
+   "alias": [
+    "小新",
+    "Shin-chan"
+   ],
+   "character": null,
+   "kind": "cartoon",
+   "file": "shinchan.jpg",
+   "w": 330,
+   "h": 480,
+   "difficulty": 1,
+   "source": "https://crayonshinchan.fandom.com/wiki/Shinnosuke_Nohara"
+  },
+  {
+   "id": "cartoon-angrybird",
+   "title": "憤怒鳥",
+   "alias": [
+    "Angry Birds",
+    "紅鳥",
+    "Red"
+   ],
+   "character": null,
+   "kind": "cartoon",
+   "file": "angrybird.jpg",
+   "w": 480,
+   "h": 459,
+   "difficulty": 1,
+   "source": "https://angrybirds.fandom.com/wiki/Red"
+  },
+  {
+   "id": "cartoon-tom",
+   "title": "湯姆貓",
+   "alias": [
+    "Tom",
+    "Tom and Jerry",
+    "湯姆貓與傑利鼠"
+   ],
+   "character": null,
+   "kind": "cartoon",
+   "file": "tom.jpg",
+   "w": 432,
+   "h": 480,
+   "difficulty": 1,
+   "source": "https://tomandjerry.fandom.com/wiki/Tom_Cat"
+  },
+  {
+   "id": "cartoon-jerry",
+   "title": "傑利鼠",
+   "alias": [
+    "Jerry",
+    "Tom and Jerry",
+    "湯姆貓與傑利鼠"
+   ],
+   "character": null,
+   "kind": "cartoon",
+   "file": "jerry.jpg",
+   "w": 480,
+   "h": 455,
+   "difficulty": 1,
+   "source": "https://tomandjerry.fandom.com/wiki/Jerry_Mouse"
+  },
+  {
+   "id": "cartoon-snoopy",
+   "title": "史努比",
+   "alias": [
+    "Snoopy",
+    "Peanuts"
+   ],
+   "character": null,
+   "kind": "cartoon",
+   "file": "snoopy.jpg",
+   "w": 335,
+   "h": 480,
+   "difficulty": 1,
+   "source": "https://peanuts.fandom.com/wiki/Snoopy"
+  },
+  {
+   "id": "cartoon-garfield",
+   "title": "加菲貓",
+   "alias": [
+    "Garfield"
+   ],
+   "character": null,
+   "kind": "cartoon",
+   "file": "garfield.jpg",
+   "w": 308,
+   "h": 480,
+   "difficulty": 1,
+   "source": "https://garfield.fandom.com/wiki/Garfield"
+  },
+  {
+   "id": "cartoon-woody",
+   "title": "胡迪",
+   "alias": [
+    "Woody",
+    "玩具總動員",
+    "Toy Story"
+   ],
+   "character": null,
+   "kind": "cartoon",
+   "file": "woody.jpg",
+   "w": 384,
+   "h": 480,
+   "difficulty": 2,
+   "source": "https://pixar.fandom.com/wiki/Woody"
+  },
+  {
+   "id": "cartoon-buzz",
+   "title": "巴斯光年",
+   "alias": [
+    "Buzz Lightyear",
+    "玩具總動員",
+    "Toy Story"
+   ],
+   "character": null,
+   "kind": "cartoon",
+   "file": "buzz.jpg",
+   "w": 384,
+   "h": 480,
+   "difficulty": 2,
+   "source": "https://pixar.fandom.com/wiki/Buzz_Lightyear"
+  },
+  {
+   "id": "cartoon-peppa",
+   "title": "佩佩豬",
+   "alias": [
+    "Peppa Pig",
+    "粉紅豬小妹"
+   ],
+   "character": null,
+   "kind": "cartoon",
+   "file": "peppa.jpg",
+   "w": 480,
+   "h": 480,
+   "difficulty": 1,
+   "source": "https://peppapig.fandom.com/wiki/Peppa_Pig"
+  }
+ ]
+}

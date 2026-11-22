@@ -111,7 +111,7 @@ const drawItems = () => Object.entries(drawBank).flatMap(([cat, list]) => list.m
 })));
 const headsupItems = () => Object.entries(headsupBank).flatMap(([cat, list]) => list.map((w) => ({ key: `headsup:${cat}:${w}`.slice(0, 120), id: w, type: 'headsup', title: w, sub: '', category: cat, difficulty: null, extra: {} })));
 const imageItems = () => images.map((i) => ({
-  key: `image:${i.id}`, id: i.id, type: 'image', title: i.character ? `${i.title} — ${i.character}` : i.title, sub: (i.alias || []).join('、'), category: { character: '角色圖', cover: '海報', banner: '橫幅', icon: '簡單卡通' }[i.kind] || i.kind,
+  key: `image:${i.id}`, id: i.id, type: 'image', title: i.character ? `${i.title} — ${i.character}` : i.title, sub: (i.alias || []).join('、'), category: { character: '角色圖', cover: '海報', banner: '橫幅', icon: '簡單卡通（SVG）', cartoon: '簡單卡通' }[i.kind] || i.kind,
   difficulty: i.difficulty, baseDifficulty: i.baseDifficulty ?? i.difficulty, pinned: !!getOverride(`image:${i.id}`), preview: { kind: 'img', url: `/api/admin/img/${encodeURIComponent(i.id)}` }, extra: { source: i.source, size: `${i.w}×${i.h}` },
 }));
 const mistranslateItems = () => mistranslateBank.map((l) => {

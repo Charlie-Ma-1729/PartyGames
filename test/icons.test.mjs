@@ -1,10 +1,12 @@
 // 簡單卡通圖庫（data/icons）與「動物與物品」題庫
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
+const noCartoons = mkdtempSync(path.join(tmpdir(), 'partygames-nocartoons-'));
+process.env.CARTOONS_DIR = noCartoons; // 沒有真實卡通圖 → 簡單卡通會退回程式畫的 SVG
 process.env.IMAGES_DIR = mkdtempSync(path.join(tmpdir(), 'partygames-icons-')); // 空的：只剩內建的簡單卡通
 process.env.DUBBING_DIR = mkdtempSync(path.join(tmpdir(), 'partygames-icons-d-'));
 process.env.FFMPEG_PATH = 'ffmpeg-does-not-exist';
@@ -44,4 +46,20 @@ test('合力塗鴉／假畫家預設是「動物與物品」：只出動物、�
     if (cats) for (const c of cats) assert.ok(CONCRETE_CATS.includes(c));
     assert.ok(pool.every((w) => w.lvl === 'easy'));
   }
+});
+
+test('有真實卡通圖時，簡單卡通優先用它們；被手動調高難度的不算；清掉後退回 SVG', () => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'partygames-cartoons-'));
+  const list = [1, 2, 3].map((n) => ({ id: `cartoon-${n}`, title: `角色${n}`, alias: [], character: null, kind: 'cartoon', file: `${n}.jpg`, w: 1, h: 1, difficulty: 1, source: 'test' }));
+  for (const i of list) writeFileSync(path.join(dir, i.file), Buffer.from('jpg'));
+  writeFileSync(path.join(dir, 'index.json'), JSON.stringify({ images: list }));
+  process.env.CARTOONS_DIR = dir;
+  try {
+    images.loadImages();
+    assert.deepEqual(images.pickImages(100, 'icons').map((i) => i.id).sort(), ['cartoon-1', 'cartoon-2', 'cartoon-3']);
+    images.imageById('cartoon-2').difficulty = 3; // 後台把它調成困難
+    assert.deepEqual(images.pickImages(100, 'icons').map((i) => i.id).sort(), ['cartoon-1', 'cartoon-3']);
+    images.imageById('cartoon-1').difficulty = 2; images.imageById('cartoon-3').difficulty = 2;
+    assert.ok(images.pickImages(100, 'icons').every((i) => i.kind === 'icon'), '真實卡通都不簡單了 → 退回 SVG');
+  } finally { process.env.CARTOONS_DIR = noCartoons; images.loadImages(); }
 });

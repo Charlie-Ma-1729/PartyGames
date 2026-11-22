@@ -15,7 +15,7 @@ const SETTINGS_HTML = `
   <h2>記憶重畫規則 <span id="md-lockhint" class="note"></span></h2>
   <div class="grid">
     <label>回合數（幾張圖）<select id="md-rounds">${[1, 2, 3, 4, 5, 6, 8].map((n) => `<option value="${n}">${n} 張</option>`).join('')}</select></label>
-    <label>圖片難度<select id="md-level"><option value="icons">簡單卡通（海綿寶寶、凱蒂貓…）</option><option value="easy">簡化剪影（動漫角色）</option><option value="normal">普通（角色圖）</option><option value="hard">困難（作品海報）</option><option value="mixed">全部混合</option></select></label>
+    <label>圖片難度<select id="md-level"><option value="icons">簡單卡通（海綿寶寶、喜德…）</option><option value="easy">簡化剪影（動漫角色）</option><option value="normal">普通（角色圖）</option><option value="hard">困難（作品海報）</option><option value="mixed">全部混合</option></select></label>
     <label>看圖時間<select id="md-show"><option value="3">3 秒（很難）</option><option value="5">5 秒</option><option value="8">8 秒（輕鬆）</option></select></label>
     <label>作畫時間<select id="md-draw">${[45, 60, 75, 90, 120].map((n) => `<option value="${n}">${n} 秒</option>`).join('')}</select></label>
   </div>

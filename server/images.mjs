@@ -8,6 +8,8 @@ import { shuffle } from './protocol.mjs';
 import { getOverride } from './overrides.mjs';
 
 export const imageDir = () => process.env.IMAGES_DIR || path.join(ROOT, 'data', 'images');
+/** 真實的簡單卡通圖（scripts/fetch-cartoons.mjs：海綿寶寶、喜德…；圖片不進 git）。環境變數 CARTOONS_DIR 可換資料夾（測試用） */
+export const cartoonDir = () => process.env.CARTOONS_DIR || path.join(ROOT, 'data', 'cartoons');
 /** 程式生成的簡單卡通（scripts/make-icons.mjs，會進 git）。環境變數 ICONS_DIR 可換資料夾（測試用） */
 export const iconDir = () => process.env.ICONS_DIR || path.join(ROOT, 'data', 'icons');
 
@@ -28,7 +30,7 @@ function readManifest(dir) {
 
 export function loadImages() {
   cache.clear();
-  const list = [...readManifest(imageDir()), ...readManifest(iconDir())];
+  const list = [...readManifest(imageDir()), ...readManifest(cartoonDir()), ...readManifest(iconDir())];
   for (const i of list) { const ov = getOverride(`image:${i.id}`); if (ov) { i.baseDifficulty = i.baseDifficulty ?? i.difficulty; i.difficulty = ov.difficulty; } }
   images = list;
   return images.length;
@@ -36,10 +38,15 @@ export function loadImages() {
 loadImages();
 process.on('SIGHUP', () => { try { loadImages(); } catch (e) { console.error(e); } });
 
-/** 難度設定 → 會抽哪些難度等級 */
+/** 難度設定 → 會抽哪些難度等級（icons = 簡單卡通，見 inLevel） */
 export const LEVELS = { icons: [1], easy: [1], normal: [2], hard: [3], mixed: [1, 2, 3] };
 /** 這個難度設定下，哪些圖算數（icons = 只有程式生成的簡單卡通） */
-const inLevel = (i, level) => (level === 'icons' ? i.kind === 'icon' : (LEVELS[level] || LEVELS.mixed).includes(i.difficulty));
+const inLevel = (i, level) => {
+  if (level !== 'icons') return (LEVELS[level] || LEVELS.mixed).includes(i.difficulty);
+  // 簡單卡通：優先用真實卡通圖（cartoon，且難度沒被手動調高）；一張都沒有時才退回程式畫的簡化 SVG
+  const real = images.some((x) => x.kind === 'cartoon' && x.difficulty === 1);
+  return real ? i.kind === 'cartoon' && i.difficulty === 1 : i.kind === 'icon';
+};
 
 export const imageById = (id) => images.find((i) => i.id === id) || null;
 

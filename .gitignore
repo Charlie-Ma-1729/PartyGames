@@ -11,3 +11,5 @@ data/dubbing/videos/
 data/images/*
 !data/images/index.json
 data/cache/mistranslate-cache.json
+data/cartoons/*
+!data/cartoons/index.json

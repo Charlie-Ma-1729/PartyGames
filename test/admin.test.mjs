@@ -13,6 +13,7 @@ for (const i of imgs) writeFileSync(path.join(tmp, i.file), PNG);
 writeFileSync(path.join(tmp, 'index.json'), JSON.stringify({ images: imgs }));
 writeFileSync(path.join(tmp, 'clips.json'), JSON.stringify({ clips: [{ ref: 'yt:aqz-KE-bpKQ:165-173', title: '測試片段', tags: ['動畫'], addedAt: 1 }] }));
 writeFileSync(path.join(tmp, 'mt.json'), JSON.stringify({ lines: [{ id: 'm001', line: '測試台詞', work: '測試作品', aliases: [], year: 2000, genre: '動畫', character: null, variants: { 2: { chain: [{ lang: 'en', text: 'x' }, { lang: 'zh-TW', text: '亂翻' }] } } }] }));
+process.env.CARTOONS_DIR = path.join(tmpdir(), 'partygames-no-cartoons'); // 不要載入真實的卡通圖
 process.env.ICONS_DIR = path.join(tmpdir(), 'partygames-no-icons'); // 不要載入真實的簡單卡通
 process.env.IMAGES_DIR = tmp;
 process.env.DUBBING_DIR = tmp;

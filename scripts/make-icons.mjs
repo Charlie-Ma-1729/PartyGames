@@ -105,6 +105,32 @@ const ICONS = [
     <rect x="120" y="190" width="160" height="95" rx="40" fill="#fff" stroke="#222" stroke-width="4"/>
     <circle cx="200" cy="215" r="22" fill="#f8d030" stroke="#222" stroke-width="3"/>
     <ellipse cx="302" cy="130" rx="30" ry="48" fill="#fff" stroke="#222" stroke-width="4"/>` },
+  { id: 'sid', title: '喜德', alias: ['Sid', '懶惰喜德', '冰原歷險記', 'Ice Age'], body: `
+    <path d="M170 38 Q160 5 180 20 Q195 -5 205 22 Q225 5 228 38" fill="#8a6b45" stroke="#222" stroke-width="4"/>
+    <ellipse cx="200" cy="215" rx="95" ry="75" fill="#b39b74" stroke="#222" stroke-width="4"/>
+    <ellipse cx="200" cy="100" rx="88" ry="72" fill="#b39b74" stroke="#222" stroke-width="4"/>
+    <ellipse cx="200" cy="125" rx="62" ry="45" fill="#e6d8b4"/>
+    <circle cx="170" cy="78" r="28" fill="#fff" stroke="#222" stroke-width="4"/><circle cx="230" cy="78" r="28" fill="#fff" stroke="#222" stroke-width="4"/>
+    <circle cx="176" cy="82" r="9" fill="#222"/><circle cx="224" cy="82" r="9" fill="#222"/>
+    <ellipse cx="200" cy="112" rx="16" ry="10" fill="#3a2a1a"/>
+    <path d="M150 135 Q200 170 250 135" fill="#7a2e2e" stroke="#222" stroke-width="4"/>
+    <rect x="186" y="140" width="13" height="24" rx="3" fill="#fff" stroke="#222" stroke-width="3"/><rect x="201" y="140" width="13" height="24" rx="3" fill="#fff" stroke="#222" stroke-width="3"/>
+    <ellipse cx="95" cy="205" rx="22" ry="48" transform="rotate(25 95 205)" fill="#b39b74" stroke="#222" stroke-width="4"/><ellipse cx="305" cy="205" rx="22" ry="48" transform="rotate(-25 305 205)" fill="#b39b74" stroke="#222" stroke-width="4"/>` },
+  { id: 'manny', title: '曼尼', alias: ['猛瑪象曼尼', 'Manny', '冰原歷險記', 'Ice Age'], body: `
+    <path d="M40 80 Q10 200 70 250 Q110 180 100 110Z" fill="#8a5a36" stroke="#222" stroke-width="4"/><path d="M360 80 Q390 200 330 250 Q290 180 300 110Z" fill="#8a5a36" stroke="#222" stroke-width="4"/>
+    <ellipse cx="200" cy="120" rx="115" ry="95" fill="#8a5a36" stroke="#222" stroke-width="4"/>
+    <path d="M120 40 Q200 -10 280 40 Q200 70 120 40Z" fill="#6e4528" stroke="#222" stroke-width="3"/>
+    ${eye(160, 105, 14, 6)}${eye(240, 105, 14, 6)}
+    <path d="M180 130 Q175 230 215 260 Q235 240 225 215 Q215 190 220 130Z" fill="#8a5a36" stroke="#222" stroke-width="4"/>
+    <path d="M115 150 Q90 235 150 252 Q130 215 140 175Z" fill="#f4ecd0" stroke="#222" stroke-width="3"/><path d="M285 150 Q310 235 250 252 Q270 215 260 175Z" fill="#f4ecd0" stroke="#222" stroke-width="3"/>` },
+  { id: 'scrat', title: '斯誇特', alias: ['Scrat', '松鼠', '冰原歷險記', 'Ice Age'], body: `
+    <path d="M300 250 Q390 200 360 110 Q350 60 310 75 Q345 110 320 160 Q300 200 270 215Z" fill="#8f7a58" stroke="#222" stroke-width="4"/>
+    <ellipse cx="200" cy="200" rx="65" ry="75" fill="#8f7a58" stroke="#222" stroke-width="4"/>
+    <polygon points="145,80 150,15 180,60" fill="#8f7a58" stroke="#222" stroke-width="4"/><polygon points="255,80 250,15 220,60" fill="#8f7a58" stroke="#222" stroke-width="4"/>
+    <ellipse cx="200" cy="105" rx="68" ry="58" fill="#8f7a58" stroke="#222" stroke-width="4"/>
+    ${eye(172, 92, 20, 7)}${eye(228, 92, 20, 7)}<ellipse cx="200" cy="130" rx="9" ry="7" fill="#222"/>
+    <rect x="190" y="136" width="9" height="20" fill="#fff" stroke="#222" stroke-width="2"/><rect x="201" y="136" width="9" height="20" fill="#fff" stroke="#222" stroke-width="2"/>
+    <ellipse cx="120" cy="225" rx="32" ry="26" fill="#6b4a22" stroke="#222" stroke-width="4"/><path d="M95 215 Q120 190 145 215" fill="#4a3216" stroke="#222" stroke-width="3"/>` },
 ];
 
 mkdirSync(OUT, { recursive: true });

@@ -216,6 +216,57 @@
    "h": 300,
    "difficulty": 1,
    "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-sid",
+   "title": "喜德",
+   "alias": [
+    "Sid",
+    "懶惰喜德",
+    "冰原歷險記",
+    "Ice Age"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "sid.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-manny",
+   "title": "曼尼",
+   "alias": [
+    "猛瑪象曼尼",
+    "Manny",
+    "冰原歷險記",
+    "Ice Age"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "manny.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-scrat",
+   "title": "斯誇特",
+   "alias": [
+    "Scrat",
+    "松鼠",
+    "冰原歷險記",
+    "Ice Age"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "scrat.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
   }
  ]
 }

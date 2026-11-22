@@ -9,7 +9,7 @@ let input = null;
 let bestPick = null;
 let funnyPick = null;
 
-const D = { state: null, idx: 0, image: null, gallery: null, reveal: null, final: null, tick: null, tool: { ci: 0, w: 8 }, myVote: null, done: false, sel: { best: null, funny: null } };
+const D = { state: null, idx: 0, image: null, gallery: null, reveal: null, final: null, tick: null, tool: { ci: 0, w: 8 }, myVote: null, myKey: null, done: false, sel: { best: null, funny: null } };
 
 const SETTINGS_HTML = `
   <h2>記憶重畫規則 <span id="md-lockhint" class="note"></span></h2>
@@ -115,7 +115,7 @@ const readSettings = () => ({ rounds: Number($('md-rounds').value), level: $('md
 
 // ===================== 進入／離開 =====================
 function resetRound(idx) {
-  D.idx = idx; D.image = null; D.gallery = null; D.reveal = null; D.myVote = null; D.done = false; D.sel = { best: null, funny: null };
+  D.idx = idx; D.image = null; D.gallery = null; D.reveal = null; D.myVote = null; D.myKey = null; D.done = false; D.sel = { best: null, funny: null };
   if (input) input.reset();
 }
 function enter() {
@@ -133,6 +133,7 @@ function message(m) {
     case 'state': return onState(m);
     case 'show': resetRound(m.idx); D.image = m.image; board.clear(); renderStage(); return;
     case 'gallery': D.gallery = m; D.image = m.image || D.image; if (D.idx !== m.idx) D.idx = m.idx; renderGallery(); return;
+    case 'mykey': D.myKey = m.key; renderVoteBox(); return;
     case 'myvote': D.myVote = m; D.sel = { best: m.best, funny: m.funny }; renderVoteBox(); return;
     case 'reveal': return onReveal(m);
     case 'final': return onFinal(m);
@@ -202,11 +203,11 @@ function renderVoteBox() {
   const g = D.gallery; const s = D.state;
   if (!g || !s || s.phase !== 'vote' || !isPlayer()) return;
   const keys = g.items.map((i) => i.key);
-  const sig = keys.join('');
+  const sig = keys.join('') + (D.myKey || '');
   if ($('md-best').dataset.sig !== sig) {
     const mk = (box, onPick, withSelf) => {
       box.replaceChildren();
-      const row = pickRow(keys.map((k) => ({ id: k, label: k })), onPick);
+      const row = pickRow(keys.map((k) => ({ id: k, label: k, disabled: k === D.myKey, sub: k === D.myKey ? '（你的畫）' : '' })), onPick);
       box.append(row.root); box.dataset.sig = sig;
       return row;
     };

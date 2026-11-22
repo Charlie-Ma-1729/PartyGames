@@ -148,6 +148,7 @@ export class MemoryDrawGame extends GameBase {
       t: 'gallery', idx: r.idx, image: r.url, endsAt: r.endsAt, serverNow: Date.now(),
       items: authors.map((id) => ({ key: r.keyOf.get(id), ops: this.seats.get(id) ? this.seats.get(id).ops : [] })),
     });
+    for (const id of r.ids) this.sendTo(this.seats.get(id), { t: 'mykey', key: r.keyOf.get(id) }); // 告訴每個人哪張是自己的（投票時要禁選）
     this._broadcastState();
     this.after('phase', r.endsAt - Date.now(), () => this._reveal());
   }
@@ -225,6 +226,7 @@ export class MemoryDrawGame extends GameBase {
     if (r && this.phase === 'vote') {
       const order = [...r.idOf.keys()].sort();
       this.send(conn, { t: 'gallery', idx: r.idx, image: r.url, endsAt: r.endsAt, serverNow: Date.now(), items: order.map((k) => ({ key: k, ops: this.seats.get(r.idOf.get(k)) ? this.seats.get(r.idOf.get(k)).ops : [] })) });
+      if (member && r.keyOf.has(member.id)) this.send(conn, { t: 'mykey', key: r.keyOf.get(member.id) });
       if (member && r.best && r.best.has(member.id)) {
         const k = r.keyOf.get(r.best.votes.get(member.id));
         const f = r.funny.votes.get(member.id);

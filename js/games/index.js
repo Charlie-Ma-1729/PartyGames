@@ -6,5 +6,6 @@ import coopdraw from './coopdraw/index.js';
 import soramimi from './soramimi/index.js';
 import fakeartist from './fakeartist/index.js';
 import memorydraw from './memorydraw/index.js';
+import blindpaint from './blindpaint/index.js';
 
-export const GAME_MODULES = { songguess, dubbing, headsup, coopdraw, soramimi, fakeartist, memorydraw };
+export const GAME_MODULES = { songguess, dubbing, headsup, coopdraw, soramimi, fakeartist, memorydraw, blindpaint };

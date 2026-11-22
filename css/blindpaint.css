@@ -1,0 +1,13 @@
+/* 盲畫指揮（版面沿用合力塗鴉的 .cd-*、假畫家的 .fa-over） */
+.bp-wrap { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: flex-start; }
+.bp-wrap .cd-stage { flex: 1 1 380px; margin: 0; }
+.bp-ref { flex: 0 1 300px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.bp-ref img { width: 100%; max-height: 360px; object-fit: contain; border-radius: 12px; background: #fff; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4); }
+.bp-ref span { color: var(--muted); font-size: 14px; }
+.bp-cur { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; border: 2px solid #e63946; background: rgba(230, 57, 70, 0.25); pointer-events: none; }
+.fa-over.nocursor { cursor: none; }
+.bp-blind { position: absolute; left: 0; right: 0; bottom: 0; padding: 6px 10px; text-align: center; font-size: 14px; background: rgba(15, 16, 32, 0.8); color: #ffd166; pointer-events: none; }
+.bp-targetbox { background: #fff; border-radius: 12px; padding: 6px; margin: 0 auto 10px; max-width: 380px; text-align: center; }
+.bp-targetbox img { max-width: 100%; max-height: 340px; object-fit: contain; }
+#bp-result { text-align: center; }
+#bp-result .rank-table { margin: 0 auto 14px; }

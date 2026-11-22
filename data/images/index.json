@@ -1,0 +1,3056 @@
+{
+ "generated": "2026-11-22T02:52:18.652Z",
+ "source": "AniList",
+ "images": [
+  {
+   "id": "a16498-cover",
+   "title": "進撃の巨人",
+   "alias": [
+    "Shingeki no Kyojin",
+    "Attack on Titan"
+   ],
+   "character": null,
+   "kind": "cover",
+   "file": "a16498-cover.jpg",
+   "w": 347,
+   "h": 480,
+   "difficulty": 3,
+   "source": "https://anilist.co/anime/16498"
+  },
+  {
+   "id": "a16498-banner",
+   "title": "進撃の巨人",
+   "alias": [
+    "Shingeki no Kyojin",
+    "Attack on Titan"
+   ],
+   "character": null,
+   "kind": "banner",
+   "file": "a16498-banner.jpg",
+   "w": 480,
+   "h": 101,
+   "difficulty": 3,
+   "source": "https://anilist.co/anime/16498"
+  },
+  {
+   "id": "c40881",
+   "title": "進撃の巨人",
+   "alias": [
+    "Shingeki no Kyojin",
+    "Attack on Titan"
+   ],
+   "character": "ミカサ・アッカーマン",
+   "kind": "character",
+   "file": "c40881.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/40881"
+  },
+  {
+   "id": "c40881-s",
+   "title": "進撃の巨人",
+   "alias": [
+    "Shingeki no Kyojin",
+    "Attack on Titan"
+   ],
+   "character": "ミカサ・アッカーマン",
+   "kind": "character",
+   "file": "c40881-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/40881"
+  },
+  {
+   "id": "c40882",
+   "title": "進撃の巨人",
+   "alias": [
+    "Shingeki no Kyojin",
+    "Attack on Titan"
+   ],
+   "character": "エレン・イェーガー",
+   "kind": "character",
+   "file": "c40882.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/40882"
+  },
+  {
+   "id": "c40882-s",
+   "title": "進撃の巨人",
+   "alias": [
+    "Shingeki no Kyojin",
+    "Attack on Titan"
+   ],
+   "character": "エレン・イェーガー",
+   "kind": "character",
+   "file": "c40882-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/40882"
+  },
+  {
+   "id": "c46494",
+   "title": "進撃の巨人",
+   "alias": [
+    "Shingeki no Kyojin",
+    "Attack on Titan"
+   ],
+   "character": "アルミン・アルレルト",
+   "kind": "character",
+   "file": "c46494.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/46494"
+  },
+  {
+   "id": "c46494-s",
+   "title": "進撃の巨人",
+   "alias": [
+    "Shingeki no Kyojin",
+    "Attack on Titan"
+   ],
+   "character": "アルミン・アルレルト",
+   "kind": "character",
+   "file": "c46494-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/46494"
+  },
+  {
+   "id": "a101922-cover",
+   "title": "鬼滅の刃",
+   "alias": [
+    "Kimetsu no Yaiba",
+    "Demon Slayer: Kimetsu no Yaiba"
+   ],
+   "character": null,
+   "kind": "cover",
+   "file": "a101922-cover.jpg",
+   "w": 346,
+   "h": 480,
+   "difficulty": 3,
+   "source": "https://anilist.co/anime/101922"
+  },
+  {
+   "id": "a101922-banner",
+   "title": "鬼滅の刃",
+   "alias": [
+    "Kimetsu no Yaiba",
+    "Demon Slayer: Kimetsu no Yaiba"
+   ],
+   "character": null,
+   "kind": "banner",
+   "file": "a101922-banner.jpg",
+   "w": 480,
+   "h": 147,
+   "difficulty": 3,
+   "source": "https://anilist.co/anime/101922"
+  },
+  {
+   "id": "c126071",
+   "title": "鬼滅の刃",
+   "alias": [
+    "Kimetsu no Yaiba",
+    "Demon Slayer: Kimetsu no Yaiba"
+   ],
+   "character": "竈門炭治郎",
+   "kind": "character",
+   "file": "c126071.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/126071"
+  },
+  {
+   "id": "c126071-s",
+   "title": "鬼滅の刃",
+   "alias": [
+    "Kimetsu no Yaiba",
+    "Demon Slayer: Kimetsu no Yaiba"
+   ],
+   "character": "竈門炭治郎",
+   "kind": "character",
+   "file": "c126071-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/126071"
+  },
+  {
+   "id": "c127518",
+   "title": "鬼滅の刃",
+   "alias": [
+    "Kimetsu no Yaiba",
+    "Demon Slayer: Kimetsu no Yaiba"
+   ],
+   "character": "竈門禰豆子",
+   "kind": "character",
+   "file": "c127518.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/127518"
+  },
+  {
+   "id": "c127518-s",
+   "title": "鬼滅の刃",
+   "alias": [
+    "Kimetsu no Yaiba",
+    "Demon Slayer: Kimetsu no Yaiba"
+   ],
+   "character": "竈門禰豆子",
+   "kind": "character",
+   "file": "c127518-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/127518"
+  },
+  {
+   "id": "c129130",
+   "title": "鬼滅の刃",
+   "alias": [
+    "Kimetsu no Yaiba",
+    "Demon Slayer: Kimetsu no Yaiba"
+   ],
+   "character": "嘴平伊之助",
+   "kind": "character",
+   "file": "c129130.jpg",
+   "w": 230,
+   "h": 344,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/129130"
+  },
+  {
+   "id": "c129130-s",
+   "title": "鬼滅の刃",
+   "alias": [
+    "Kimetsu no Yaiba",
+    "Demon Slayer: Kimetsu no Yaiba"
+   ],
+   "character": "嘴平伊之助",
+   "kind": "character",
+   "file": "c129130-s.jpg",
+   "w": 230,
+   "h": 344,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/129130"
+  },
+  {
+   "id": "a113415-cover",
+   "title": "呪術廻戦",
+   "alias": [
+    "Jujutsu Kaisen",
+    "JUJUTSU KAISEN"
+   ],
+   "character": null,
+   "kind": "cover",
+   "file": "a113415-cover.jpg",
+   "w": 343,
+   "h": 480,
+   "difficulty": 3,
+   "source": "https://anilist.co/anime/113415"
+  },
+  {
+   "id": "a113415-banner",
+   "title": "呪術廻戦",
+   "alias": [
+    "Jujutsu Kaisen",
+    "JUJUTSU KAISEN"
+   ],
+   "character": null,
+   "kind": "banner",
+   "file": "a113415-banner.jpg",
+   "w": 480,
+   "h": 101,
+   "difficulty": 3,
+   "source": "https://anilist.co/anime/113415"
+  },
+  {
+   "id": "c126635",
+   "title": "呪術廻戦",
+   "alias": [
+    "Jujutsu Kaisen",
+    "JUJUTSU KAISEN"
+   ],
+   "character": "伏黒恵",
+   "kind": "character",
+   "file": "c126635.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/126635"
+  },
+  {
+   "id": "c126635-s",
+   "title": "呪術廻戦",
+   "alias": [
+    "Jujutsu Kaisen",
+    "JUJUTSU KAISEN"
+   ],
+   "character": "伏黒恵",
+   "kind": "character",
+   "file": "c126635-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/126635"
+  },
+  {
+   "id": "c127212",
+   "title": "呪術廻戦",
+   "alias": [
+    "Jujutsu Kaisen",
+    "JUJUTSU KAISEN"
+   ],
+   "character": "虎杖悠仁",
+   "kind": "character",
+   "file": "c127212.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/127212"
+  },
+  {
+   "id": "c127212-s",
+   "title": "呪術廻戦",
+   "alias": [
+    "Jujutsu Kaisen",
+    "JUJUTSU KAISEN"
+   ],
+   "character": "虎杖悠仁",
+   "kind": "character",
+   "file": "c127212-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/127212"
+  },
+  {
+   "id": "c127691",
+   "title": "呪術廻戦",
+   "alias": [
+    "Jujutsu Kaisen",
+    "JUJUTSU KAISEN"
+   ],
+   "character": "五条悟",
+   "kind": "character",
+   "file": "c127691.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/127691"
+  },
+  {
+   "id": "c127691-s",
+   "title": "呪術廻戦",
+   "alias": [
+    "Jujutsu Kaisen",
+    "JUJUTSU KAISEN"
+   ],
+   "character": "五条悟",
+   "kind": "character",
+   "file": "c127691-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/127691"
+  },
+  {
+   "id": "a1535-cover",
+   "title": "DEATH NOTE",
+   "alias": [
+    "Death Note"
+   ],
+   "character": null,
+   "kind": "cover",
+   "file": "a1535-cover.jpg",
+   "w": 339,
+   "h": 480,
+   "difficulty": 3,
+   "source": "https://anilist.co/anime/1535"
+  },
+  {
+   "id": "a1535-banner",
+   "title": "DEATH NOTE",
+   "alias": [
+    "Death Note"
+   ],
+   "character": null,
+   "kind": "banner",
+   "file": "a1535-banner.jpg",
+   "w": 480,
+   "h": 109,
+   "difficulty": 3,
+   "source": "https://anilist.co/anime/1535"
+  },
+  {
+   "id": "c71",
+   "title": "DEATH NOTE",
+   "alias": [
+    "Death Note"
+   ],
+   "character": "エル・ローライト",
+   "kind": "character",
+   "file": "c71.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/71"
+  },
+  {
+   "id": "c71-s",
+   "title": "DEATH NOTE",
+   "alias": [
+    "Death Note"
+   ],
+   "character": "エル・ローライト",
+   "kind": "character",
+   "file": "c71-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/71"
+  },
+  {
+   "id": "c75",
+   "title": "DEATH NOTE",
+   "alias": [
+    "Death Note"
+   ],
+   "character": "リューク",
+   "kind": "character",
+   "file": "c75.jpg",
+   "w": 230,
+   "h": 346,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/75"
+  },
+  {
+   "id": "c75-s",
+   "title": "DEATH NOTE",
+   "alias": [
+    "Death Note"
+   ],
+   "character": "リューク",
+   "kind": "character",
+   "file": "c75-s.jpg",
+   "w": 230,
+   "h": 346,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/75"
+  },
+  {
+   "id": "c80",
+   "title": "DEATH NOTE",
+   "alias": [
+    "Death Note"
+   ],
+   "character": "夜神月",
+   "kind": "character",
+   "file": "c80.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/80"
+  },
+  {
+   "id": "c80-s",
+   "title": "DEATH NOTE",
+   "alias": [
+    "Death Note"
+   ],
+   "character": "夜神月",
+   "kind": "character",
+   "file": "c80-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/80"
+  },
+  {
+   "id": "a21459-cover",
+   "title": "僕のヒーローアカデミア",
+   "alias": [
+    "Boku no Hero Academia",
+    "My Hero Academia"
+   ],
+   "character": null,
+   "kind": "cover",
+   "file": "a21459-cover.jpg",
+   "w": 338,
+   "h": 480,
+   "difficulty": 3,
+   "source": "https://anilist.co/anime/21459"
+  },
+  {
+   "id": "a21459-banner",
+   "title": "僕のヒーローアカデミア",
+   "alias": [
+    "Boku no Hero Academia",
+    "My Hero Academia"
+   ],
+   "character": null,
+   "kind": "banner",
+   "file": "a21459-banner.jpg",
+   "w": 480,
+   "h": 101,
+   "difficulty": 3,
+   "source": "https://anilist.co/anime/21459"
+  },
+  {
+   "id": "c88892",
+   "title": "僕のヒーローアカデミア",
+   "alias": [
+    "Boku no Hero Academia",
+    "My Hero Academia"
+   ],
+   "character": "爆豪勝己",
+   "kind": "character",
+   "file": "c88892.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/88892"
+  },
+  {
+   "id": "c88892-s",
+   "title": "僕のヒーローアカデミア",
+   "alias": [
+    "Boku no Hero Academia",
+    "My Hero Academia"
+   ],
+   "character": "爆豪勝己",
+   "kind": "character",
+   "file": "c88892-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/88892"
+  },
+  {
+   "id": "c89028",
+   "title": "僕のヒーローアカデミア",
+   "alias": [
+    "Boku no Hero Academia",
+    "My Hero Academia"
+   ],
+   "character": "緑谷出久",
+   "kind": "character",
+   "file": "c89028.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/89028"
+  },
+  {
+   "id": "c89028-s",
+   "title": "僕のヒーローアカデミア",
+   "alias": [
+    "Boku no Hero Academia",
+    "My Hero Academia"
+   ],
+   "character": "緑谷出久",
+   "kind": "character",
+   "file": "c89028-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/89028"
+  },
+  {
+   "id": "c89221",
+   "title": "僕のヒーローアカデミア",
+   "alias": [
+    "Boku no Hero Academia",
+    "My Hero Academia"
+   ],
+   "character": "麗日お茶子",
+   "kind": "character",
+   "file": "c89221.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/89221"
+  },
+  {
+   "id": "c89221-s",
+   "title": "僕のヒーローアカデミア",
+   "alias": [
+    "Boku no Hero Academia",
+    "My Hero Academia"
+   ],
+   "character": "麗日お茶子",
+   "kind": "character",
+   "file": "c89221-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/89221"
+  },
+  {
+   "id": "a11061-cover",
+   "title": "HUNTER×HUNTER (2011)",
+   "alias": [
+    "Hunter x Hunter (2011)"
+   ],
+   "character": null,
+   "kind": "cover",
+   "file": "a11061-cover.jpg",
+   "w": 339,
+   "h": 480,
+   "difficulty": 3,
+   "source": "https://anilist.co/anime/11061"
+  },
+  {
+   "id": "a11061-banner",
+   "title": "HUNTER×HUNTER (2011)",
+   "alias": [
+    "Hunter x Hunter (2011)"
+   ],
+   "character": null,
+   "kind": "banner",
+   "file": "a11061-banner.jpg",
+   "w": 480,
+   "h": 101,
+   "difficulty": 3,
+   "source": "https://anilist.co/anime/11061"
+  },
+  {
+   "id": "c27",
+   "title": "HUNTER×HUNTER (2011)",
+   "alias": [
+    "Hunter x Hunter (2011)"
+   ],
+   "character": "キルア=ゾルディック",
+   "kind": "character",
+   "file": "c27.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/27"
+  },
+  {
+   "id": "c27-s",
+   "title": "HUNTER×HUNTER (2011)",
+   "alias": [
+    "Hunter x Hunter (2011)"
+   ],
+   "character": "キルア=ゾルディック",
+   "kind": "character",
+   "file": "c27-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/27"
+  },
+  {
+   "id": "c28",
+   "title": "HUNTER×HUNTER (2011)",
+   "alias": [
+    "Hunter x Hunter (2011)"
+   ],
+   "character": "クラピカ",
+   "kind": "character",
+   "file": "c28.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/28"
+  },
+  {
+   "id": "c28-s",
+   "title": "HUNTER×HUNTER (2011)",
+   "alias": [
+    "Hunter x Hunter (2011)"
+   ],
+   "character": "クラピカ",
+   "kind": "character",
+   "file": "c28-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/28"
+  },
+  {
+   "id": "c29",
+   "title": "HUNTER×HUNTER (2011)",
+   "alias": [
+    "Hunter x Hunter (2011)"
+   ],
+   "character": "レオリオ・パラディナイト",
+   "kind": "character",
+   "file": "c29.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/29"
+  },
+  {
+   "id": "c29-s",
+   "title": "HUNTER×HUNTER (2011)",
+   "alias": [
+    "Hunter x Hunter (2011)"
+   ],
+   "character": "レオリオ・パラディナイト",
+   "kind": "character",
+   "file": "c29-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/29"
+  },
+  {
+   "id": "a21087-cover",
+   "title": "ワンパンマン",
+   "alias": [
+    "One Punch Man",
+    "One-Punch Man"
+   ],
+   "character": null,
+   "kind": "cover",
+   "file": "a21087-cover.jpg",
+   "w": 340,
+   "h": 480,
+   "difficulty": 3,
+   "source": "https://anilist.co/anime/21087"
+  },
+  {
+   "id": "a21087-banner",
+   "title": "ワンパンマン",
+   "alias": [
+    "One Punch Man",
+    "One-Punch Man"
+   ],
+   "character": null,
+   "kind": "banner",
+   "file": "a21087-banner.jpg",
+   "w": 480,
+   "h": 101,
+   "difficulty": 3,
+   "source": "https://anilist.co/anime/21087"
+  },
+  {
+   "id": "c73935",
+   "title": "ワンパンマン",
+   "alias": [
+    "One Punch Man",
+    "One-Punch Man"
+   ],
+   "character": "サイタマ",
+   "kind": "character",
+   "file": "c73935.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/73935"
+  },
+  {
+   "id": "c73935-s",
+   "title": "ワンパンマン",
+   "alias": [
+    "One Punch Man",
+    "One-Punch Man"
+   ],
+   "character": "サイタマ",
+   "kind": "character",
+   "file": "c73935-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/73935"
+  },
+  {
+   "id": "c73979",
+   "title": "ワンパンマン",
+   "alias": [
+    "One Punch Man",
+    "One-Punch Man"
+   ],
+   "character": "ジェノス",
+   "kind": "character",
+   "file": "c73979.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/73979"
+  },
+  {
+   "id": "c73979-s",
+   "title": "ワンパンマン",
+   "alias": [
+    "One Punch Man",
+    "One-Punch Man"
+   ],
+   "character": "ジェノス",
+   "kind": "character",
+   "file": "c73979-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/73979"
+  },
+  {
+   "id": "c8060",
+   "title": "ワンパンマン",
+   "alias": [
+    "One Punch Man",
+    "One-Punch Man"
+   ],
+   "character": "ジーナス博士",
+   "kind": "character",
+   "file": "c8060.jpg",
+   "w": 230,
+   "h": 358,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/8060"
+  },
+  {
+   "id": "c8060-s",
+   "title": "ワンパンマン",
+   "alias": [
+    "One Punch Man",
+    "One-Punch Man"
+   ],
+   "character": "ジーナス博士",
+   "kind": "character",
+   "file": "c8060-s.jpg",
+   "w": 230,
+   "h": 358,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/8060"
+  },
+  {
+   "id": "a21-cover",
+   "title": "ONE PIECE",
+   "alias": [],
+   "character": null,
+   "kind": "cover",
+   "file": "a21-cover.jpg",
+   "w": 320,
+   "h": 480,
+   "difficulty": 3,
+   "source": "https://anilist.co/anime/21"
+  },
+  {
+   "id": "a21-banner",
+   "title": "ONE PIECE",
+   "alias": [],
+   "character": null,
+   "kind": "banner",
+   "file": "a21-banner.jpg",
+   "w": 480,
+   "h": 101,
+   "difficulty": 3,
+   "source": "https://anilist.co/anime/21"
+  },
+  {
+   "id": "c40",
+   "title": "ONE PIECE",
+   "alias": [],
+   "character": "モンキー・D・ルフィ",
+   "kind": "character",
+   "file": "c40.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/40"
+  },
+  {
+   "id": "c40-s",
+   "title": "ONE PIECE",
+   "alias": [],
+   "character": "モンキー・D・ルフィ",
+   "kind": "character",
+   "file": "c40-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/40"
+  },
+  {
+   "id": "c61",
+   "title": "ONE PIECE",
+   "alias": [],
+   "character": "ニコロビン",
+   "kind": "character",
+   "file": "c61.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/61"
+  },
+  {
+   "id": "c61-s",
+   "title": "ONE PIECE",
+   "alias": [],
+   "character": "ニコロビン",
+   "kind": "character",
+   "file": "c61-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/61"
+  },
+  {
+   "id": "c62",
+   "title": "ONE PIECE",
+   "alias": [],
+   "character": "ロロノア・ゾロ",
+   "kind": "character",
+   "file": "c62.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/62"
+  },
+  {
+   "id": "c62-s",
+   "title": "ONE PIECE",
+   "alias": [],
+   "character": "ロロノア・ゾロ",
+   "kind": "character",
+   "file": "c62-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/62"
+  },
+  {
+   "id": "a20605-cover",
+   "title": "東京喰種 トーキョーグール",
+   "alias": [
+    "Tokyo Ghoul",
+    "Tokyo Ghoul"
+   ],
+   "character": null,
+   "kind": "cover",
+   "file": "a20605-cover.jpg",
+   "w": 230,
+   "h": 325,
+   "difficulty": 3,
+   "source": "https://anilist.co/anime/20605"
+  },
+  {
+   "id": "a20605-banner",
+   "title": "東京喰種 トーキョーグール",
+   "alias": [
+    "Tokyo Ghoul",
+    "Tokyo Ghoul"
+   ],
+   "character": null,
+   "kind": "banner",
+   "file": "a20605-banner.jpg",
+   "w": 480,
+   "h": 190,
+   "difficulty": 3,
+   "source": "https://anilist.co/anime/20605"
+  },
+  {
+   "id": "c87275",
+   "title": "東京喰種 トーキョーグール",
+   "alias": [
+    "Tokyo Ghoul",
+    "Tokyo Ghoul"
+   ],
+   "character": "金木研",
+   "kind": "character",
+   "file": "c87275.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/87275"
+  },
+  {
+   "id": "c87275-s",
+   "title": "東京喰種 トーキョーグール",
+   "alias": [
+    "Tokyo Ghoul",
+    "Tokyo Ghoul"
+   ],
+   "character": "金木研",
+   "kind": "character",
+   "file": "c87275-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/87275"
+  },
+  {
+   "id": "c87277",
+   "title": "東京喰種 トーキョーグール",
+   "alias": [
+    "Tokyo Ghoul",
+    "Tokyo Ghoul"
+   ],
+   "character": "霧嶋董香",
+   "kind": "character",
+   "file": "c87277.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/87277"
+  },
+  {
+   "id": "c87277-s",
+   "title": "東京喰種 トーキョーグール",
+   "alias": [
+    "Tokyo Ghoul",
+    "Tokyo Ghoul"
+   ],
+   "character": "霧嶋董香",
+   "kind": "character",
+   "file": "c87277-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/87277"
+  },
+  {
+   "id": "c88293",
+   "title": "東京喰種 トーキョーグール",
+   "alias": [
+    "Tokyo Ghoul",
+    "Tokyo Ghoul"
+   ],
+   "character": "笛口雛実",
+   "kind": "character",
+   "file": "c88293.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/88293"
+  },
+  {
+   "id": "c88293-s",
+   "title": "東京喰種 トーキョーグール",
+   "alias": [
+    "Tokyo Ghoul",
+    "Tokyo Ghoul"
+   ],
+   "character": "笛口雛実",
+   "kind": "character",
+   "file": "c88293-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/88293"
+  },
+  {
+   "id": "a20958-cover",
+   "title": "進撃の巨人 Season２",
+   "alias": [
+    "Shingeki no Kyojin Season 2",
+    "Attack on Titan Season 2"
+   ],
+   "character": null,
+   "kind": "cover",
+   "file": "a20958-cover.jpg",
+   "w": 341,
+   "h": 480,
+   "difficulty": 3,
+   "source": "https://anilist.co/anime/20958"
+  },
+  {
+   "id": "a20958-banner",
+   "title": "進撃の巨人 Season２",
+   "alias": [
+    "Shingeki no Kyojin Season 2",
+    "Attack on Titan Season 2"
+   ],
+   "character": null,
+   "kind": "banner",
+   "file": "a20958-banner.jpg",
+   "w": 480,
+   "h": 101,
+   "difficulty": 3,
+   "source": "https://anilist.co/anime/20958"
+  },
+  {
+   "id": "c46484",
+   "title": "進撃の巨人 Season２",
+   "alias": [
+    "Shingeki no Kyojin Season 2",
+    "Attack on Titan Season 2"
+   ],
+   "character": "ライナー・ブラウン",
+   "kind": "character",
+   "file": "c46484.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/46484"
+  },
+  {
+   "id": "c46484-s",
+   "title": "進撃の巨人 Season２",
+   "alias": [
+    "Shingeki no Kyojin Season 2",
+    "Attack on Titan Season 2"
+   ],
+   "character": "ライナー・ブラウン",
+   "kind": "character",
+   "file": "c46484-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/46484"
+  },
+  {
+   "id": "a5114-cover",
+   "title": "鋼の錬金術師 FULLMETAL ALCHEMIST",
+   "alias": [
+    "Hagane no Renkinjutsushi: FULLMETAL ALCHEMIST",
+    "Fullmetal Alchemist: Brotherhood"
+   ],
+   "character": null,
+   "kind": "cover",
+   "file": "a5114-cover.jpg",
+   "w": 341,
+   "h": 480,
+   "difficulty": 3,
+   "source": "https://anilist.co/anime/5114"
+  },
+  {
+   "id": "a5114-banner",
+   "title": "鋼の錬金術師 FULLMETAL ALCHEMIST",
+   "alias": [
+    "Hagane no Renkinjutsushi: FULLMETAL ALCHEMIST",
+    "Fullmetal Alchemist: Brotherhood"
+   ],
+   "character": null,
+   "kind": "banner",
+   "file": "a5114-banner.jpg",
+   "w": 480,
+   "h": 300,
+   "difficulty": 3,
+   "source": "https://anilist.co/anime/5114"
+  },
+  {
+   "id": "c11",
+   "title": "鋼の錬金術師 FULLMETAL ALCHEMIST",
+   "alias": [
+    "Hagane no Renkinjutsushi: FULLMETAL ALCHEMIST",
+    "Fullmetal Alchemist: Brotherhood"
+   ],
+   "character": "エドワード・エルリック",
+   "kind": "character",
+   "file": "c11.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/11"
+  },
+  {
+   "id": "c11-s",
+   "title": "鋼の錬金術師 FULLMETAL ALCHEMIST",
+   "alias": [
+    "Hagane no Renkinjutsushi: FULLMETAL ALCHEMIST",
+    "Fullmetal Alchemist: Brotherhood"
+   ],
+   "character": "エドワード・エルリック",
+   "kind": "character",
+   "file": "c11-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/11"
+  },
+  {
+   "id": "c12",
+   "title": "鋼の錬金術師 FULLMETAL ALCHEMIST",
+   "alias": [
+    "Hagane no Renkinjutsushi: FULLMETAL ALCHEMIST",
+    "Fullmetal Alchemist: Brotherhood"
+   ],
+   "character": "アルフォンス・エルリック",
+   "kind": "character",
+   "file": "c12.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/12"
+  },
+  {
+   "id": "c12-s",
+   "title": "鋼の錬金術師 FULLMETAL ALCHEMIST",
+   "alias": [
+    "Hagane no Renkinjutsushi: FULLMETAL ALCHEMIST",
+    "Fullmetal Alchemist: Brotherhood"
+   ],
+   "character": "アルフォンス・エルリック",
+   "kind": "character",
+   "file": "c12-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/12"
+  },
+  {
+   "id": "c63",
+   "title": "鋼の錬金術師 FULLMETAL ALCHEMIST",
+   "alias": [
+    "Hagane no Renkinjutsushi: FULLMETAL ALCHEMIST",
+    "Fullmetal Alchemist: Brotherhood"
+   ],
+   "character": "ウィンリィ・ロックベル",
+   "kind": "character",
+   "file": "c63.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/63"
+  },
+  {
+   "id": "c63-s",
+   "title": "鋼の錬金術師 FULLMETAL ALCHEMIST",
+   "alias": [
+    "Hagane no Renkinjutsushi: FULLMETAL ALCHEMIST",
+    "Fullmetal Alchemist: Brotherhood"
+   ],
+   "character": "ウィンリィ・ロックベル",
+   "kind": "character",
+   "file": "c63-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/63"
+  },
+  {
+   "id": "a20-cover",
+   "title": "NARUTO -ナルト-",
+   "alias": [
+    "NARUTO",
+    "Naruto"
+   ],
+   "character": null,
+   "kind": "cover",
+   "file": "a20-cover.jpg",
+   "w": 340,
+   "h": 480,
+   "difficulty": 3,
+   "source": "https://anilist.co/anime/20"
+  },
+  {
+   "id": "a20-banner",
+   "title": "NARUTO -ナルト-",
+   "alias": [
+    "NARUTO",
+    "Naruto"
+   ],
+   "character": null,
+   "kind": "banner",
+   "file": "a20-banner.jpg",
+   "w": 480,
+   "h": 101,
+   "difficulty": 3,
+   "source": "https://anilist.co/anime/20"
+  },
+  {
+   "id": "c13",
+   "title": "NARUTO -ナルト-",
+   "alias": [
+    "NARUTO",
+    "Naruto"
+   ],
+   "character": "うちはサスケ",
+   "kind": "character",
+   "file": "c13.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/13"
+  },
+  {
+   "id": "c13-s",
+   "title": "NARUTO -ナルト-",
+   "alias": [
+    "NARUTO",
+    "Naruto"
+   ],
+   "character": "うちはサスケ",
+   "kind": "character",
+   "file": "c13-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/13"
+  },
+  {
+   "id": "c17",
+   "title": "NARUTO -ナルト-",
+   "alias": [
+    "NARUTO",
+    "Naruto"
+   ],
+   "character": "うずまきナルト",
+   "kind": "character",
+   "file": "c17.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/17"
+  },
+  {
+   "id": "c17-s",
+   "title": "NARUTO -ナルト-",
+   "alias": [
+    "NARUTO",
+    "Naruto"
+   ],
+   "character": "うずまきナルト",
+   "kind": "character",
+   "file": "c17-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/17"
+  },
+  {
+   "id": "c85",
+   "title": "NARUTO -ナルト-",
+   "alias": [
+    "NARUTO",
+    "Naruto"
+   ],
+   "character": "はたけカカシ",
+   "kind": "character",
+   "file": "c85.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/85"
+  },
+  {
+   "id": "c85-s",
+   "title": "NARUTO -ナルト-",
+   "alias": [
+    "NARUTO",
+    "Naruto"
+   ],
+   "character": "はたけカカシ",
+   "kind": "character",
+   "file": "c85-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/85"
+  },
+  {
+   "id": "a20954-cover",
+   "title": "聲の形",
+   "alias": [
+    "Koe no Katachi",
+    "A Silent Voice"
+   ],
+   "character": null,
+   "kind": "cover",
+   "file": "a20954-cover.jpg",
+   "w": 339,
+   "h": 480,
+   "difficulty": 3,
+   "source": "https://anilist.co/anime/20954"
+  },
+  {
+   "id": "a20954-banner",
+   "title": "聲の形",
+   "alias": [
+    "Koe no Katachi",
+    "A Silent Voice"
+   ],
+   "character": null,
+   "kind": "banner",
+   "file": "a20954-banner.jpg",
+   "w": 480,
+   "h": 101,
+   "difficulty": 3,
+   "source": "https://anilist.co/anime/20954"
+  },
+  {
+   "id": "c80243",
+   "title": "聲の形",
+   "alias": [
+    "Koe no Katachi",
+    "A Silent Voice"
+   ],
+   "character": "西宮硝子",
+   "kind": "character",
+   "file": "c80243.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/80243"
+  },
+  {
+   "id": "c80243-s",
+   "title": "聲の形",
+   "alias": [
+    "Koe no Katachi",
+    "A Silent Voice"
+   ],
+   "character": "西宮硝子",
+   "kind": "character",
+   "file": "c80243-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/80243"
+  },
+  {
+   "id": "c80491",
+   "title": "聲の形",
+   "alias": [
+    "Koe no Katachi",
+    "A Silent Voice"
+   ],
+   "character": "石田将也",
+   "kind": "character",
+   "file": "c80491.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/80491"
+  },
+  {
+   "id": "c80491-s",
+   "title": "聲の形",
+   "alias": [
+    "Koe no Katachi",
+    "A Silent Voice"
+   ],
+   "character": "石田将也",
+   "kind": "character",
+   "file": "c80491-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/80491"
+  },
+  {
+   "id": "c89335",
+   "title": "聲の形",
+   "alias": [
+    "Koe no Katachi",
+    "A Silent Voice"
+   ],
+   "character": "西宮結絃",
+   "kind": "character",
+   "file": "c89335.jpg",
+   "w": 230,
+   "h": 358,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/89335"
+  },
+  {
+   "id": "c89335-s",
+   "title": "聲の形",
+   "alias": [
+    "Koe no Katachi",
+    "A Silent Voice"
+   ],
+   "character": "西宮結絃",
+   "kind": "character",
+   "file": "c89335-s.jpg",
+   "w": 230,
+   "h": 358,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/89335"
+  },
+  {
+   "id": "a11757-cover",
+   "title": "ソードアート・オンライン",
+   "alias": [
+    "Sword Art Online",
+    "Sword Art Online"
+   ],
+   "character": null,
+   "kind": "cover",
+   "file": "a11757-cover.jpg",
+   "w": 339,
+   "h": 480,
+   "difficulty": 3,
+   "source": "https://anilist.co/anime/11757"
+  },
+  {
+   "id": "a11757-banner",
+   "title": "ソードアート・オンライン",
+   "alias": [
+    "Sword Art Online",
+    "Sword Art Online"
+   ],
+   "character": null,
+   "kind": "banner",
+   "file": "a11757-banner.jpg",
+   "w": 480,
+   "h": 101,
+   "difficulty": 3,
+   "source": "https://anilist.co/anime/11757"
+  },
+  {
+   "id": "c36765",
+   "title": "ソードアート・オンライン",
+   "alias": [
+    "Sword Art Online",
+    "Sword Art Online"
+   ],
+   "character": "桐ヶ谷和人",
+   "kind": "character",
+   "file": "c36765.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/36765"
+  },
+  {
+   "id": "c36765-s",
+   "title": "ソードアート・オンライン",
+   "alias": [
+    "Sword Art Online",
+    "Sword Art Online"
+   ],
+   "character": "桐ヶ谷和人",
+   "kind": "character",
+   "file": "c36765-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/36765"
+  },
+  {
+   "id": "c36828",
+   "title": "ソードアート・オンライン",
+   "alias": [
+    "Sword Art Online",
+    "Sword Art Online"
+   ],
+   "character": "結城明日奈",
+   "kind": "character",
+   "file": "c36828.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/36828"
+  },
+  {
+   "id": "c36828-s",
+   "title": "ソードアート・オンライン",
+   "alias": [
+    "Sword Art Online",
+    "Sword Art Online"
+   ],
+   "character": "結城明日奈",
+   "kind": "character",
+   "file": "c36828-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/36828"
+  },
+  {
+   "id": "c36831",
+   "title": "ソードアート・オンライン",
+   "alias": [
+    "Sword Art Online",
+    "Sword Art Online"
+   ],
+   "character": "桐ヶ谷直葉",
+   "kind": "character",
+   "file": "c36831.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/36831"
+  },
+  {
+   "id": "c36831-s",
+   "title": "ソードアート・オンライン",
+   "alias": [
+    "Sword Art Online",
+    "Sword Art Online"
+   ],
+   "character": "桐ヶ谷直葉",
+   "kind": "character",
+   "file": "c36831-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/36831"
+  },
+  {
+   "id": "a21519-cover",
+   "title": "君の名は。",
+   "alias": [
+    "Kimi no Na wa.",
+    "Your Name."
+   ],
+   "character": null,
+   "kind": "cover",
+   "file": "a21519-cover.jpg",
+   "w": 320,
+   "h": 480,
+   "difficulty": 3,
+   "source": "https://anilist.co/anime/21519"
+  },
+  {
+   "id": "a21519-banner",
+   "title": "君の名は。",
+   "alias": [
+    "Kimi no Na wa.",
+    "Your Name."
+   ],
+   "character": null,
+   "kind": "banner",
+   "file": "a21519-banner.jpg",
+   "w": 480,
+   "h": 101,
+   "difficulty": 3,
+   "source": "https://anilist.co/anime/21519"
+  },
+  {
+   "id": "c121514",
+   "title": "君の名は。",
+   "alias": [
+    "Kimi no Na wa.",
+    "Your Name."
+   ],
+   "character": "宮水三葉",
+   "kind": "character",
+   "file": "c121514.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/121514"
+  },
+  {
+   "id": "c121514-s",
+   "title": "君の名は。",
+   "alias": [
+    "Kimi no Na wa.",
+    "Your Name."
+   ],
+   "character": "宮水三葉",
+   "kind": "character",
+   "file": "c121514-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/121514"
+  },
+  {
+   "id": "c121516",
+   "title": "君の名は。",
+   "alias": [
+    "Kimi no Na wa.",
+    "Your Name."
+   ],
+   "character": "立花瀧",
+   "kind": "character",
+   "file": "c121516.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/121516"
+  },
+  {
+   "id": "c121516-s",
+   "title": "君の名は。",
+   "alias": [
+    "Kimi no Na wa.",
+    "Your Name."
+   ],
+   "character": "立花瀧",
+   "kind": "character",
+   "file": "c121516-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/121516"
+  },
+  {
+   "id": "c121517",
+   "title": "君の名は。",
+   "alias": [
+    "Kimi no Na wa.",
+    "Your Name."
+   ],
+   "character": "藤井司",
+   "kind": "character",
+   "file": "c121517.jpg",
+   "w": 230,
+   "h": 358,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/121517"
+  },
+  {
+   "id": "c121517-s",
+   "title": "君の名は。",
+   "alias": [
+    "Kimi no Na wa.",
+    "Your Name."
+   ],
+   "character": "藤井司",
+   "kind": "character",
+   "file": "c121517-s.jpg",
+   "w": 230,
+   "h": 358,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/121517"
+  },
+  {
+   "id": "a99147-cover",
+   "title": "進撃の巨人 Season３",
+   "alias": [
+    "Shingeki no Kyojin Season 3",
+    "Attack on Titan Season 3"
+   ],
+   "character": null,
+   "kind": "cover",
+   "file": "a99147-cover.jpg",
+   "w": 350,
+   "h": 480,
+   "difficulty": 3,
+   "source": "https://anilist.co/anime/99147"
+  },
+  {
+   "id": "a99147-banner",
+   "title": "進撃の巨人 Season３",
+   "alias": [
+    "Shingeki no Kyojin Season 3",
+    "Attack on Titan Season 3"
+   ],
+   "character": null,
+   "kind": "banner",
+   "file": "a99147-banner.jpg",
+   "w": 480,
+   "h": 100,
+   "difficulty": 3,
+   "source": "https://anilist.co/anime/99147"
+  },
+  {
+   "id": "c45627",
+   "title": "進撃の巨人 Season３",
+   "alias": [
+    "Shingeki no Kyojin Season 3",
+    "Attack on Titan Season 3"
+   ],
+   "character": "リヴァイ",
+   "kind": "character",
+   "file": "c45627.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/45627"
+  },
+  {
+   "id": "c45627-s",
+   "title": "進撃の巨人 Season３",
+   "alias": [
+    "Shingeki no Kyojin Season 3",
+    "Attack on Titan Season 3"
+   ],
+   "character": "リヴァイ",
+   "kind": "character",
+   "file": "c45627-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/45627"
+  },
+  {
+   "id": "a21856-cover",
+   "title": "僕のヒーローアカデミア２",
+   "alias": [
+    "Boku no Hero Academia 2",
+    "My Hero Academia Season 2"
+   ],
+   "character": null,
+   "kind": "cover",
+   "file": "a21856-cover.jpg",
+   "w": 340,
+   "h": 480,
+   "difficulty": 3,
+   "source": "https://anilist.co/anime/21856"
+  },
+  {
+   "id": "a21856-banner",
+   "title": "僕のヒーローアカデミア２",
+   "alias": [
+    "Boku no Hero Academia 2",
+    "My Hero Academia Season 2"
+   ],
+   "character": null,
+   "kind": "banner",
+   "file": "a21856-banner.jpg",
+   "w": 480,
+   "h": 101,
+   "difficulty": 3,
+   "source": "https://anilist.co/anime/21856"
+  },
+  {
+   "id": "c89220",
+   "title": "僕のヒーローアカデミア２",
+   "alias": [
+    "Boku no Hero Academia 2",
+    "My Hero Academia Season 2"
+   ],
+   "character": "轟焦凍",
+   "kind": "character",
+   "file": "c89220.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/89220"
+  },
+  {
+   "id": "c89220-s",
+   "title": "僕のヒーローアカデミア２",
+   "alias": [
+    "Boku no Hero Academia 2",
+    "My Hero Academia Season 2"
+   ],
+   "character": "轟焦凍",
+   "kind": "character",
+   "file": "c89220-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/89220"
+  },
+  {
+   "id": "a110277-cover",
+   "title": "進撃の巨人 The Final Season",
+   "alias": [
+    "Shingeki no Kyojin: The Final Season",
+    "Attack on Titan Final Season"
+   ],
+   "character": null,
+   "kind": "cover",
+   "file": "a110277-cover.jpg",
+   "w": 339,
+   "h": 480,
+   "difficulty": 3,
+   "source": "https://anilist.co/anime/110277"
+  },
+  {
+   "id": "a110277-banner",
+   "title": "進撃の巨人 The Final Season",
+   "alias": [
+    "Shingeki no Kyojin: The Final Season",
+    "Attack on Titan Final Season"
+   ],
+   "character": null,
+   "kind": "banner",
+   "file": "a110277-banner.jpg",
+   "w": 480,
+   "h": 101,
+   "difficulty": 3,
+   "source": "https://anilist.co/anime/110277"
+  },
+  {
+   "id": "a127230-cover",
+   "title": "チェンソーマン",
+   "alias": [
+    "Chainsaw Man",
+    "Chainsaw Man"
+   ],
+   "character": null,
+   "kind": "cover",
+   "file": "a127230-cover.jpg",
+   "w": 338,
+   "h": 480,
+   "difficulty": 3,
+   "source": "https://anilist.co/anime/127230"
+  },
+  {
+   "id": "a127230-banner",
+   "title": "チェンソーマン",
+   "alias": [
+    "Chainsaw Man",
+    "Chainsaw Man"
+   ],
+   "character": null,
+   "kind": "banner",
+   "file": "a127230-banner.jpg",
+   "w": 480,
+   "h": 101,
+   "difficulty": 3,
+   "source": "https://anilist.co/anime/127230"
+  },
+  {
+   "id": "c130102",
+   "title": "チェンソーマン",
+   "alias": [
+    "Chainsaw Man",
+    "Chainsaw Man"
+   ],
+   "character": "デンジ",
+   "kind": "character",
+   "file": "c130102.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/130102"
+  },
+  {
+   "id": "c130102-s",
+   "title": "チェンソーマン",
+   "alias": [
+    "Chainsaw Man",
+    "Chainsaw Man"
+   ],
+   "character": "デンジ",
+   "kind": "character",
+   "file": "c130102-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/130102"
+  },
+  {
+   "id": "c137079",
+   "title": "チェンソーマン",
+   "alias": [
+    "Chainsaw Man",
+    "Chainsaw Man"
+   ],
+   "character": "パワー",
+   "kind": "character",
+   "file": "c137079.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/137079"
+  },
+  {
+   "id": "c137079-s",
+   "title": "チェンソーマン",
+   "alias": [
+    "Chainsaw Man",
+    "Chainsaw Man"
+   ],
+   "character": "パワー",
+   "kind": "character",
+   "file": "c137079-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/137079"
+  },
+  {
+   "id": "c137080",
+   "title": "チェンソーマン",
+   "alias": [
+    "Chainsaw Man",
+    "Chainsaw Man"
+   ],
+   "character": "マキマ",
+   "kind": "character",
+   "file": "c137080.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/137080"
+  },
+  {
+   "id": "c137080-s",
+   "title": "チェンソーマン",
+   "alias": [
+    "Chainsaw Man",
+    "Chainsaw Man"
+   ],
+   "character": "マキマ",
+   "kind": "character",
+   "file": "c137080-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/137080"
+  },
+  {
+   "id": "a101759-cover",
+   "title": "約束のネバーランド",
+   "alias": [
+    "Yakusoku no Neverland",
+    "The Promised Neverland"
+   ],
+   "character": null,
+   "kind": "cover",
+   "file": "a101759-cover.jpg",
+   "w": 341,
+   "h": 480,
+   "difficulty": 3,
+   "source": "https://anilist.co/anime/101759"
+  },
+  {
+   "id": "a101759-banner",
+   "title": "約束のネバーランド",
+   "alias": [
+    "Yakusoku no Neverland",
+    "The Promised Neverland"
+   ],
+   "character": null,
+   "kind": "banner",
+   "file": "a101759-banner.jpg",
+   "w": 480,
+   "h": 139,
+   "difficulty": 3,
+   "source": "https://anilist.co/anime/101759"
+  },
+  {
+   "id": "c121700",
+   "title": "約束のネバーランド",
+   "alias": [
+    "Yakusoku no Neverland",
+    "The Promised Neverland"
+   ],
+   "character": "ノーマン",
+   "kind": "character",
+   "file": "c121700.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/121700"
+  },
+  {
+   "id": "c121700-s",
+   "title": "約束のネバーランド",
+   "alias": [
+    "Yakusoku no Neverland",
+    "The Promised Neverland"
+   ],
+   "character": "ノーマン",
+   "kind": "character",
+   "file": "c121700-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/121700"
+  },
+  {
+   "id": "c121724",
+   "title": "約束のネバーランド",
+   "alias": [
+    "Yakusoku no Neverland",
+    "The Promised Neverland"
+   ],
+   "character": "レイ",
+   "kind": "character",
+   "file": "c121724.jpg",
+   "w": 230,
+   "h": 358,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/121724"
+  },
+  {
+   "id": "c121724-s",
+   "title": "約束のネバーランド",
+   "alias": [
+    "Yakusoku no Neverland",
+    "The Promised Neverland"
+   ],
+   "character": "レイ",
+   "kind": "character",
+   "file": "c121724-s.jpg",
+   "w": 230,
+   "h": 358,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/121724"
+  },
+  {
+   "id": "c121725",
+   "title": "約束のネバーランド",
+   "alias": [
+    "Yakusoku no Neverland",
+    "The Promised Neverland"
+   ],
+   "character": "エマ",
+   "kind": "character",
+   "file": "c121725.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/121725"
+  },
+  {
+   "id": "c121725-s",
+   "title": "約束のネバーランド",
+   "alias": [
+    "Yakusoku no Neverland",
+    "The Promised Neverland"
+   ],
+   "character": "エマ",
+   "kind": "character",
+   "file": "c121725-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/121725"
+  },
+  {
+   "id": "a21507-cover",
+   "title": "モブサイコ100",
+   "alias": [
+    "Mob Psycho 100",
+    "Mob Psycho 100"
+   ],
+   "character": null,
+   "kind": "cover",
+   "file": "a21507-cover.jpg",
+   "w": 340,
+   "h": 480,
+   "difficulty": 3,
+   "source": "https://anilist.co/anime/21507"
+  },
+  {
+   "id": "a21507-banner",
+   "title": "モブサイコ100",
+   "alias": [
+    "Mob Psycho 100",
+    "Mob Psycho 100"
+   ],
+   "character": null,
+   "kind": "banner",
+   "file": "a21507-banner.jpg",
+   "w": 480,
+   "h": 101,
+   "difficulty": 3,
+   "source": "https://anilist.co/anime/21507"
+  },
+  {
+   "id": "c89334",
+   "title": "モブサイコ100",
+   "alias": [
+    "Mob Psycho 100",
+    "Mob Psycho 100"
+   ],
+   "character": "霊幻新隆",
+   "kind": "character",
+   "file": "c89334.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/89334"
+  },
+  {
+   "id": "c89334-s",
+   "title": "モブサイコ100",
+   "alias": [
+    "Mob Psycho 100",
+    "Mob Psycho 100"
+   ],
+   "character": "霊幻新隆",
+   "kind": "character",
+   "file": "c89334-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/89334"
+  },
+  {
+   "id": "c89616",
+   "title": "モブサイコ100",
+   "alias": [
+    "Mob Psycho 100",
+    "Mob Psycho 100"
+   ],
+   "character": "影山茂夫",
+   "kind": "character",
+   "file": "c89616.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/89616"
+  },
+  {
+   "id": "c89616-s",
+   "title": "モブサイコ100",
+   "alias": [
+    "Mob Psycho 100",
+    "Mob Psycho 100"
+   ],
+   "character": "影山茂夫",
+   "kind": "character",
+   "file": "c89616-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/89616"
+  },
+  {
+   "id": "c89617",
+   "title": "モブサイコ100",
+   "alias": [
+    "Mob Psycho 100",
+    "Mob Psycho 100"
+   ],
+   "character": "エクボ",
+   "kind": "character",
+   "file": "c89617.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/89617"
+  },
+  {
+   "id": "c89617-s",
+   "title": "モブサイコ100",
+   "alias": [
+    "Mob Psycho 100",
+    "Mob Psycho 100"
+   ],
+   "character": "エクボ",
+   "kind": "character",
+   "file": "c89617-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/89617"
+  },
+  {
+   "id": "a20755-cover",
+   "title": "暗殺教室",
+   "alias": [
+    "Ansatsu Kyoushitsu",
+    "Assassination Classroom"
+   ],
+   "character": null,
+   "kind": "cover",
+   "file": "a20755-cover.jpg",
+   "w": 341,
+   "h": 480,
+   "difficulty": 3,
+   "source": "https://anilist.co/anime/20755"
+  },
+  {
+   "id": "a20755-banner",
+   "title": "暗殺教室",
+   "alias": [
+    "Ansatsu Kyoushitsu",
+    "Assassination Classroom"
+   ],
+   "character": null,
+   "kind": "banner",
+   "file": "a20755-banner.jpg",
+   "w": 480,
+   "h": 101,
+   "difficulty": 3,
+   "source": "https://anilist.co/anime/20755"
+  },
+  {
+   "id": "c65643",
+   "title": "暗殺教室",
+   "alias": [
+    "Ansatsu Kyoushitsu",
+    "Assassination Classroom"
+   ],
+   "character": "殺せんせー ",
+   "kind": "character",
+   "file": "c65643.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/65643"
+  },
+  {
+   "id": "c65643-s",
+   "title": "暗殺教室",
+   "alias": [
+    "Ansatsu Kyoushitsu",
+    "Assassination Classroom"
+   ],
+   "character": "殺せんせー ",
+   "kind": "character",
+   "file": "c65643-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/65643"
+  },
+  {
+   "id": "c65645",
+   "title": "暗殺教室",
+   "alias": [
+    "Ansatsu Kyoushitsu",
+    "Assassination Classroom"
+   ],
+   "character": "潮田渚",
+   "kind": "character",
+   "file": "c65645.jpg",
+   "w": 230,
+   "h": 351,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/65645"
+  },
+  {
+   "id": "c65645-s",
+   "title": "暗殺教室",
+   "alias": [
+    "Ansatsu Kyoushitsu",
+    "Assassination Classroom"
+   ],
+   "character": "潮田渚",
+   "kind": "character",
+   "file": "c65645-s.jpg",
+   "w": 230,
+   "h": 351,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/65645"
+  },
+  {
+   "id": "c71933",
+   "title": "暗殺教室",
+   "alias": [
+    "Ansatsu Kyoushitsu",
+    "Assassination Classroom"
+   ],
+   "character": "赤羽業",
+   "kind": "character",
+   "file": "c71933.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/71933"
+  },
+  {
+   "id": "c71933-s",
+   "title": "暗殺教室",
+   "alias": [
+    "Ansatsu Kyoushitsu",
+    "Assassination Classroom"
+   ],
+   "character": "赤羽業",
+   "kind": "character",
+   "file": "c71933-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/71933"
+  },
+  {
+   "id": "a21355-cover",
+   "title": "Re:ゼロから始める異世界生活",
+   "alias": [
+    "Re:Zero kara Hajimeru Isekai Seikatsu",
+    "Re:ZERO -Starting Life in Another World-"
+   ],
+   "character": null,
+   "kind": "cover",
+   "file": "a21355-cover.jpg",
+   "w": 349,
+   "h": 480,
+   "difficulty": 3,
+   "source": "https://anilist.co/anime/21355"
+  },
+  {
+   "id": "a21355-banner",
+   "title": "Re:ゼロから始める異世界生活",
+   "alias": [
+    "Re:Zero kara Hajimeru Isekai Seikatsu",
+    "Re:ZERO -Starting Life in Another World-"
+   ],
+   "character": null,
+   "kind": "banner",
+   "file": "a21355-banner.jpg",
+   "w": 480,
+   "h": 101,
+   "difficulty": 3,
+   "source": "https://anilist.co/anime/21355"
+  },
+  {
+   "id": "c88572",
+   "title": "Re:ゼロから始める異世界生活",
+   "alias": [
+    "Re:Zero kara Hajimeru Isekai Seikatsu",
+    "Re:ZERO -Starting Life in Another World-"
+   ],
+   "character": "エミリア",
+   "kind": "character",
+   "file": "c88572.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/88572"
+  },
+  {
+   "id": "c88572-s",
+   "title": "Re:ゼロから始める異世界生活",
+   "alias": [
+    "Re:Zero kara Hajimeru Isekai Seikatsu",
+    "Re:ZERO -Starting Life in Another World-"
+   ],
+   "character": "エミリア",
+   "kind": "character",
+   "file": "c88572-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/88572"
+  },
+  {
+   "id": "c88573",
+   "title": "Re:ゼロから始める異世界生活",
+   "alias": [
+    "Re:Zero kara Hajimeru Isekai Seikatsu",
+    "Re:ZERO -Starting Life in Another World-"
+   ],
+   "character": "ナツキ・スバル",
+   "kind": "character",
+   "file": "c88573.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/88573"
+  },
+  {
+   "id": "c88573-s",
+   "title": "Re:ゼロから始める異世界生活",
+   "alias": [
+    "Re:Zero kara Hajimeru Isekai Seikatsu",
+    "Re:ZERO -Starting Life in Another World-"
+   ],
+   "character": "ナツキ・スバル",
+   "kind": "character",
+   "file": "c88573-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/88573"
+  },
+  {
+   "id": "c88575",
+   "title": "Re:ゼロから始める異世界生活",
+   "alias": [
+    "Re:Zero kara Hajimeru Isekai Seikatsu",
+    "Re:ZERO -Starting Life in Another World-"
+   ],
+   "character": "レム",
+   "kind": "character",
+   "file": "c88575.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/88575"
+  },
+  {
+   "id": "c88575-s",
+   "title": "Re:ゼロから始める異世界生活",
+   "alias": [
+    "Re:Zero kara Hajimeru Isekai Seikatsu",
+    "Re:ZERO -Starting Life in Another World-"
+   ],
+   "character": "レム",
+   "kind": "character",
+   "file": "c88575-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/88575"
+  },
+  {
+   "id": "a20665-cover",
+   "title": "四月は君の嘘",
+   "alias": [
+    "Shigatsu wa Kimi no Uso",
+    "Your lie in April"
+   ],
+   "character": null,
+   "kind": "cover",
+   "file": "a20665-cover.jpg",
+   "w": 336,
+   "h": 480,
+   "difficulty": 3,
+   "source": "https://anilist.co/anime/20665"
+  },
+  {
+   "id": "a20665-banner",
+   "title": "四月は君の嘘",
+   "alias": [
+    "Shigatsu wa Kimi no Uso",
+    "Your lie in April"
+   ],
+   "character": null,
+   "kind": "banner",
+   "file": "a20665-banner.jpg",
+   "w": 480,
+   "h": 101,
+   "difficulty": 3,
+   "source": "https://anilist.co/anime/20665"
+  },
+  {
+   "id": "c69405",
+   "title": "四月は君の嘘",
+   "alias": [
+    "Shigatsu wa Kimi no Uso",
+    "Your lie in April"
+   ],
+   "character": "渡里遼",
+   "kind": "character",
+   "file": "c69405.jpg",
+   "w": 225,
+   "h": 350,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/69405"
+  },
+  {
+   "id": "c69405-s",
+   "title": "四月は君の嘘",
+   "alias": [
+    "Shigatsu wa Kimi no Uso",
+    "Your lie in April"
+   ],
+   "character": "渡里遼",
+   "kind": "character",
+   "file": "c69405-s.jpg",
+   "w": 225,
+   "h": 350,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/69405"
+  },
+  {
+   "id": "c69407",
+   "title": "四月は君の嘘",
+   "alias": [
+    "Shigatsu wa Kimi no Uso",
+    "Your lie in April"
+   ],
+   "character": "有馬公生",
+   "kind": "character",
+   "file": "c69407.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/69407"
+  },
+  {
+   "id": "c69407-s",
+   "title": "四月は君の嘘",
+   "alias": [
+    "Shigatsu wa Kimi no Uso",
+    "Your lie in April"
+   ],
+   "character": "有馬公生",
+   "kind": "character",
+   "file": "c69407-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/69407"
+  },
+  {
+   "id": "c69409",
+   "title": "四月は君の嘘",
+   "alias": [
+    "Shigatsu wa Kimi no Uso",
+    "Your lie in April"
+   ],
+   "character": "澤部椿",
+   "kind": "character",
+   "file": "c69409.jpg",
+   "w": 225,
+   "h": 349,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/69409"
+  },
+  {
+   "id": "c69409-s",
+   "title": "四月は君の嘘",
+   "alias": [
+    "Shigatsu wa Kimi no Uso",
+    "Your lie in April"
+   ],
+   "character": "澤部椿",
+   "kind": "character",
+   "file": "c69409-s.jpg",
+   "w": 225,
+   "h": 349,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/69409"
+  },
+  {
+   "id": "a104578-cover",
+   "title": "進撃の巨人 Season３ Part.2",
+   "alias": [
+    "Shingeki no Kyojin Season 3 Part 2",
+    "Attack on Titan Season 3 Part 2"
+   ],
+   "character": null,
+   "kind": "cover",
+   "file": "a104578-cover.jpg",
+   "w": 340,
+   "h": 480,
+   "difficulty": 3,
+   "source": "https://anilist.co/anime/104578"
+  },
+  {
+   "id": "a104578-banner",
+   "title": "進撃の巨人 Season３ Part.2",
+   "alias": [
+    "Shingeki no Kyojin Season 3 Part 2",
+    "Attack on Titan Season 3 Part 2"
+   ],
+   "character": null,
+   "kind": "banner",
+   "file": "a104578-banner.jpg",
+   "w": 480,
+   "h": 139,
+   "difficulty": 3,
+   "source": "https://anilist.co/anime/104578"
+  },
+  {
+   "id": "a1735-cover",
+   "title": "NARUTO -ナルト- 疾風伝",
+   "alias": [
+    "NARUTO: Shippuuden",
+    "Naruto: Shippuden"
+   ],
+   "character": null,
+   "kind": "cover",
+   "file": "a1735-cover.jpg",
+   "w": 340,
+   "h": 480,
+   "difficulty": 3,
+   "source": "https://anilist.co/anime/1735"
+  },
+  {
+   "id": "a1735-banner",
+   "title": "NARUTO -ナルト- 疾風伝",
+   "alias": [
+    "NARUTO: Shippuuden",
+    "Naruto: Shippuden"
+   ],
+   "character": null,
+   "kind": "banner",
+   "file": "a1735-banner.jpg",
+   "w": 480,
+   "h": 109,
+   "difficulty": 3,
+   "source": "https://anilist.co/anime/1735"
+  },
+  {
+   "id": "a21234-cover",
+   "title": "僕だけがいない街",
+   "alias": [
+    "Boku dake ga Inai Machi",
+    "ERASED"
+   ],
+   "character": null,
+   "kind": "cover",
+   "file": "a21234-cover.jpg",
+   "w": 320,
+   "h": 480,
+   "difficulty": 3,
+   "source": "https://anilist.co/anime/21234"
+  },
+  {
+   "id": "a21234-banner",
+   "title": "僕だけがいない街",
+   "alias": [
+    "Boku dake ga Inai Machi",
+    "ERASED"
+   ],
+   "character": null,
+   "kind": "banner",
+   "file": "a21234-banner.jpg",
+   "w": 480,
+   "h": 180,
+   "difficulty": 3,
+   "source": "https://anilist.co/anime/21234"
+  },
+  {
+   "id": "c89275",
+   "title": "僕だけがいない街",
+   "alias": [
+    "Boku dake ga Inai Machi",
+    "ERASED"
+   ],
+   "character": "藤沼悟",
+   "kind": "character",
+   "file": "c89275.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/89275"
+  },
+  {
+   "id": "c89275-s",
+   "title": "僕だけがいない街",
+   "alias": [
+    "Boku dake ga Inai Machi",
+    "ERASED"
+   ],
+   "character": "藤沼悟",
+   "kind": "character",
+   "file": "c89275-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/89275"
+  },
+  {
+   "id": "c89276",
+   "title": "僕だけがいない街",
+   "alias": [
+    "Boku dake ga Inai Machi",
+    "ERASED"
+   ],
+   "character": "雛月加代",
+   "kind": "character",
+   "file": "c89276.jpg",
+   "w": 230,
+   "h": 358,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/89276"
+  },
+  {
+   "id": "c89276-s",
+   "title": "僕だけがいない街",
+   "alias": [
+    "Boku dake ga Inai Machi",
+    "ERASED"
+   ],
+   "character": "雛月加代",
+   "kind": "character",
+   "file": "c89276-s.jpg",
+   "w": 230,
+   "h": 358,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/89276"
+  },
+  {
+   "id": "c89326",
+   "title": "僕だけがいない街",
+   "alias": [
+    "Boku dake ga Inai Machi",
+    "ERASED"
+   ],
+   "character": "藤沼佐知子",
+   "kind": "character",
+   "file": "c89326.jpg",
+   "w": 230,
+   "h": 358,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/89326"
+  },
+  {
+   "id": "c89326-s",
+   "title": "僕だけがいない街",
+   "alias": [
+    "Boku dake ga Inai Machi",
+    "ERASED"
+   ],
+   "character": "藤沼佐知子",
+   "kind": "character",
+   "file": "c89326-s.jpg",
+   "w": 230,
+   "h": 358,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/89326"
+  },
+  {
+   "id": "a100166-cover",
+   "title": "僕のヒーローアカデミア３",
+   "alias": [
+    "Boku no Hero Academia 3",
+    "My Hero Academia Season 3"
+   ],
+   "character": null,
+   "kind": "cover",
+   "file": "a100166-cover.jpg",
+   "w": 338,
+   "h": 480,
+   "difficulty": 3,
+   "source": "https://anilist.co/anime/100166"
+  },
+  {
+   "id": "a100166-banner",
+   "title": "僕のヒーローアカデミア３",
+   "alias": [
+    "Boku no Hero Academia 3",
+    "My Hero Academia Season 3"
+   ],
+   "character": null,
+   "kind": "banner",
+   "file": "a100166-banner.jpg",
+   "w": 480,
+   "h": 101,
+   "difficulty": 3,
+   "source": "https://anilist.co/anime/100166"
+  },
+  {
+   "id": "c89224",
+   "title": "僕のヒーローアカデミア３",
+   "alias": [
+    "Boku no Hero Academia 3",
+    "My Hero Academia Season 3"
+   ],
+   "character": "八木俊典",
+   "kind": "character",
+   "file": "c89224.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/89224"
+  },
+  {
+   "id": "c89224-s",
+   "title": "僕のヒーローアカデミア３",
+   "alias": [
+    "Boku no Hero Academia 3",
+    "My Hero Academia Season 3"
+   ],
+   "character": "八木俊典",
+   "kind": "character",
+   "file": "c89224-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/89224"
+  },
+  {
+   "id": "a9253-cover",
+   "title": "シュタインズ・ゲート",
+   "alias": [
+    "Steins;Gate",
+    "Steins;Gate"
+   ],
+   "character": null,
+   "kind": "cover",
+   "file": "a9253-cover.jpg",
+   "w": 331,
+   "h": 480,
+   "difficulty": 3,
+   "source": "https://anilist.co/anime/9253"
+  },
+  {
+   "id": "a9253-banner",
+   "title": "シュタインズ・ゲート",
+   "alias": [
+    "Steins;Gate",
+    "Steins;Gate"
+   ],
+   "character": null,
+   "kind": "banner",
+   "file": "a9253-banner.jpg",
+   "w": 480,
+   "h": 101,
+   "difficulty": 3,
+   "source": "https://anilist.co/anime/9253"
+  },
+  {
+   "id": "c34470",
+   "title": "シュタインズ・ゲート",
+   "alias": [
+    "Steins;Gate",
+    "Steins;Gate"
+   ],
+   "character": "牧瀬紅莉栖",
+   "kind": "character",
+   "file": "c34470.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/34470"
+  },
+  {
+   "id": "c34470-s",
+   "title": "シュタインズ・ゲート",
+   "alias": [
+    "Steins;Gate",
+    "Steins;Gate"
+   ],
+   "character": "牧瀬紅莉栖",
+   "kind": "character",
+   "file": "c34470-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/34470"
+  },
+  {
+   "id": "c35252",
+   "title": "シュタインズ・ゲート",
+   "alias": [
+    "Steins;Gate",
+    "Steins;Gate"
+   ],
+   "character": "岡部倫太郎",
+   "kind": "character",
+   "file": "c35252.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/35252"
+  },
+  {
+   "id": "c35252-s",
+   "title": "シュタインズ・ゲート",
+   "alias": [
+    "Steins;Gate",
+    "Steins;Gate"
+   ],
+   "character": "岡部倫太郎",
+   "kind": "character",
+   "file": "c35252-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/35252"
+  },
+  {
+   "id": "c35253",
+   "title": "シュタインズ・ゲート",
+   "alias": [
+    "Steins;Gate",
+    "Steins;Gate"
+   ],
+   "character": "椎名まゆり",
+   "kind": "character",
+   "file": "c35253.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/35253"
+  },
+  {
+   "id": "c35253-s",
+   "title": "シュタインズ・ゲート",
+   "alias": [
+    "Steins;Gate",
+    "Steins;Gate"
+   ],
+   "character": "椎名まゆり",
+   "kind": "character",
+   "file": "c35253-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/35253"
+  },
+  {
+   "id": "a97940-cover",
+   "title": "ブラッククローバー",
+   "alias": [
+    "Black Clover",
+    "Black Clover"
+   ],
+   "character": null,
+   "kind": "cover",
+   "file": "a97940-cover.jpg",
+   "w": 340,
+   "h": 480,
+   "difficulty": 3,
+   "source": "https://anilist.co/anime/97940"
+  },
+  {
+   "id": "a97940-banner",
+   "title": "ブラッククローバー",
+   "alias": [
+    "Black Clover",
+    "Black Clover"
+   ],
+   "character": null,
+   "kind": "banner",
+   "file": "a97940-banner.jpg",
+   "w": 480,
+   "h": 101,
+   "difficulty": 3,
+   "source": "https://anilist.co/anime/97940"
+  },
+  {
+   "id": "c123283",
+   "title": "ブラッククローバー",
+   "alias": [
+    "Black Clover",
+    "Black Clover"
+   ],
+   "character": "ノエル・シルヴァ",
+   "kind": "character",
+   "file": "c123283.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/123283"
+  },
+  {
+   "id": "c123283-s",
+   "title": "ブラッククローバー",
+   "alias": [
+    "Black Clover",
+    "Black Clover"
+   ],
+   "character": "ノエル・シルヴァ",
+   "kind": "character",
+   "file": "c123283-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/123283"
+  },
+  {
+   "id": "c123284",
+   "title": "ブラッククローバー",
+   "alias": [
+    "Black Clover",
+    "Black Clover"
+   ],
+   "character": "ユノ",
+   "kind": "character",
+   "file": "c123284.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/123284"
+  },
+  {
+   "id": "c123284-s",
+   "title": "ブラッククローバー",
+   "alias": [
+    "Black Clover",
+    "Black Clover"
+   ],
+   "character": "ユノ",
+   "kind": "character",
+   "file": "c123284-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/123284"
+  },
+  {
+   "id": "c123285",
+   "title": "ブラッククローバー",
+   "alias": [
+    "Black Clover",
+    "Black Clover"
+   ],
+   "character": "アスタ",
+   "kind": "character",
+   "file": "c123285.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 2,
+   "source": "https://anilist.co/character/123285"
+  },
+  {
+   "id": "c123285-s",
+   "title": "ブラッククローバー",
+   "alias": [
+    "Black Clover",
+    "Black Clover"
+   ],
+   "character": "アスタ",
+   "kind": "character",
+   "file": "c123285-s.jpg",
+   "w": 230,
+   "h": 345,
+   "difficulty": 1,
+   "source": "https://anilist.co/character/123285"
+  }
+ ]
+}

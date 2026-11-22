@@ -5,5 +5,6 @@ import headsup from './headsup/index.js';
 import coopdraw from './coopdraw/index.js';
 import soramimi from './soramimi/index.js';
 import fakeartist from './fakeartist/index.js';
+import memorydraw from './memorydraw/index.js';
 
-export const GAME_MODULES = { songguess, dubbing, headsup, coopdraw, soramimi, fakeartist };
+export const GAME_MODULES = { songguess, dubbing, headsup, coopdraw, soramimi, fakeartist, memorydraw };

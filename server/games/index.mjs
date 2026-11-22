@@ -5,6 +5,7 @@ import { HeadsUpGame } from './headsup.mjs';
 import { CoopDrawGame } from './coopdraw.mjs';
 import { SoramimiGame } from './soramimi.mjs';
 import { FakeArtistGame } from './fakeartist.mjs';
+import { MemoryDrawGame } from './memorydraw.mjs';
 
 export const GAMES = {
   songguess: SongGame,
@@ -13,6 +14,7 @@ export const GAMES = {
   coopdraw: CoopDrawGame,
   soramimi: SoramimiGame,
   fakeartist: FakeArtistGame,
+  memorydraw: MemoryDrawGame,
 };
 export const DEFAULT_GAME = 'songguess';
 

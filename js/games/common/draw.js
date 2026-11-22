@@ -7,6 +7,18 @@ export { Board };
 
 const FLUSH_MS = 70; // 每隔多久把新的點打包送出（伺服器每條連線每秒最多收 60 則訊息）
 
+let tmpBoard = null;
+/** 把一串操作畫成縮圖 canvas（寬 width，4:3）。共用一塊暫存的大畫布，避免每張縮圖都佔一份高解析度記憶體 */
+export function thumb(ops, width = 480) {
+  if (!tmpBoard) tmpBoard = new Board(document.createElement('canvas'));
+  tmpBoard.clear();
+  replay(tmpBoard, ops);
+  const c = document.createElement('canvas');
+  c.width = width; c.height = Math.round((width * H) / W);
+  c.getContext('2d').drawImage(tmpBoard.cv, 0, 0, c.width, c.height);
+  return c;
+}
+
 /** 把一串操作畫到 board 上（遇到 clear 就清空） */
 export function replay(board, ops) {
   for (const op of ops || []) { if (op.k === 'clear') board.clear(); else board.drawOp(op); }

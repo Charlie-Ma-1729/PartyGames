@@ -10,3 +10,4 @@ data/dubbing/videos/
 # 圖庫（盲畫指揮／記憶重畫）：圖片有版權，不進 git；只留清單，伺服器上用 scripts/fetch-images.mjs 重抓
 data/images/*
 !data/images/index.json
+data/cache/mistranslate-cache.json

@@ -7,6 +7,7 @@ import { SoramimiGame } from './soramimi.mjs';
 import { FakeArtistGame } from './fakeartist.mjs';
 import { MemoryDrawGame } from './memorydraw.mjs';
 import { BlindPaintGame } from './blindpaint.mjs';
+import { MistranslateGame } from './mistranslate.mjs';
 
 export const GAMES = {
   songguess: SongGame,
@@ -17,6 +18,7 @@ export const GAMES = {
   fakeartist: FakeArtistGame,
   memorydraw: MemoryDrawGame,
   blindpaint: BlindPaintGame,
+  mistranslate: MistranslateGame,
 };
 export const DEFAULT_GAME = 'songguess';
 

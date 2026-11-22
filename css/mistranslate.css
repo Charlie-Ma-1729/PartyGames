@@ -1,0 +1,29 @@
+/* 亂翻台詞（版面沿用合力塗鴉的 .cd-*） */
+.mt-hopbadge { color: var(--muted); margin: 0 0 6px; font-size: 14px; }
+.mt-text { background: var(--card); border-radius: 16px; padding: 22px 18px; font-size: clamp(22px, 5.5vw, 34px); font-weight: 800; line-height: 1.5; text-align: center; word-break: break-word; }
+.mt-hints { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 12px 0 0; }
+.mt-hint { background: #25274a; color: #6b6f99; border-radius: 999px; padding: 6px 14px; font-size: 15px; }
+.mt-hint.on { background: rgba(255, 209, 102, 0.18); color: #ffd166; border: 1px solid rgba(255, 209, 102, 0.5); animation: mtpop 0.4s ease-out; }
+@keyframes mtpop { 0% { transform: scale(0.7); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+.mt-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.mt-opt { background: var(--card); color: var(--text); border: 2px solid transparent; border-radius: 14px; padding: 14px 12px; font-size: 18px; text-align: center; }
+.mt-opt.picked { border-color: #ffd166; }
+.mt-opt.ok { border-color: var(--ok); background: rgba(61, 220, 151, 0.22); }
+.mt-opt.bad { border-color: #ff6b81; background: rgba(255, 107, 129, 0.2); }
+.mt-opt:disabled:not(.picked) { opacity: 0.55; }
+.mt-suggest { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.mt-sug { background: var(--card); color: var(--text); border-radius: 12px; padding: 8px 14px; font-size: 16px; }
+.mt-feedback { min-height: 1.5em; font-size: 20px; font-weight: 700; text-align: center; margin: 10px 0 0; }
+.mt-feedback.ok { color: var(--ok); }
+.mt-feedback.bad { color: #ff6b81; }
+.mt-chain { display: flex; flex-direction: column; align-items: stretch; gap: 4px; margin: 10px auto; max-width: 560px; text-align: left; }
+.mt-step { background: var(--card); border-radius: 12px; padding: 10px 14px; display: flex; flex-direction: column; gap: 2px; }
+.mt-step.orig { background: rgba(61, 220, 151, 0.18); border: 1px solid var(--ok); }
+.mt-step.final { border: 1px solid #ffd166; }
+.mt-lang { color: var(--muted); font-size: 13px; }
+.mt-line { font-size: 18px; line-height: 1.4; word-break: break-word; }
+.mt-arrow { text-align: center; color: var(--muted); }
+.mt-players { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 10px 0; }
+.cd-pchip.mt-ok { outline: 2px solid var(--ok); }
+#mt-result { text-align: center; }
+#mt-result .rank-table { margin: 0 auto 14px; }

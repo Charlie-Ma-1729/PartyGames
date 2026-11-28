@@ -267,6 +267,1912 @@
    "h": 300,
    "difficulty": 1,
    "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-apple",
+   "title": "蘋果",
+   "alias": [
+    "Apple"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "apple.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-banana",
+   "title": "香蕉",
+   "alias": [
+    "Banana"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "banana.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-cherry",
+   "title": "櫻桃",
+   "alias": [
+    "Cherries",
+    "Cherry"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "cherry.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-strawberry",
+   "title": "草莓",
+   "alias": [
+    "Strawberry"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "strawberry.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-watermelon",
+   "title": "西瓜",
+   "alias": [
+    "Watermelon",
+    "西瓜片"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "watermelon.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-orange",
+   "title": "橘子",
+   "alias": [
+    "柳橙",
+    "柳丁",
+    "Orange"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "orange.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-pear",
+   "title": "梨子",
+   "alias": [
+    "Pear",
+    "水梨"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "pear.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-grapes",
+   "title": "葡萄",
+   "alias": [
+    "Grapes"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "grapes.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-carrot",
+   "title": "紅蘿蔔",
+   "alias": [
+    "胡蘿蔔",
+    "Carrot"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "carrot.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-mushroom",
+   "title": "香菇",
+   "alias": [
+    "蘑菇",
+    "Mushroom"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "mushroom.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-icecream",
+   "title": "冰淇淋",
+   "alias": [
+    "冰淇淋甜筒",
+    "冰淇淋",
+    "Ice Cream"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "icecream.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-hamburger",
+   "title": "漢堡",
+   "alias": [
+    "Hamburger",
+    "Burger"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "hamburger.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-pizza",
+   "title": "披薩",
+   "alias": [
+    "Pizza",
+    "比薩"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "pizza.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-friedegg",
+   "title": "荷包蛋",
+   "alias": [
+    "煎蛋",
+    "Fried Egg"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "friedegg.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-cupcake",
+   "title": "杯子蛋糕",
+   "alias": [
+    "紙杯蛋糕",
+    "Cupcake"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "cupcake.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-cookie",
+   "title": "餅乾",
+   "alias": [
+    "Cookie",
+    "曲奇"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "cookie.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-donut",
+   "title": "甜甜圈",
+   "alias": [
+    "Donut",
+    "Doughnut"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "donut.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-lollipop",
+   "title": "棒棒糖",
+   "alias": [
+    "Lollipop"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "lollipop.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-cheese",
+   "title": "起司",
+   "alias": [
+    "乳酪",
+    "Cheese"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "cheese.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-bread",
+   "title": "吐司",
+   "alias": [
+    "麵包",
+    "Bread",
+    "土司"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "bread.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-pineapple",
+   "title": "鳳梨",
+   "alias": [
+    "Pineapple",
+    "菠蘿"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "pineapple.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-tomato",
+   "title": "番茄",
+   "alias": [
+    "蕃茄",
+    "Tomato"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "tomato.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-lemon",
+   "title": "檸檬",
+   "alias": [
+    "Lemon"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "lemon.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-cake",
+   "title": "蛋糕",
+   "alias": [
+    "生日蛋糕",
+    "Cake"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "cake.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-candy",
+   "title": "糖果",
+   "alias": [
+    "Candy",
+    "包裝糖"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "candy.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-egg",
+   "title": "雞蛋",
+   "alias": [
+    "蛋",
+    "Egg"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "egg.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-sun",
+   "title": "太陽",
+   "alias": [
+    "Sun"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "sun.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-moon",
+   "title": "月亮",
+   "alias": [
+    "月牙",
+    "Moon",
+    "新月"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "moon.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-star",
+   "title": "星星",
+   "alias": [
+    "五角星",
+    "Star"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "star.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-heart",
+   "title": "愛心",
+   "alias": [
+    "心",
+    "Heart",
+    "心形"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "heart.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-cloud",
+   "title": "雲",
+   "alias": [
+    "雲朵",
+    "Cloud",
+    "白雲"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "cloud.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-rainbow",
+   "title": "彩虹",
+   "alias": [
+    "Rainbow"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "rainbow.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-raindrop",
+   "title": "水滴",
+   "alias": [
+    "雨滴",
+    "Water Drop",
+    "水珠"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "raindrop.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-snowman",
+   "title": "雪人",
+   "alias": [
+    "Snowman"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "snowman.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-flower",
+   "title": "花",
+   "alias": [
+    "花朵",
+    "Flower"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "flower.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-tree",
+   "title": "樹",
+   "alias": [
+    "大樹",
+    "Tree"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "tree.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-pinetree",
+   "title": "松樹",
+   "alias": [
+    "聖誕樹",
+    "Pine Tree",
+    "樹木"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "pinetree.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-mountain",
+   "title": "山",
+   "alias": [
+    "山峰",
+    "Mountain",
+    "高山"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "mountain.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-house",
+   "title": "房子",
+   "alias": [
+    "House",
+    "房屋",
+    "家"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "house.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-lightning",
+   "title": "閃電",
+   "alias": [
+    "Lightning",
+    "雷電"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "lightning.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-umbrella",
+   "title": "雨傘",
+   "alias": [
+    "傘",
+    "Umbrella"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "umbrella.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-leaf",
+   "title": "葉子",
+   "alias": [
+    "樹葉",
+    "Leaf"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "leaf.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-cactus",
+   "title": "仙人掌",
+   "alias": [
+    "Cactus"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "cactus.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-snowflake",
+   "title": "雪花",
+   "alias": [
+    "Snowflake"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "snowflake.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-clover",
+   "title": "四葉幸運草",
+   "alias": [
+    "幸運草",
+    "四葉草",
+    "Clover"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "clover.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-fish",
+   "title": "魚",
+   "alias": [
+    "小魚",
+    "Fish"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "fish.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-turtle",
+   "title": "烏龜",
+   "alias": [
+    "Turtle",
+    "海龜"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "turtle.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-bird",
+   "title": "小鳥",
+   "alias": [
+    "鳥",
+    "Bird"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "bird.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-snail",
+   "title": "蝸牛",
+   "alias": [
+    "Snail"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "snail.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-butterfly",
+   "title": "蝴蝶",
+   "alias": [
+    "Butterfly"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "butterfly.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-ladybug",
+   "title": "瓢蟲",
+   "alias": [
+    "Ladybug",
+    "七星瓢蟲"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "ladybug.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-bee",
+   "title": "蜜蜂",
+   "alias": [
+    "Bee",
+    "小蜜蜂"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "bee.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-spider",
+   "title": "蜘蛛",
+   "alias": [
+    "Spider"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "spider.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-catface",
+   "title": "小貓",
+   "alias": [
+    "貓咪",
+    "貓臉",
+    "Cat"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "catface.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-dogface",
+   "title": "小狗",
+   "alias": [
+    "狗",
+    "狗狗",
+    "Dog"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "dogface.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-rabbit",
+   "title": "兔子",
+   "alias": [
+    "兔",
+    "Rabbit",
+    "小白兔"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "rabbit.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-mouse",
+   "title": "老鼠",
+   "alias": [
+    "Mouse",
+    "小老鼠"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "mouse.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-pig",
+   "title": "小豬",
+   "alias": [
+    "豬",
+    "Pig",
+    "豬豬"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "pig.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-bear",
+   "title": "小熊",
+   "alias": [
+    "熊",
+    "Bear",
+    "棕熊"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "bear.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-frog",
+   "title": "青蛙",
+   "alias": [
+    "Frog",
+    "田雞"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "frog.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-chick",
+   "title": "小雞",
+   "alias": [
+    "Chick",
+    "雞",
+    "小雞仔"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "chick.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-penguin",
+   "title": "企鵝",
+   "alias": [
+    "Penguin"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "penguin.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-whale",
+   "title": "鯨魚",
+   "alias": [
+    "Whale",
+    "大鯨魚"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "whale.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-snake",
+   "title": "蛇",
+   "alias": [
+    "Snake",
+    "小蛇"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "snake.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-monkey",
+   "title": "猴子",
+   "alias": [
+    "Monkey",
+    "猴"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "monkey.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-lion",
+   "title": "獅子",
+   "alias": [
+    "Lion",
+    "雄獅"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "lion.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-elephant",
+   "title": "大象",
+   "alias": [
+    "Elephant",
+    "象"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "elephant.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-key",
+   "title": "鑰匙",
+   "alias": [
+    "Key",
+    "鑰匙"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "key.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-clock",
+   "title": "時鐘",
+   "alias": [
+    "鐘",
+    "Clock",
+    "時鐘",
+    "鬧鐘"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "clock.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-bulb",
+   "title": "燈泡",
+   "alias": [
+    "Light Bulb",
+    "電燈",
+    "電燈泡"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "bulb.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-book",
+   "title": "書",
+   "alias": [
+    "Book",
+    "書本"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "book.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-pencil",
+   "title": "鉛筆",
+   "alias": [
+    "Pencil",
+    "筆"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "pencil.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-scissors",
+   "title": "剪刀",
+   "alias": [
+    "Scissors"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "scissors.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-cup",
+   "title": "杯子",
+   "alias": [
+    "Cup",
+    "馬克杯",
+    "茶杯",
+    "咖啡杯"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "cup.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-bottle",
+   "title": "瓶子",
+   "alias": [
+    "Bottle",
+    "水瓶",
+    "寶特瓶"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "bottle.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-balloon",
+   "title": "氣球",
+   "alias": [
+    "Balloon"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "balloon.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-gift",
+   "title": "禮物",
+   "alias": [
+    "禮物盒",
+    "Gift",
+    "Present"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "gift.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-crown",
+   "title": "皇冠",
+   "alias": [
+    "王冠",
+    "Crown"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "crown.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-hat",
+   "title": "帽子",
+   "alias": [
+    "Hat",
+    "禮帽",
+    "棒球帽"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "hat.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-glasses",
+   "title": "眼鏡",
+   "alias": [
+    "Glasses",
+    "眼鏡"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "glasses.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-shoe",
+   "title": "鞋子",
+   "alias": [
+    "Shoe",
+    "球鞋",
+    "運動鞋"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "shoe.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-bell",
+   "title": "鈴鐺",
+   "alias": [
+    "Bell",
+    "鐘"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "bell.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-flag",
+   "title": "旗子",
+   "alias": [
+    "旗幟",
+    "Flag",
+    "旗"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "flag.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-kite",
+   "title": "風箏",
+   "alias": [
+    "Kite"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "kite.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-ball",
+   "title": "球",
+   "alias": [
+    "足球",
+    "籃球",
+    "Ball",
+    "排球"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "ball.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-anchor",
+   "title": "船錨",
+   "alias": [
+    "錨",
+    "Anchor"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "anchor.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-sailboat",
+   "title": "帆船",
+   "alias": [
+    "Sailboat",
+    "船",
+    "小船"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "sailboat.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-car",
+   "title": "汽車",
+   "alias": [
+    "Car",
+    "車",
+    "小汽車"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "car.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-bus",
+   "title": "公車",
+   "alias": [
+    "Bus",
+    "巴士"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "bus.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-train",
+   "title": "火車",
+   "alias": [
+    "Train",
+    "列車",
+    "電車"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "train.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-airplane",
+   "title": "飛機",
+   "alias": [
+    "Airplane",
+    "客機"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "airplane.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-rocket",
+   "title": "火箭",
+   "alias": [
+    "Rocket",
+    "太空船"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "rocket.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-bicycle",
+   "title": "腳踏車",
+   "alias": [
+    "Bicycle",
+    "單車",
+    "自行車"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "bicycle.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-tent",
+   "title": "帳篷",
+   "alias": [
+    "Tent",
+    "露營"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "tent.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-door",
+   "title": "門",
+   "alias": [
+    "Door",
+    "房門"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "door.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-chair",
+   "title": "椅子",
+   "alias": [
+    "Chair",
+    "椅"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "chair.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-table",
+   "title": "桌子",
+   "alias": [
+    "Table",
+    "餐桌"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "table.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-bed",
+   "title": "床",
+   "alias": [
+    "Bed"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "bed.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-lamp",
+   "title": "檯燈",
+   "alias": [
+    "Lamp",
+    "燈"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "lamp.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-phone",
+   "title": "手機",
+   "alias": [
+    "Phone",
+    "電話",
+    "智慧型手機"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "phone.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-tv",
+   "title": "電視",
+   "alias": [
+    "TV",
+    "Television",
+    "電視機"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "tv.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-drum",
+   "title": "鼓",
+   "alias": [
+    "Drum",
+    "大鼓",
+    "小鼓"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "drum.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-envelope",
+   "title": "信封",
+   "alias": [
+    "Envelope",
+    "信",
+    "郵件"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "envelope.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-magnifier",
+   "title": "放大鏡",
+   "alias": [
+    "Magnifier",
+    "放大鏡"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "magnifier.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-candle",
+   "title": "蠟燭",
+   "alias": [
+    "Candle"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "candle.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-arrow",
+   "title": "箭頭",
+   "alias": [
+    "Arrow",
+    "向右箭頭",
+    "箭"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "arrow.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-cross",
+   "title": "十字",
+   "alias": [
+    "Cross",
+    "加號",
+    "加號",
+    "紅十字"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "cross.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-trophy",
+   "title": "獎盃",
+   "alias": [
+    "Trophy",
+    "冠軍杯"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "trophy.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-medal",
+   "title": "獎牌",
+   "alias": [
+    "Medal",
+    "金牌"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "medal.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-ring",
+   "title": "戒指",
+   "alias": [
+    "Ring",
+    "鑽戒"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "ring.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-diamond",
+   "title": "鑽石",
+   "alias": [
+    "Diamond",
+    "寶石"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "diamond.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-ghost",
+   "title": "幽靈",
+   "alias": [
+    "Ghost",
+    "鬼"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "ghost.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-robot",
+   "title": "機器人",
+   "alias": [
+    "Robot"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "robot.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-ufo",
+   "title": "飛碟",
+   "alias": [
+    "UFO",
+    "外星人飛船"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "ufo.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-castle",
+   "title": "城堡",
+   "alias": [
+    "Castle"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "castle.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-lighthouse",
+   "title": "燈塔",
+   "alias": [
+    "Lighthouse"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "lighthouse.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-windmill",
+   "title": "風車",
+   "alias": [
+    "Windmill"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "windmill.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-fence",
+   "title": "籬笆",
+   "alias": [
+    "Fence",
+    "柵欄"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "fence.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-bridge",
+   "title": "橋",
+   "alias": [
+    "Bridge",
+    "拱橋"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "bridge.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-sunglass",
+   "title": "太陽眼鏡",
+   "alias": [
+    "Sunglasses",
+    "墨鏡"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "sunglass.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-teapot",
+   "title": "茶壺",
+   "alias": [
+    "Teapot"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "teapot.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-broom",
+   "title": "掃把",
+   "alias": [
+    "Broom",
+    "掃帚"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "broom.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-hammer",
+   "title": "鐵鎚",
+   "alias": [
+    "Hammer",
+    "榔頭",
+    "槌子"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "hammer.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-axe",
+   "title": "斧頭",
+   "alias": [
+    "Axe"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "axe.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-sword",
+   "title": "劍",
+   "alias": [
+    "Sword",
+    "寶劍"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "sword.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
+  },
+  {
+   "id": "icon-bow",
+   "title": "蝴蝶結",
+   "alias": [
+    "Bow",
+    "緞帶",
+    "領結"
+   ],
+   "character": null,
+   "kind": "icon",
+   "file": "bow.svg",
+   "w": 400,
+   "h": 300,
+   "difficulty": 1,
+   "source": "程式生成的簡化圖（scripts/make-icons.mjs）"
   }
  ]
 }

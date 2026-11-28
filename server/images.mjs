@@ -43,9 +43,8 @@ export const LEVELS = { icons: [1], easy: [1], normal: [2], hard: [3], mixed: [1
 /** 這個難度設定下，哪些圖算數（icons = 只有程式生成的簡單卡通） */
 const inLevel = (i, level) => {
   if (level !== 'icons') return (LEVELS[level] || LEVELS.mixed).includes(i.difficulty);
-  // 簡單卡通：優先用真實卡通圖（cartoon，且難度沒被手動調高）；一張都沒有時才退回程式畫的簡化 SVG
-  const real = images.some((x) => x.kind === 'cartoon' && x.difficulty === 1);
-  return real ? i.kind === 'cartoon' && i.difficulty === 1 : i.kind === 'icon';
+  // 簡單卡通：真實卡通圖（cartoon，難度沒被手動調高）＋程式畫的簡單物品 SVG（icon，上百題）
+  return (i.kind === 'cartoon' && i.difficulty === 1) || (i.kind === 'icon' && i.difficulty === 1);
 };
 
 export const imageById = (id) => images.find((i) => i.id === id) || null;

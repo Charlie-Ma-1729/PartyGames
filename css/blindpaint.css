@@ -4,10 +4,19 @@
 .bp-ref { flex: 0 1 300px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .bp-ref img { width: 100%; max-height: 360px; object-fit: contain; border-radius: 12px; background: #fff; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4); }
 .bp-ref span { color: var(--muted); font-size: 14px; }
-.bp-cur { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; border: 2px solid #e63946; background: rgba(230, 57, 70, 0.25); pointer-events: none; }
-.fa-over.nocursor { cursor: none; }
+.bp-cur { position: absolute; z-index: 5; display: block; box-sizing: border-box; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; border: 3px solid #e63946; background: rgba(230, 57, 70, 0.3); box-shadow: 0 0 0 2px #fff, 0 0 6px 2px rgba(0, 0, 0, 0.45); pointer-events: none; }
+#bp-over.fa-over.nocursor, #bp-over.fa-over.nocursor.mine { cursor: none; }
 .bp-blind { position: absolute; left: 0; right: 0; bottom: 0; padding: 6px 10px; text-align: center; font-size: 14px; background: rgba(15, 16, 32, 0.8); color: #ffd166; pointer-events: none; }
 .bp-targetbox { background: #fff; border-radius: 12px; padding: 6px; margin: 0 auto 10px; max-width: 380px; text-align: center; }
 .bp-targetbox img { max-width: 100%; max-height: 340px; object-fit: contain; }
 #bp-result { text-align: center; }
 #bp-result .rank-table { margin: 0 auto 14px; }
+.bp-grid { flex: 1 1 100%; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+.bp-grid.hidden { display: none; }
+.bp-cell { margin: 0; background: var(--card); border-radius: 12px; padding: 6px; display: flex; flex-direction: column; gap: 4px; }
+.bp-cell.me { outline: 2px solid #ffd166; }
+.bp-cell canvas { width: 100%; height: auto; background: #fff; border-radius: 8px; display: block; }
+.bp-key { font-weight: 700; font-size: 15px; text-align: center; }
+.bp-glog { max-height: 150px; overflow-y: auto; margin-bottom: 8px; font-size: 14px; text-align: left; }
+.bp-glog .ok { color: #7bd88f; }
+#bp-gform input { flex: 1; min-width: 0; }

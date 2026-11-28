@@ -29,9 +29,9 @@ test('簡單卡通：至少 12 張、都是 SVG、難度 1、有海綿寶寶', (
 });
 
 test('icons 難度只抽簡單卡通，mixed 也包含它們', () => {
-  assert.equal(images.poolSize('icons'), images.pickImages(100, 'icons').length);
+  assert.equal(images.poolSize('icons'), images.pickImages(1000, 'icons').length);
   assert.ok(images.imageInfo().icons >= 12);
-  assert.ok(images.pickImages(100, 'mixed').length >= images.poolSize('icons'));
+  assert.ok(images.pickImages(1000, 'mixed').length >= images.poolSize('icons'));
 });
 
 test('合力塗鴉／假畫家預設是「動物與物品」：只出動物、食物、日常用品、交通工具的簡單題', () => {
@@ -48,7 +48,11 @@ test('合力塗鴉／假畫家預設是「動物與物品」：只出動物、�
   }
 });
 
-test('有真實卡通圖時，簡單卡通優先用它們；被手動調高難度的不算；清掉後退回 SVG', () => {
+test('簡單卡通有上百題（icon SVG）', () => {
+  assert.ok(images.poolSize('icons') >= 100, `題數 ${images.poolSize('icons')}`);
+});
+
+test('有真實卡通圖時，簡單卡通＝卡通圖＋SVG；被手動調高難度的不算', () => {
   const dir = mkdtempSync(path.join(tmpdir(), 'partygames-cartoons-'));
   const list = [1, 2, 3].map((n) => ({ id: `cartoon-${n}`, title: `角色${n}`, alias: [], character: null, kind: 'cartoon', file: `${n}.jpg`, w: 1, h: 1, difficulty: 1, source: 'test' }));
   for (const i of list) writeFileSync(path.join(dir, i.file), Buffer.from('jpg'));
@@ -56,10 +60,12 @@ test('有真實卡通圖時，簡單卡通優先用它們；被手動調高難�
   process.env.CARTOONS_DIR = dir;
   try {
     images.loadImages();
-    assert.deepEqual(images.pickImages(100, 'icons').map((i) => i.id).sort(), ['cartoon-1', 'cartoon-2', 'cartoon-3']);
+    const cartoons = () => images.pickImages(1000, 'icons').filter((i) => i.kind === 'cartoon').map((i) => i.id).sort();
+    assert.deepEqual(cartoons(), ['cartoon-1', 'cartoon-2', 'cartoon-3']);
     images.imageById('cartoon-2').difficulty = 3; // 後台把它調成困難
-    assert.deepEqual(images.pickImages(100, 'icons').map((i) => i.id).sort(), ['cartoon-1', 'cartoon-3']);
+    assert.deepEqual(cartoons(), ['cartoon-1', 'cartoon-3']);
     images.imageById('cartoon-1').difficulty = 2; images.imageById('cartoon-3').difficulty = 2;
-    assert.ok(images.pickImages(100, 'icons').every((i) => i.kind === 'icon'), '真實卡通都不簡單了 → 退回 SVG');
+    assert.deepEqual(cartoons(), [], '真實卡通都不簡單了');
+    assert.ok(images.pickImages(100, 'icons').every((i) => i.kind === 'icon'));
   } finally { process.env.CARTOONS_DIR = noCartoons; images.loadImages(); }
 });

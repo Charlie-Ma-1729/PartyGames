@@ -5,6 +5,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { SHAPES } from './icon-shapes.mjs';
 
 const OUT = path.join(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), 'data', 'icons');
 const svg = (body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300"><rect width="400" height="300" fill="#fff"/>${body}</svg>`;
@@ -133,9 +134,11 @@ const ICONS = [
     <ellipse cx="120" cy="225" rx="32" ry="26" fill="#6b4a22" stroke="#222" stroke-width="4"/><path d="M95 215 Q120 190 145 215" fill="#4a3216" stroke="#222" stroke-width="3"/>` },
 ];
 
+// 再加上 scripts/icon-shapes.mjs 的上百個日常物品／動物／食物（簡單題庫）
+const all = [...ICONS, ...SHAPES];
 mkdirSync(OUT, { recursive: true });
 const images = [];
-for (const i of ICONS) {
+for (const i of all) {
   writeFileSync(path.join(OUT, `${i.id}.svg`), svg(i.body.replace(/\n\s+/g, '')));
   images.push({ id: `icon-${i.id}`, title: i.title, alias: i.alias, character: null, kind: 'icon', file: `${i.id}.svg`, w: 400, h: 300, difficulty: 1, source: '程式生成的簡化圖（scripts/make-icons.mjs）' });
 }

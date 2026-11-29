@@ -1,0 +1,88 @@
+/* 維基競速 */
+.wr { max-width: 900px; }
+#screen-wr { max-width: min(1320px, 98vw); } /* 電腦版：條目用接近維基百科原本的寬度 */
+.wr-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 18px; }
+.wr-chip { background: var(--card); border-radius: 999px; padding: 6px 16px; }
+.wr-timer { font-size: clamp(34px, 10vw, 60px); font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1; min-width: 2.4em; }
+.wr-timer.low { color: #ff6b81; animation: wrpulse 0.8s ease-in-out infinite; }
+@keyframes wrpulse { 50% { transform: scale(1.1); } }
+.wr-goal { display: flex; align-items: stretch; justify-content: center; gap: 10px; margin: 12px 0 6px; flex-wrap: wrap; }
+.wr-pt { background: var(--card); border-radius: 14px; padding: 8px 16px; display: flex; flex-direction: column; min-width: 0; max-width: 44%; }
+.wr-pt small { color: var(--muted); font-size: 12px; }
+.wr-pt b { font-size: clamp(16px, 4.5vw, 22px); overflow-wrap: anywhere; }
+.wr-pt.target { background: linear-gradient(135deg, #5b2a7a, #b0306a); }
+.wr-arrow { align-self: center; color: var(--muted); font-size: 22px; }
+.wr-panel { margin: 12px 0; }
+.wr-big { font-size: clamp(26px, 7vw, 42px); font-weight: 800; margin: 16px 0 8px; }
+.wr-tip { color: var(--muted); font-size: 16px; line-height: 1.6; }
+.wr-tip b { color: var(--text); }
+.wr-count { font-size: clamp(80px, 24vw, 180px); font-weight: 900; line-height: 1; margin: 8px 0; color: #ffd166; text-shadow: 0 6px 40px rgba(255, 209, 102, 0.35); }
+.wr-how { line-height: 1.6; }
+
+.wr-bar { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; text-align: left; }
+.wr-bar button { margin: 0; white-space: nowrap; }
+.wr-cur { color: var(--muted); font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wr-doneban { background: rgba(61, 220, 151, 0.2); border: 1px solid var(--ok); border-radius: 14px; padding: 12px 16px; margin-bottom: 8px; font-weight: 700; }
+.wr-main { display: grid; gap: 12px; }
+@media (min-width: 1000px) { .wr-main { grid-template-columns: minmax(0, 1fr) 250px; align-items: start; } }
+.wr-side { text-align: left; }
+.wr-side h3 { color: var(--muted); font-size: 14px; margin: 4px 0 6px; }
+.wr-prog { display: flex; flex-direction: column; gap: 6px; max-height: max(420px, calc(100vh - 300px)); overflow: auto; }
+.wr-pchip { background: var(--card); border-radius: 12px; padding: 6px 12px; font-size: 14px; display: grid; gap: 2px; }
+.wr-pst { color: var(--muted); font-size: 13px; }
+.wr-pcur { font-size: 13px; overflow-wrap: anywhere; }
+.wr-pchip.me { outline: 1px solid #8f94fb; }
+.wr-pchip.done { background: rgba(61, 220, 151, 0.2); }
+.wr-pchip.off { opacity: 0.5; }
+
+/* 條目本文：維基百科的 HTML 是為淺色底設計的，所以這裡用白底 */
+.wr-article {
+  background: #fff; color: #202122; text-align: left; border-radius: 14px; padding: 14px 18px 24px;
+  height: max(420px, calc(100vh - 270px)); overflow: auto; font-size: 16px; line-height: 1.7; overflow-wrap: anywhere; -webkit-overflow-scrolling: touch;
+}
+.wr-article.loading { opacity: 0.55; pointer-events: none; }
+.wr-article .wr-title { font-family: serif; font-weight: 400; font-size: clamp(26px, 6vw, 34px); border-bottom: 1px solid #a2a9b1; margin: 0 0 12px; padding-bottom: 4px; color: #000; }
+.wr-article h2, .wr-article h3, .wr-article h4 { color: #000; margin: 1.1em 0 0.4em; line-height: 1.3; }
+.wr-article h2 { font-family: serif; font-weight: 400; font-size: 1.5em; border-bottom: 1px solid #a2a9b1; }
+.wr-article a[data-wr], .wr-article a[data-wr-anchor] { color: #36c; text-decoration: none; cursor: pointer; }
+.wr-article a[data-wr]:hover { text-decoration: underline; }
+.wr-article a.wr-off { color: inherit; cursor: default; text-decoration: none; }
+.wr-article a.mw-redirect { color: #36c; }
+.wr-article img { max-width: 100%; height: auto; }
+.wr-article figure { margin: 8px 0; }
+.wr-article .thumb, .wr-article figure[typeof~="mw:File/Thumb"], .wr-article figure[typeof~="mw:File/Frame"] { max-width: 100%; background: #f8f9fa; border: 1px solid #c8ccd1; padding: 4px; font-size: 14px; }
+.wr-article table { max-width: 100%; display: block; overflow-x: auto; border-collapse: collapse; font-size: 14px; }
+.wr-article table.wikitable, .wr-article .wikitable td, .wr-article .wikitable th { border: 1px solid #a2a9b1; padding: 3px 6px; }
+.wr-article .wikitable th { background: #eaecf0; }
+.wr-article .infobox, .wr-article .sidebar, .wr-article table[class*="infobox"] { margin: 10px 0; background: #f8f9fa; border: 1px solid #a2a9b1; }
+@media (max-width: 899px) {
+  .wr-article .thumb, .wr-article figure, .wr-article .infobox, .wr-article .sidebar, .wr-article table[class*="infobox"] { float: none !important; }
+  .wr-article .infobox, .wr-article .sidebar, .wr-article table[class*="infobox"] { width: 100% !important; }
+}
+@media (min-width: 900px) {
+  .wr-article { padding: 18px 28px 30px; font-size: 16.5px; }
+  .wr-article .infobox, .wr-article table[class*="infobox"] { float: right; clear: right; width: 22em; max-width: 40%; margin: 4px 0 12px 20px; display: table; overflow: visible; }
+  .wr-article figure[typeof~="mw:File/Thumb"] { float: right; clear: right; margin: 4px 0 10px 18px; }
+  .wr-article .toc { float: none; }
+}
+.wr-article .hatnote { font-size: 14px; color: #54595d; padding-left: 1.6em; }
+.wr-article .reference { font-size: 0.8em; vertical-align: super; line-height: 0; }
+.wr-article .toc { background: #f8f9fa; border: 1px solid #a2a9b1; display: inline-block; padding: 6px 14px; font-size: 14px; }
+.wr-article .toc ul { list-style: none; margin: 0; padding-left: 1em; }
+.wr-article .navbox { margin-top: 14px; font-size: 13px; }
+.wr-article ul, .wr-article ol { padding-left: 1.6em; }
+.wr-article .mw-heading { margin-top: 1em; }
+
+.wr-rows { display: grid; gap: 8px; margin: 12px 0 18px; text-align: left; }
+.wr-row { background: var(--card); border-radius: 14px; padding: 10px 14px; }
+.wr-row.me { outline: 1px solid #8f94fb; }
+.wr-row.dnf { opacity: 0.75; }
+.wr-rowhead { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.wr-rk { font-weight: 900; min-width: 2.4em; text-align: center; font-size: 18px; }
+.wr-nm { font-weight: 700; flex: 1; min-width: 6em; }
+.wr-meta { color: var(--muted); font-size: 14px; }
+.wr-pts { font-weight: 800; color: #ffd166; min-width: 2.2em; text-align: right; }
+.wr-path { margin-top: 4px; font-size: 14px; color: var(--muted); }
+.wr-path summary { cursor: pointer; }
+.wr-path p { margin: 6px 0 0; line-height: 1.7; overflow-wrap: anywhere; }
+#wr-result h3 { color: var(--muted); font-size: 15px; margin: 14px 0 6px; }

@@ -8,6 +8,7 @@ import { FakeArtistGame } from './fakeartist.mjs';
 import { MemoryDrawGame } from './memorydraw.mjs';
 import { BlindPaintGame } from './blindpaint.mjs';
 import { MistranslateGame } from './mistranslate.mjs';
+import { WikiRaceGame } from './wikirace.mjs';
 
 export const GAMES = {
   songguess: SongGame,
@@ -19,6 +20,7 @@ export const GAMES = {
   memorydraw: MemoryDrawGame,
   blindpaint: BlindPaintGame,
   mistranslate: MistranslateGame,
+  wikirace: WikiRaceGame,
 };
 export const DEFAULT_GAME = 'songguess';
 

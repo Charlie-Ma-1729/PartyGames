@@ -57,10 +57,13 @@ export async function resolveTitle(raw, ctx) {
   const p = q.query && q.query.pages && q.query.pages[0];
   if (!p || p.missing || p.invalid || p.ns !== 0) return null;
   let display = p.title;
-  try {
-    const d = await call(ctx, { action: 'parse', page: p.title, prop: 'displaytitle', variant: 'zh-tw' });
-    display = stripTags(d.parse && d.parse.displaytitle) || p.title;
-  } catch { /* 用原標題 */ }
+  for (let i = 0; i < 2; i++) { // 轉繁體偶爾失敗（限流等）就再試一次；仍失敗用原標題，用戶端會自己補轉換
+    try {
+      const d = await call(ctx, { action: 'parse', page: p.title, prop: 'displaytitle', variant: 'zh-tw' });
+      display = stripTags(d.parse && d.parse.displaytitle) || p.title;
+      break;
+    } catch (e) { if (ctx && ctx.dead) throw e; }
+  }
   return { title: p.title, display };
 }
 

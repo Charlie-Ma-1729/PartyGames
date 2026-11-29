@@ -12,6 +12,18 @@ const W = {
 };
 
 const DIFF_LABEL = { easy: '🟢 簡單', medium: '🟡 中等', hard: '🔴 困難' };
+/** 標題 → 繁體顯示名稱（條目載入過、或補查過的都記在這裡）。伺服器給的名稱偶爾是簡體原名，一律以這裡為準 */
+const DISP = new Map();
+const dispOf = (x) => (x && (DISP.get(norm(x.title)) || x.display)) || '';
+function ensureDisp(x) {
+  if (!x || DISP.has(norm(x.title))) return Promise.resolve();
+  const url = `${API}?action=parse&page=${encodeURIComponent(norm(x.title))}&variant=zh-tw&prop=displaytitle&redirects=1&format=json&formatversion=2&origin=*`;
+  return fetch(url).then((r) => r.json()).then((j) => {
+    const tmp = document.createElement('div'); tmp.innerHTML = (j.parse && j.parse.displaytitle) || '';
+    const t = (tmp.textContent || '').trim();
+    if (t) DISP.set(norm(x.title), t);
+  }).catch(() => {});
+}
 const norm = (s) => String(s || '').replace(/_/g, ' ').trim();
 const meId = () => A.me().id;
 const fmtMs = (ms) => { const s = ms / 1000; return s >= 60 ? `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, '0')}` : `${s.toFixed(1)} 秒`; };
@@ -149,6 +161,7 @@ function getPage(title) {
     const tmp = document.createElement('div');
     tmp.innerHTML = j.parse.displaytitle || '';
     const page = { title: norm(j.parse.title), display: (tmp.textContent || j.parse.title).trim(), html: sanitize(j.parse.text) };
+    DISP.set(norm(page.title), page.display);
     W.cache.set(norm(page.title), Promise.resolve(page));
     return page;
   });
@@ -259,7 +272,11 @@ function onState(m) {
   $('wr-round').textContent = `第 ${m.idx} / ${m.total} 回合`;
   const goal = $('wr-goal');
   goal.classList.toggle('hidden', !m.start);
-  if (m.start) { $('wr-start').textContent = m.start.display; $('wr-target').textContent = m.target.display; }
+  if (m.start) { // 先用伺服器給的名稱，補查繁體後再換
+    const paint = () => { $('wr-start').textContent = dispOf(m.start); $('wr-target').textContent = dispOf(m.target); $('wr-intro-start').textContent = `「${dispOf(m.start)}」`; $('wr-intro-target').textContent = `「${dispOf(m.target)}」`; };
+    paint();
+    Promise.all([ensureDisp(m.start), ensureDisp(m.target)]).then(() => { if (W.state === m) paint(); });
+  }
   const me = m.players.find((p) => p.id === meId());
   const myClicks = me ? me.clicks : 0;
   $('wr-clicks').textContent = `${myClicks} 步`;
@@ -270,8 +287,6 @@ function onState(m) {
     W.roundEnd = null;
     show('wr-intro');
     $('wr-diff-tag').textContent = DIFF_LABEL[m.difficulty] || '';
-    $('wr-intro-start').textContent = `「${m.start.display}」`;
-    $('wr-intro-target').textContent = `「${m.target.display}」`;
     const key = `${m.idx}|${m.start.title}|${m.target.title}`;
     if (W.roundKey !== key) { // 新回合：清掉快取，背景先載入起點（開賽那刻才顯示，所以不會有人搶先看）
       W.roundKey = key; W.done = false; W.stack = []; W.cache.clear();
@@ -291,7 +306,7 @@ function onState(m) {
 }
 
 async function startPlay(m) {
-  W.stack = loadStack() || [{ title: m.start.title, display: m.start.display }]; // 重新整理後接續走過的路
+  W.stack = loadStack() || [{ title: m.start.title, display: dispOf(m.start) }]; // 重新整理後接續走過的路
   W.done = false;
   $('wr-article').replaceChildren(el('p', 'wr-tip', '載入條目中…'));
   const top = W.stack[W.stack.length - 1];
@@ -311,7 +326,7 @@ async function startPlay(m) {
 function renderDone(m, me) {
   const ban = $('wr-doneban');
   ban.classList.toggle('hidden', !(me && me.done));
-  if (me && me.done) ban.textContent = `🎉 你抵達了「${m.target.display}」！第 ${me.doneRank || '?'} 個到達（${fmtMs(me.doneMs)}、${me.clicks} 步）。等其他人到達或時間結束…`;
+  if (me && me.done) ban.textContent = `🎉 你抵達了「${dispOf(m.target)}」！第 ${me.doneRank || '?'} 個到達（${fmtMs(me.doneMs)}、${me.clicks} 步）。等其他人到達或時間結束…`;
 }
 
 function renderProgress(m) {
@@ -353,10 +368,10 @@ function onRoundEnd(m) {
   A.show('wr');
   show('wr-result');
   $('wr-goal').classList.remove('hidden');
-  $('wr-start').textContent = m.start.display; $('wr-target').textContent = m.target.display;
+  $('wr-start').textContent = dispOf(m.start); $('wr-target').textContent = dispOf(m.target);
   $('wr-round').textContent = `第 ${m.idx} / ${m.total} 回合`;
   const arrived = m.results.filter((r) => r.rank).length;
-  $('wr-result-title').textContent = m.reason === 'abandoned' ? '本回合中止' : `${arrived} / ${m.results.length} 人抵達「${m.target.display}」`;
+  $('wr-result-title').textContent = m.reason === 'abandoned' ? '本回合中止' : `${arrived} / ${m.results.length} 人抵達「${dispOf(m.target)}」`;
   const rows = $('wr-result-rows'); rows.replaceChildren();
   m.results.forEach((r) => {
     const row = el('div', 'wr-row' + (r.rank ? '' : ' dnf') + (r.id === meId() ? ' me' : ''));

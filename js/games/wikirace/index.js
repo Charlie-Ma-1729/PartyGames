@@ -61,6 +61,12 @@ const SCREENS_HTML = `
     <div class="wr-bar">
       <button id="wr-back" class="ghost" type="button">← 上一頁</button>
       <span id="wr-cur" class="wr-cur"></span>
+      <div class="wr-find">
+        <input id="wr-find" type="search" placeholder="🔍 搜尋本頁（Ctrl+F）" autocomplete="off" spellcheck="false">
+        <span id="wr-find-n" class="wr-find-n"></span>
+        <button id="wr-find-prev" class="ghost" type="button" title="上一個（Shift+Enter）">▲</button>
+        <button id="wr-find-next" class="ghost" type="button" title="下一個（Enter）">▼</button>
+      </div>
     </div>
     <div id="wr-doneban" class="wr-doneban hidden"></div>
     <div class="wr-main">
@@ -170,6 +176,57 @@ function getPage(title) {
   return p;
 }
 
+// ===================== 頁內搜尋（Ctrl+F）=====================
+const FIND = { hits: [], i: -1, q: '' };
+const MAX_HITS = 500;
+
+function clearHits() {
+  const body = $('wr-article').querySelector('.wr-body');
+  if (body) { body.querySelectorAll('mark.wr-hit').forEach((m) => m.replaceWith(document.createTextNode(m.textContent))); body.normalize(); }
+  FIND.hits = []; FIND.i = -1;
+}
+
+/** 在目前條目內文標出所有符合的字（不分大小寫），保留連結的點擊；keepPos = 內容沒變、只是重新標示時 */
+function runFind(scroll = true) {
+  clearHits();
+  const q = $('wr-find').value.trim();
+  FIND.q = q;
+  const body = $('wr-article').querySelector('.wr-body');
+  if (!q || !body) { $('wr-find-n').textContent = ''; return; }
+  const needle = q.toLowerCase();
+  const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) if (n.nodeValue.toLowerCase().includes(needle)) nodes.push(n);
+  outer: for (const node of nodes) {
+    const text = node.nodeValue; const low = text.toLowerCase();
+    const frag = document.createDocumentFragment();
+    let pos = 0;
+    for (let at = low.indexOf(needle); at !== -1; at = low.indexOf(needle, pos)) {
+      if (at > pos) frag.append(text.slice(pos, at));
+      const m = el('mark', 'wr-hit', text.slice(at, at + needle.length));
+      frag.append(m); FIND.hits.push(m);
+      pos = at + needle.length;
+      if (FIND.hits.length >= MAX_HITS) { frag.append(text.slice(pos)); node.replaceWith(frag); break outer; }
+    }
+    if (pos < text.length) frag.append(text.slice(pos));
+    node.replaceWith(frag);
+  }
+  if (FIND.hits.length) gotoHit(0, scroll); else $('wr-find-n').textContent = '找不到';
+}
+
+function gotoHit(i, scroll = true) {
+  if (!FIND.hits.length) return;
+  if (FIND.hits[FIND.i]) FIND.hits[FIND.i].classList.remove('cur');
+  FIND.i = (i + FIND.hits.length) % FIND.hits.length;
+  const m = FIND.hits[FIND.i];
+  m.classList.add('cur');
+  $('wr-find-n').textContent = `${FIND.i + 1} / ${FIND.hits.length}${FIND.hits.length >= MAX_HITS ? '+' : ''}`;
+  if (scroll) m.scrollIntoView({ block: 'center', inline: 'nearest' });
+}
+
+let findTimer = null;
+const findSoon = () => { clearTimeout(findTimer); findTimer = setTimeout(() => runFind(), 120); };
+
 function renderPage(page) {
   const box = $('wr-article');
   box.replaceChildren();
@@ -179,6 +236,8 @@ function renderPage(page) {
   box.append(body);
   box.scrollTop = 0;
   $('wr-cur').textContent = page.display;
+  if ($('wr-find').value.trim()) runFind(false); // 換頁後沿用同一個關鍵字繼續標示（不自動捲動，從頁首開始看）
+  else $('wr-find-n').textContent = '';
   $('wr-back').disabled = W.stack.length < 2 || W.done;
 }
 
@@ -289,7 +348,7 @@ function onState(m) {
     $('wr-diff-tag').textContent = DIFF_LABEL[m.difficulty] || '';
     const key = `${m.idx}|${m.start.title}|${m.target.title}`;
     if (W.roundKey !== key) { // 新回合：清掉快取，背景先載入起點（開賽那刻才顯示，所以不會有人搶先看）
-      W.roundKey = key; W.done = false; W.stack = []; W.cache.clear();
+      W.roundKey = key; W.done = false; W.stack = []; W.cache.clear(); $('wr-find').value = '';
       W.startP = getPage(m.start.title); W.startP.catch(() => {});
     }
   } else if (m.phase === 'play') {
@@ -433,8 +492,18 @@ function init(api) {
   $('wr-quit').addEventListener('click', () => { if (confirm('離開房間？')) A.leave(); });
   $('wr-final-lobby').addEventListener('click', () => A.toLobby());
   $('wr-final-leave').addEventListener('click', () => A.leave());
+  const find = $('wr-find');
+  find.addEventListener('input', findSoon);
+  find.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); if (FIND.q !== find.value.trim()) runFind(); else gotoHit(FIND.i + (e.shiftKey ? -1 : 1)); }
+    else if (e.key === 'Escape') { find.value = ''; runFind(); find.blur(); }
+  });
+  $('wr-find-next').addEventListener('click', () => gotoHit(FIND.i + 1));
+  $('wr-find-prev').addEventListener('click', () => gotoHit(FIND.i - 1));
   document.addEventListener('keydown', (e) => {
     if (!$('screen-wr').classList.contains('active') || $('wr-play').classList.contains('hidden')) return;
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && e.code === 'KeyF') { e.preventDefault(); find.focus(); find.select(); return; } // 瀏覽器內建的 Ctrl+F 會找整個網頁，改成只找條目
+    if (e.target === find) return;
     if (e.altKey && e.code === 'ArrowLeft') { e.preventDefault(); back(); }
   });
 }

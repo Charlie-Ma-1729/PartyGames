@@ -86,3 +86,12 @@
 .wr-path summary { cursor: pointer; }
 .wr-path p { margin: 6px 0 0; line-height: 1.7; overflow-wrap: anywhere; }
 #wr-result h3 { color: var(--muted); font-size: 15px; margin: 14px 0 6px; }
+
+/* 頁內搜尋 */
+.wr-find { margin-left: auto; display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.wr-find input { width: min(220px, 38vw); padding: 8px 12px; border-radius: 10px; font-size: 15px; }
+.wr-find button { padding: 6px 10px; }
+.wr-find-n { color: var(--muted); font-size: 13px; min-width: 3.6em; text-align: right; font-variant-numeric: tabular-nums; }
+.wr-article mark.wr-hit { background: #ffe58a; color: inherit; border-radius: 2px; padding: 0; }
+.wr-article mark.wr-hit.cur { background: #ff9632; outline: 2px solid #ff9632; }
+@media (max-width: 600px) { .wr-bar { flex-wrap: wrap; } .wr-find { margin-left: 0; width: 100%; } .wr-find input { flex: 1; width: auto; } }

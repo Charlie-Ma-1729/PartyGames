@@ -7,7 +7,8 @@ import { gzipSync } from 'node:zlib';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { WebSocketServer } from 'ws';
-import { ROOT, bank } from './bank.mjs';
+import { ROOT, bank, byId } from './bank.mjs';
+import { loadReports, addReport, reportedMap, allowHttpReport } from './reports.mjs';
 import { loadStats, saveStats, applyToBank } from './songstats.mjs';
 import { Room } from './room.mjs';
 import { parseMsg, normCode, randomCode, cleanNick } from './protocol.mjs';
@@ -32,6 +33,27 @@ const log = (...a) => console.log(new Date().toISOString(), ...a);
 /** @type {Map<string, Room>} */
 export const rooms = new Map();
 
+// 玩家回報有問題的歌曲
+const REPORTS_FILE = process.env.SONGREPORTS_FILE || path.join(ROOT, 'data', 'song-reports.json');
+
+/** 單人模式的回報：GET /api/reported 取暫停清單、POST /api/report {id} 回報 */
+function handleReport(req, res) {
+  const send = (code, obj) => res.writeHead(code, { 'content-type': 'application/json', 'cache-control': 'no-store' }).end(JSON.stringify(obj));
+  if (req.method === 'GET') return send(200, reportedMap());
+  // 要求 JSON content-type：別的網站無法不經預檢就代送
+  if (req.method !== 'POST' || !/^application\/json/.test(req.headers['content-type'] || '')) return send(405, { ok: false });
+  let body = '';
+  req.on('data', (d) => { body += d; if (body.length > 200) req.destroy(); });
+  req.on('end', () => {
+    let hit;
+    try { hit = byId.get(JSON.parse(body).id); } catch { /* 格式錯誤 */ }
+    if (!hit) return send(400, { ok: false });
+    if (!allowHttpReport()) return send(429, { ok: false });
+    addReport(hit.q, hit.cat);
+    send(200, { ok: true });
+  });
+}
+
 // ===== 靜態檔（只開放白名單路徑）=====
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8' };
 const ALLOW_PATH = [
@@ -51,6 +73,7 @@ function serveStatic(req, res) {
     return;
   }
   if (p === '/api/config') { res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }).end(JSON.stringify({ needPassword: !!CREATE_PASSWORD })); return; }
+  if (p === '/api/report' || p === '/api/reported') { handleReport(req, res); return; }
   if (p === '/admin' || p === '/admin/') p = '/admin.html'; // 隱藏後台入口（沒有任何頁面連到這裡）
   if ((p.startsWith('/api/') || p.startsWith('/media/')) && (handleAdminHttp(req, res, url) || handleClipsHttp(req, res, url, rooms) || handleDubbingHttp(req, res, url, rooms))) return;
   if (!ALLOW_PATH.some((re) => re.test(p))) { res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' }).end('Not found'); return; }
@@ -237,6 +260,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   setInterval(saveState, STATE_SAVE_MS);
   log(`已載入 ${loadStats(STATS_FILE)} 首歌的難度統計`);
   applyToBank(bank);
+  log(`暫停出題的回報歌曲 ${loadReports(REPORTS_FILE)} 首`);
   setInterval(() => saveStats(STATS_FILE), STATE_SAVE_MS);
   cleanupOld();
   setInterval(cleanupOld, 3600 * 1000).unref();

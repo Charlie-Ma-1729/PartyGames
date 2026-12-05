@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { CATEGORIES, SONG_CATS, choiceOf } from '../js/questions.js';
 import { applyToBank } from './songstats.mjs';
 import { getOverride } from './overrides.mjs';
+import { isReported } from './reports.mjs';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export { CATEGORIES };
@@ -46,6 +47,7 @@ export function browseBank({ q = '', cat = '', cats = [], offset = 0, limit = 40
     if (allow && !allow.has(e.cat)) continue;
     if (cat && e.cat !== cat) continue;
     if (accept && !accept(e.q, e.cat)) continue;
+    if (isReported(e.q)) continue;
     if (toks.length && !toks.every((t) => e.hay.includes(t))) continue;
     const label = songLabel(e.q, e.cat);
     if (!label.main) continue;

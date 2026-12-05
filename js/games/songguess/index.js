@@ -59,6 +59,7 @@ function message(m) {
     case 'you': return onYou(m);
     case 'reveal': return onReveal(m);
     case 'skipped': A.toast(`本題略過：${m.reason}`, true); return;
+    case 'reported': if (S.q && m.idx === S.q.idx) A.toast('已回報，這首之後暫停出題'); return;
     case 'final': return onFinal(m);
     default: return;
   }
@@ -101,6 +102,7 @@ function onPick(m) {
   for (const id of ['choices', 'mtype', 'mreveal', 'mstatus', 'mpicks']) $(id).classList.add('hidden');
   $('btn-main').classList.add('hidden'); $('btn-mforce').classList.add('hidden');
   $('btn-mskip').classList.remove('hidden'); $('btn-mend').classList.remove('hidden');
+  $('btn-flag').disabled = true; // 挑歌中沒有可回報的歌
   const mine = m.setter.id === meId();
   S.pickNote = mine ? '🎙 輪到你出題！搜尋並點選一首歌，大家會聽這首來猜（本題你不作答）' : `🎙 等待「${m.setter.nick}」挑歌…`;
   $('msetter').classList.remove('hidden');
@@ -135,6 +137,7 @@ function onQuestion(m) {
   S.q = m; S.works = S.worksBy[m.ask || 'work'] || []; S.go = null; S.phase = 'preload'; S.windowMs = (m.duration + m.graceSecs) * 1000;
   S.sel = -1; S.selKey = null; S.selLabel = ''; S.locked = false; S.canAnswer = false;
   S.localT0 = null; S.t0Server = null; S.quorumEndsAt = null; S.nextAt = null; S.reveal = null;
+  $('btn-flag').disabled = false;
   showGame();
   renderSetterNote();
   renderPicks(null);
@@ -314,6 +317,14 @@ function pickWork(w) {
   setMainButton();
 }
 
+/** 回報本題有問題（放錯歌、翻唱、開頭是對白…） */
+function reportNow() {
+  const b = $('btn-flag');
+  if (!S.q || b.disabled || !confirm('回報這首歌有問題？（之後會暫停出題）')) return;
+  b.disabled = true;
+  A.send({ t: 'report', idx: S.q.idx });
+}
+
 // ===================== 揭曉 / 最終 =====================
 function onReveal(m) {
   if (!S.q) return; // 還沒收到題目就收到揭曉（極少見）
@@ -419,6 +430,7 @@ function init(api) {
   $('msetter-picker').append(S.picker.el);
   const multi = () => document.body.classList.contains('multi');
   $('btn-main').addEventListener('click', () => { if (multi()) mainAction(); });
+  $('btn-flag').addEventListener('click', () => { if (multi()) reportNow(); });
   $('btn-mforce').addEventListener('click', () => A.send({ t: 'forceReveal' }));
   $('btn-mskip').addEventListener('click', () => { if (confirm('跳過本題（不計分，換下一首）？')) A.send({ t: 'skip' }); });
   $('btn-mend').addEventListener('click', () => { if (confirm('結束遊戲並顯示最終排行榜？')) A.send({ t: 'end' }); });
@@ -457,6 +469,7 @@ function init(api) {
     if (e.target.tagName === 'INPUT' && e.target.type !== 'range') return;
     if (e.target.tagName === 'SELECT') return;
     if (e.code === 'Space' || e.code === 'Enter') { e.preventDefault(); mainAction(); }
+    else if (e.code === 'KeyX' && !e.repeat) reportNow();
     else if (/^(Digit|Numpad)[1-8]$/.test(e.code) && S.q && S.q.answerMode === 'choice') pickChoice(Number(e.code.slice(-1)) - 1);
   });
 }

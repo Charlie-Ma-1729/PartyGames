@@ -181,7 +181,7 @@ input[type=text], input[type=password], input[type=number], #h-nick, #h-code, #m
 .chips.kinds { margin-top: 10px; }
 
 /* 遊戲中（多人） */
-body.multi #btn-replay, body.multi #btn-skip, body.multi #btn-flag { display: none; }
+body.multi #btn-replay, body.multi #btn-skip { display: none; }
 .host-only { display: none; }
 body.multi.is-host .host-only { display: inline-block; }
 .mstatus { max-width: 1000px; margin: 12px auto 0; }

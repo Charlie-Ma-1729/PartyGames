@@ -13,3 +13,6 @@ data/images/*
 data/cache/mistranslate-cache.json
 data/cartoons/*
 !data/cartoons/index.json
+
+# 玩家回報的問題歌曲
+data/song-reports.json

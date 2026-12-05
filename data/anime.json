@@ -5595,10 +5595,9 @@
   "id": "a-3792433e",
   "workId": "wc201c6",
   "kind": "ED",
-  "ytId": "VmEtgoZMXnE",
+  "ytId": "2mgh1OYtUns",
   "start": 0,
-  "mid": 45,
-  "revealStart": 45,
+  "mid": 42,
   "prompt": "這首歌來自哪部動畫？",
   "answer": {
    "title": "自転車",
@@ -5607,9 +5606,9 @@
   },
   "year": 2002,
   "difficulty": 1,
-  "video": "TVアニメ『からかい上手の高木さん』ノンクレジットED「自転車」／高木さん（CV：高橋李依）",
-  "channel": "TOHO animation チャンネル",
-  "startSource": "peak"
+  "video": "Jitensya",
+  "channel": "ORESKABAND - Topic",
+  "startSource": "heuristic"
  },
  {
   "id": "a-003547b7",
@@ -14301,9 +14300,9 @@
   "id": "a-b35d0187",
   "workId": "w507fa4",
   "kind": "OP",
-  "ytId": "ruox4M-bEok",
+  "ytId": "Gf_jJ9dpcVk",
   "start": 0,
-  "mid": 72,
+  "mid": 60,
   "prompt": "這首歌來自哪部動畫？",
   "answer": {
    "title": "DREAM SOLISTER",
@@ -14312,31 +14311,9 @@
   },
   "year": 2015,
   "difficulty": 2,
-  "video": "DREAM SOLISTER (Movie Ver.)",
-  "channel": "TRUE - Topic",
-  "startSource": "heuristic",
-  "review": true
- },
- {
-  "id": "a-e9b7a731",
-  "workId": "w507fa4",
-  "kind": "ED",
-  "ytId": "-QeePzXKeVo",
-  "start": 0,
-  "mid": 205,
-  "revealStart": 205,
-  "prompt": "這首歌來自哪部動畫？",
-  "answer": {
-   "title": "Wind Orchestra Ver.",
-   "work": "吹響吧!上低音號（響け!ユーフォニアム）",
-   "artist": "TRUE"
-  },
-  "year": 2015,
-  "difficulty": 2,
-  "video": "ToCoda (TRUE & Wind Orchestra Ver.)",
-  "channel": "TRUE - Topic",
-  "startSource": "peak",
-  "review": true
+  "video": "TRUE / DREAM SOLISTER - MV Full Size -",
+  "channel": "Lantis Channel",
+  "startSource": "heuristic"
  },
  {
   "id": "a-cd894109",
@@ -14402,6 +14379,139 @@
   "difficulty": 2,
   "video": "【フルサイズ楽譜】TVアニメ『響け！ユーフォニアム３』EDテーマ「音色の彼方」完全採譜スコア",
   "channel": "Kai - saxpride200",
+  "startSource": "heuristic"
+ },
+ {
+  "id": "a-a01eb831",
+  "workId": "w507fa4",
+  "kind": "ED",
+  "ytId": "6vEsXRUyjro",
+  "start": 0,
+  "mid": 50,
+  "prompt": "這首歌來自哪部動畫？",
+  "answer": {
+   "title": "ToCoda",
+   "work": "吹響吧!上低音號（響け!ユーフォニアム）",
+   "artist": "TRUE"
+  },
+  "year": 2015,
+  "difficulty": 2,
+  "video": "ToCoda",
+  "channel": "TRUE - Topic",
+  "startSource": "heuristic"
+ },
+ {
+  "id": "a-71f7e444",
+  "workId": "w507fa4",
+  "kind": "OST",
+  "ytId": "4ylcX9nBPCU",
+  "start": 0,
+  "mid": 60,
+  "prompt": "這段配樂來自哪部動畫？",
+  "answer": {
+   "title": "三日月の舞",
+   "work": "吹響吧!上低音號（響け!ユーフォニアム）",
+   "artist": "北宇治高校吹奏楽部"
+  },
+  "year": 2015,
+  "difficulty": 2,
+  "video": "三日月の舞 (全国大会銅賞 Ver.)",
+  "channel": "Kitauji High School Concert Band - Topic",
+  "startSource": "heuristic"
+ },
+ {
+  "id": "a-4fd9c5ac",
+  "workId": "w507fa4",
+  "kind": "OST",
+  "ytId": "bhmTBHKm96g",
+  "start": 0,
+  "mid": 42,
+  "prompt": "這段配樂來自哪部動畫？",
+  "answer": {
+   "title": "プロヴァンスの風",
+   "work": "吹響吧!上低音號（響け!ユーフォニアム）",
+   "artist": "北宇治高校吹奏楽部"
+  },
+  "year": 2015,
+  "difficulty": 2,
+  "video": "プロヴァンスの風",
+  "channel": "Kitauji High School Concert Band - Topic",
+  "startSource": "heuristic"
+ },
+ {
+  "id": "a-c8d3bb42",
+  "workId": "w507fa4",
+  "kind": "OST",
+  "ytId": "PKuPbccsfrs",
+  "start": 0,
+  "mid": 45,
+  "prompt": "這段配樂來自哪部動畫？",
+  "answer": {
+   "title": "宝島",
+   "work": "吹響吧!上低音號（響け!ユーフォニアム）",
+   "artist": "北宇治高校吹奏楽部"
+  },
+  "year": 2015,
+  "difficulty": 2,
+  "video": "宝島",
+  "channel": "Kitauji High School Concert Band - Topic",
+  "startSource": "heuristic"
+ },
+ {
+  "id": "a-8b4c8099",
+  "workId": "w507fa4",
+  "kind": "OST",
+  "ytId": "ZKQ-wVXZq5o",
+  "start": 0,
+  "mid": 60,
+  "prompt": "這段配樂來自哪部動畫？",
+  "answer": {
+   "title": "一年の詩 ～吹奏楽のための",
+   "work": "吹響吧!上低音號（響け!ユーフォニアム）",
+   "artist": "北宇治高校吹奏楽部"
+  },
+  "year": 2015,
+  "difficulty": 2,
+  "video": "一年の詩 ～吹奏楽のための (全国大会金賞 Ver.)",
+  "channel": "Kitauji High School Concert Band - Topic",
+  "startSource": "heuristic"
+ },
+ {
+  "id": "a-ae11424d",
+  "workId": "w507fa4",
+  "kind": "OST",
+  "ytId": "Tk1Zlxt2LsQ",
+  "start": 0,
+  "mid": 60,
+  "prompt": "這段配樂來自哪部動畫？",
+  "answer": {
+   "title": "リズと青い鳥 第三楽章「愛ゆえの決断」",
+   "work": "吹響吧!上低音號（響け!ユーフォニアム）",
+   "artist": "北宇治高校吹奏楽部"
+  },
+  "year": 2015,
+  "difficulty": 2,
+  "video": "リズと青い鳥 第三楽章「愛ゆえの決断」",
+  "channel": "Release - Topic",
+  "startSource": "heuristic"
+ },
+ {
+  "id": "a-16a9771e",
+  "workId": "w507fa4",
+  "kind": "OST",
+  "ytId": "XKiskIzq2wM",
+  "start": 0,
+  "mid": 53,
+  "prompt": "這段配樂來自哪部動畫？",
+  "answer": {
+   "title": "響け！ユーフォニアム",
+   "work": "吹響吧!上低音號（響け!ユーフォニアム）",
+   "artist": "北宇治高校吹奏楽部"
+  },
+  "year": 2015,
+  "difficulty": 2,
+  "video": "響け！ユーフォニアム (Wind Orchestra Ver.)",
+  "channel": "Kitauji High School Concert Band - Topic",
   "startSource": "heuristic"
  },
  {
@@ -30346,6 +30456,101 @@
   "startSource": "heuristic"
  },
  {
+  "id": "a-896b7b56",
+  "workId": "w82dda7",
+  "kind": "INSERT",
+  "ytId": "gX9m-rCtSqc",
+  "start": 0,
+  "mid": 44,
+  "prompt": "這首歌來自哪部動畫？",
+  "answer": {
+   "title": "忘れてやらない",
+   "work": "孤獨搖滾!（ぼっち・ざ・ろっく!）",
+   "artist": "結束バンド"
+  },
+  "year": 2022,
+  "difficulty": 2,
+  "video": "【Lyric Video】結束バンド「忘れてやらない」／ TVアニメ「ぼっち・ざ・ろっく！」第12話劇中曲",
+  "channel": "アニメ「ぼっち・ざ・ろっく！」公式チャンネル",
+  "startSource": "heuristic"
+ },
+ {
+  "id": "a-214f5be0",
+  "workId": "w82dda7",
+  "kind": "INSERT",
+  "ytId": "wSTbdqo-j74",
+  "start": 0,
+  "mid": 51,
+  "prompt": "這首歌來自哪部動畫？",
+  "answer": {
+   "title": "星座になれたら",
+   "work": "孤獨搖滾!（ぼっち・ざ・ろっく!）",
+   "artist": "結束バンド"
+  },
+  "year": 2022,
+  "difficulty": 2,
+  "video": "【Lyric Video】結束バンド「星座になれたら」／ TVアニメ「ぼっち・ざ・ろっく！」第12話劇中曲",
+  "channel": "アニメ「ぼっち・ざ・ろっく！」公式チャンネル",
+  "startSource": "heuristic"
+ },
+ {
+  "id": "a-3f969343",
+  "workId": "w82dda7",
+  "kind": "OP",
+  "ytId": "anCp-VnUQtM",
+  "start": 0,
+  "mid": 50,
+  "prompt": "這首歌來自哪部動畫？",
+  "answer": {
+   "title": "月並みに輝け",
+   "work": "孤獨搖滾!（ぼっち・ざ・ろっく!）",
+   "artist": "結束バンド"
+  },
+  "year": 2022,
+  "difficulty": 2,
+  "video": "【Lyric Video】結束バンド「月並みに輝け」／ 「劇場総集編ぼっち・ざ・ろっく！ Re:」オープニングテーマ",
+  "channel": "アニメ「ぼっち・ざ・ろっく！」公式チャンネル",
+  "startSource": "heuristic"
+ },
+ {
+  "id": "a-c2deaddc",
+  "workId": "w82dda7",
+  "kind": "ED",
+  "ytId": "mt4on5DnMw4",
+  "start": 0,
+  "mid": 52,
+  "prompt": "這首歌來自哪部動畫？",
+  "answer": {
+   "title": "今、僕、アンダーグラウンドから",
+   "work": "孤獨搖滾!（ぼっち・ざ・ろっく!）",
+   "artist": "結束バンド"
+  },
+  "year": 2022,
+  "difficulty": 2,
+  "video": "Now, I'm going from underground",
+  "channel": "kessoku band - Topic",
+  "startSource": "heuristic"
+ },
+ {
+  "id": "a-4786605f",
+  "workId": "w82dda7",
+  "kind": "OP",
+  "ytId": "776pBhZ3oO0",
+  "start": 0,
+  "mid": 44,
+  "prompt": "這首歌來自哪部動畫？",
+  "answer": {
+   "title": "ドッペルゲンガー",
+   "work": "孤獨搖滾!（ぼっち・ざ・ろっく!）",
+   "artist": "結束バンド"
+  },
+  "year": 2022,
+  "difficulty": 2,
+  "video": "【Lyric Video】結束バンド「ドッペルゲンガー」／ 「劇場総集編ぼっち・ざ・ろっく！ Re:Re:」オープニングテーマ",
+  "channel": "アニメ「ぼっち・ざ・ろっく！」公式チャンネル",
+  "startSource": "heuristic"
+ },
+ {
   "id": "a-81ef05c0",
   "workId": "w6a46f1",
   "kind": "OP",
@@ -37139,6 +37344,44 @@
   "startSource": "heuristic"
  },
  {
+  "id": "a-e814e6b9",
+  "workId": "w63ea32",
+  "kind": "OST",
+  "ytId": "uxqUGrkJrBg",
+  "start": 0,
+  "mid": 60,
+  "prompt": "這段配樂來自哪部動畫？",
+  "answer": {
+   "title": "キャンプ場のテーマ～本栖湖～",
+   "work": "搖曳露營△（ゆるキャン△）",
+   "artist": "立山秋航"
+  },
+  "year": 2018,
+  "difficulty": 2,
+  "video": "キャンプ場のテーマ～本栖湖～",
+  "channel": "Akiyuki Tateyama - Topic",
+  "startSource": "heuristic"
+ },
+ {
+  "id": "a-e43a3d8d",
+  "workId": "w63ea32",
+  "kind": "OST",
+  "ytId": "yo4qutehD90",
+  "start": 0,
+  "mid": 60,
+  "prompt": "這段配樂來自哪部動畫？",
+  "answer": {
+   "title": "キャンプ場のテーマ～麓～",
+   "work": "搖曳露營△（ゆるキャン△）",
+   "artist": "立山秋航"
+  },
+  "year": 2018,
+  "difficulty": 2,
+  "video": "キャンプ場のテーマ～麓～",
+  "channel": "Akiyuki Tateyama - Topic",
+  "startSource": "heuristic"
+ },
+ {
   "id": "a-9a52a3da",
   "workId": "wb80677",
   "kind": "OP",
@@ -39399,10 +39642,9 @@
   "id": "a-fcac4e4b",
   "workId": "w479a21",
   "kind": "ED",
-  "ytId": "3a3iAC2nuYo",
+  "ytId": "mJrxMIxN6Og",
   "start": 0,
-  "mid": 167,
-  "revealStart": 167,
+  "mid": 60,
   "prompt": "這首歌來自哪部動畫？",
   "answer": {
    "title": "君に届け",
@@ -39414,9 +39656,9 @@
   },
   "year": 2018,
   "difficulty": 2,
-  "video": "君に届け",
-  "channel": "Mahiru Shiina（CV.Manaka Iwami） - Topic",
-  "startSource": "peak"
+  "video": "Rie Takahashi - Kimi ni Todoke (君に届け) | Teasing Master Takagi-san Movie ED4",
+  "channel": "Nifa",
+  "startSource": "heuristic"
  },
  {
   "id": "a-6632954d",
@@ -39909,6 +40151,24 @@
   "difficulty": 2,
   "video": "ROAD TO BE BLUE",
   "channel": "OxT - Topic",
+  "startSource": "heuristic"
+ },
+ {
+  "id": "a-9d774d57",
+  "workId": "w9e8599",
+  "kind": "OST",
+  "ytId": "3MCTCSO37_k",
+  "start": 0,
+  "mid": 23,
+  "prompt": "這段配樂來自哪部動畫？",
+  "answer": {
+   "title": "Grow stronger day by day ～Theme of Sawamura～",
+   "work": "鑽石王牌（ダイヤのA[エース]）"
+  },
+  "year": 2013,
+  "difficulty": 2,
+  "video": "Grow stronger day by day ~Theme of Sawamura~",
+  "channel": "Frying-Pan - Topic",
   "startSource": "heuristic"
  },
  {
@@ -45107,6 +45367,24 @@
   "review": true
  },
  {
+  "id": "a-a4507f4e",
+  "workId": "w68235e",
+  "kind": "OST",
+  "ytId": "1GZkGgtk3ZI",
+  "start": 0,
+  "mid": 42,
+  "prompt": "這段配樂來自哪部動畫？",
+  "answer": {
+   "title": "Welcome to the Classroom of the Supreme Ability Doctrine",
+   "work": "歡迎來到實力至上主義的教室（ようこそ実力至上主義の教室へ）"
+  },
+  "year": 2017,
+  "difficulty": 2,
+  "video": "Classroom of the Elite OST : 01. Welcome to the Classroom of the Supreme Ability Doctrine",
+  "channel": "Anime Tracks",
+  "startSource": "heuristic"
+ },
+ {
   "id": "a-b0a791ea",
   "workId": "w4b49eb",
   "kind": "OP",
@@ -47509,9 +47787,9 @@
   "id": "a-89d88646",
   "workId": "web88b8",
   "kind": "ED",
-  "ytId": "APOaWB1j7Rc",
+  "ytId": "xEmZCdre77U",
   "start": 0,
-  "mid": 75,
+  "mid": 60,
   "prompt": "這首歌來自哪部動畫？",
   "answer": {
    "title": "Kimi ni Todoke...",
@@ -47520,8 +47798,8 @@
   },
   "year": 2009,
   "difficulty": 2,
-  "video": "MAY'S - Kimi ni Todoke... (君に届け...) Lyrics (Romanized/Kanji/English)",
-  "channel": "Zafr",
+  "video": "【PV】MAY'S／｢君に届け...｣　TVアニメ｢君に届け 2ND SEASON｣主題歌EDフル",
+  "channel": "KING RECORDS",
   "startSource": "heuristic"
  },
  {
@@ -63036,10 +63314,9 @@
   "id": "a-512c722c",
   "workId": "w5314b8",
   "kind": "ED",
-  "ytId": "lBxOXJmIZTo",
+  "ytId": "W8LIW8ciGjM",
   "start": 0,
-  "mid": 165,
-  "revealStart": 165,
+  "mid": 50,
   "prompt": "這首歌來自哪部動畫？",
   "answer": {
    "title": "小さな恋のうた",
@@ -63049,8 +63326,8 @@
   "year": 2024,
   "difficulty": 2,
   "video": "小さな恋のうた",
-  "channel": "Mahiru Shiina（CV.Manaka Iwami） - Topic",
-  "startSource": "peak"
+  "channel": "Hahari Hanazono (CV: Sumire Uesaka) - Topic",
+  "startSource": "heuristic"
  },
  {
   "id": "a-5e785053",
@@ -84339,6 +84616,158 @@
   "difficulty": 2,
   "video": "$・¥・€",
   "channel": "福賀くるみ（CV：鈴木愛奈） - Topic",
+  "startSource": "heuristic"
+ },
+ {
+  "id": "a-e8a55873",
+  "workId": "w374efa",
+  "kind": "OP",
+  "ytId": "6Cx27WMBM-k",
+  "start": 0,
+  "mid": 45,
+  "prompt": "這首歌來自哪部動畫？",
+  "answer": {
+   "title": "Act! Addict! Actors!",
+   "work": "A3!",
+   "artist": "A3ders!"
+  },
+  "year": 2020,
+  "difficulty": 2,
+  "video": "Act! Addict! Actors!",
+  "channel": "A3ders! - Topic",
+  "startSource": "heuristic"
+ },
+ {
+  "id": "a-99e46451",
+  "workId": "w374efa",
+  "kind": "ED",
+  "ytId": "Y6dnHENkvxo",
+  "start": 0,
+  "mid": 52,
+  "prompt": "這首歌來自哪部動畫？",
+  "answer": {
+   "title": "Home",
+   "work": "A3!",
+   "artist": "春組"
+  },
+  "year": 2020,
+  "difficulty": 2,
+  "video": "Home",
+  "channel": "Harugumi - Topic",
+  "startSource": "heuristic"
+ },
+ {
+  "id": "a-6f3383cc",
+  "workId": "w374efa",
+  "kind": "ED",
+  "ytId": "-cOKPfo-RG4",
+  "start": 0,
+  "mid": 54,
+  "prompt": "這首歌來自哪部動畫？",
+  "answer": {
+   "title": "オレンジ・ハート",
+   "work": "A3!",
+   "artist": "夏組"
+  },
+  "year": 2020,
+  "difficulty": 2,
+  "video": "オレンジ・ハート",
+  "channel": "Summer Troupe - Topic",
+  "startSource": "heuristic"
+ },
+ {
+  "id": "a-6c83c20a",
+  "workId": "w374efa",
+  "kind": "OP",
+  "ytId": "Piqfb90JEmo",
+  "start": 0,
+  "mid": 41,
+  "prompt": "這首歌來自哪部動畫？",
+  "answer": {
+   "title": "Circle of Seasons",
+   "work": "A3!",
+   "artist": "A3ders!"
+  },
+  "year": 2020,
+  "difficulty": 2,
+  "video": "Circle of Seasons",
+  "channel": "A3ders! - Topic",
+  "startSource": "heuristic"
+ },
+ {
+  "id": "a-f9ed8dbe",
+  "workId": "w374efa",
+  "kind": "ED",
+  "ytId": "ZeWkeqysQXk",
+  "start": 0,
+  "mid": 45,
+  "prompt": "這首歌來自哪部動畫？",
+  "answer": {
+   "title": "ZERO LIMIT",
+   "work": "A3!",
+   "artist": "秋組"
+  },
+  "year": 2020,
+  "difficulty": 2,
+  "video": "ZERO LIMIT",
+  "channel": "Akigumi - Topic",
+  "startSource": "heuristic"
+ },
+ {
+  "id": "a-ad0f691b",
+  "workId": "w374efa",
+  "kind": "ED",
+  "ytId": "SFfQDzt23GM",
+  "start": 0,
+  "mid": 54,
+  "prompt": "這首歌來自哪部動畫？",
+  "answer": {
+   "title": "Thawing",
+   "work": "A3!",
+   "artist": "冬組"
+  },
+  "year": 2020,
+  "difficulty": 2,
+  "video": "Thawing",
+  "channel": "Fuyugumi - Topic",
+  "startSource": "heuristic"
+ },
+ {
+  "id": "a-648a8bd7",
+  "workId": "w82e460",
+  "kind": "OP",
+  "ytId": "_7O9YnwO3d4",
+  "start": 0,
+  "mid": 39,
+  "prompt": "這首歌來自哪部動畫？",
+  "answer": {
+   "title": "シュガーソルト",
+   "work": "鹽對應的佐藤同學只對我撒嬌（塩対応の佐藤さんが俺にだけ甘い）",
+   "artist": "オーイシマサヨシ"
+  },
+  "year": 2026,
+  "difficulty": 2,
+  "video": "オーイシマサヨシ - シュガーソルト [Official Video]",
+  "channel": "オーイシマサヨシ",
+  "startSource": "heuristic"
+ },
+ {
+  "id": "a-da70a6a2",
+  "workId": "w82e460",
+  "kind": "ED",
+  "ytId": "I1IWV7ZuQbM",
+  "start": 0,
+  "mid": 45,
+  "prompt": "這首歌來自哪部動畫？",
+  "answer": {
+   "title": "初恋リプライ",
+   "work": "鹽對應的佐藤同學只對我撒嬌（塩対応の佐藤さんが俺にだけ甘い）",
+   "artist": "HoneyWorks feat.星川サラ"
+  },
+  "year": 2026,
+  "difficulty": 2,
+  "video": "【MV】初恋リプライ／HoneyWorks feat.星川サラ（TVアニメ『塩対応の佐藤さんが俺にだけ甘い』エンディングテーマ）",
+  "channel": "MARUMOCHI from HoneyWorks",
   "startSource": "heuristic"
  }
 ]

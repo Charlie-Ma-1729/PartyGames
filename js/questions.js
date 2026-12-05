@@ -23,12 +23,22 @@ export async function loadBank() {
   return out;
 }
 
+/** 伺服器上暫停出題的清單 { id: ytId }（沒有伺服器就是空的） */
+export async function loadReported() {
+  try {
+    const res = await fetch('api/reported', { cache: 'no-store' });
+    return res.ok ? await res.json() : {};
+  } catch { return {}; }
+}
+
 // 玩的時候回報「有問題」的題目（例如開頭不是音樂）：存在這台裝置，之後不再出現
 const BAD_KEY = 'songguesser-bad';
 export function loadBad() {
   try { return new Set(JSON.parse(localStorage.getItem(BAD_KEY) || '[]')); } catch { return new Set(); }
 }
 export function flagBad(id) {
+  // 有 Node 伺服器時同時回報給伺服器（GitHub Pages 沒有伺服器，失敗就只記在本機）
+  fetch('api/report', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id }) }).catch(() => {});
   const s = loadBad();
   s.add(id);
   try { localStorage.setItem(BAD_KEY, JSON.stringify([...s])); } catch { /* ignore */ }

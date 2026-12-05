@@ -1,0 +1,40 @@
+# BUMP OF CHICKEN | 2020
+JPOP | カルマ | BUMP OF CHICKEN | y=2005 d=1
+JPOP | 花の名 | BUMP OF CHICKEN | y=2007 d=2
+JPOP | 車輪の唄 | BUMP OF CHICKEN | y=2004 d=1
+JPOP | ray | BUMP OF CHICKEN | y=2014 d=1
+JPOP | アカシア | BUMP OF CHICKEN | y=2020 d=2
+JPOP | 虹を待つ人 | BUMP OF CHICKEN | y=2013 d=2
+JPOP | ダンデライオン | BUMP OF CHICKEN | y=2001 d=2
+JPOP | SOUVENIR | BUMP OF CHICKEN | y=2022 d=2
+
+# tuki. | 2023
+JPOP | サクラキミワタシ | tuki. | y=2024 d=2
+JPOP | 一輪花 | tuki. | y=2024 d=2
+JPOP | ひゅるりらぱっぱ | tuki. | y=2024 d=2 t=HYURURIRAPAPPA
+JPOP | 愛の賞味期限 | tuki. | y=2024 d=2
+JPOP | 地獄恋文 | tuki. | y=2024 d=2
+
+# 伊藤美来（Miku Ito） | 2016
+JPOP | 泡とベルベーヌ | 伊藤美来 | y=2016 d=2
+JPOP | Shocking Blue | 伊藤美来 | y=2017 d=2
+JPOP | 閃きハートビート | 伊藤美来 | y=2018 d=2
+JPOP | 恋はMovie | 伊藤美来 | y=2019 d=2
+JPOP | 孤高の光 Lonely dark | 伊藤美来 | y=2020 d=2
+JPOP | No.6 | 伊藤美来 | y=2021 d=2
+JPOP | 青100色 | 伊藤美来 | y=2021 d=2
+
+# GReeeeN | 2016
+JPOP | 愛唄 | GReeeeN | y=2007 d=1 t=GRe4N BOYZ
+JPOP | 歩み | GReeeeN | y=2008 d=2
+JPOP | 扉 | GReeeeN | y=2008 d=2
+JPOP | 遥か | GReeeeN | y=2009 d=1
+JPOP | オレンジ | GReeeeN | y=2012 d=2
+
+# GLAY | 1997
+JPOP | 誘惑 | GLAY | y=1998 d=1
+JPOP | SOUL LOVE | GLAY | y=1998 d=1
+JPOP | Winter,again | GLAY | y=1999 d=1
+JPOP | BELOVED | GLAY | y=1996 d=2
+JPOP | 口唇 | GLAY | y=1997 d=2
+JPOP | グロリアス | GLAY | y=1996 d=2

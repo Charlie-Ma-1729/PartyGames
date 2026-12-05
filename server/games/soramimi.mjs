@@ -14,6 +14,7 @@
 // 階段：picking（大家挑歌）→ intro（等歌手預載）→ sing（猜）→ reveal（結果）→ … → final
 import { rankPlayers } from '../../js/scoring.js';
 import { bank, byId, browseReply, songLabel, isVocal, CATEGORIES } from '../bank.mjs';
+import { isReported } from '../reports.mjs';
 import { MAX_PLAYERS, cleanId, num, oneOf, shuffle, subset } from '../protocol.mjs';
 import { GameBase } from './base.mjs';
 
@@ -185,7 +186,7 @@ export class SoramimiGame extends GameBase {
     if (this.phase !== 'picking' || p.id === this.fixedId) return;
     const have = new Set(p.picks);
     const cand = [];
-    for (const c of this.settings.categories) for (const q of bank[c] || []) if (!have.has(q.id) && isVocal(q) && songLabel(q, c).main) cand.push(q.id);
+    for (const c of this.settings.categories) for (const q of bank[c] || []) if (!have.has(q.id) && isVocal(q) && !isReported(q) && songLabel(q, c).main) cand.push(q.id);
     for (const id of shuffle(cand).slice(0, Math.max(0, this.settings.perPlayer - p.picks.length))) p.picks.push(id);
     this._unready(p);
     this._sendMine(p); this._broadcastState();

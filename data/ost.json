@@ -401,9 +401,9 @@
   "id": "g-f1c93999",
   "workId": "we9d2a8",
   "kind": "OST",
-  "ytId": "dSpx4HEZRLc",
+  "ytId": "cOWRNLaCMJg",
   "start": 0,
-  "mid": 12,
+  "mid": 14,
   "prompt": "這段配樂來自哪款遊戲？",
   "answer": {
    "title": "Pallet Town Theme",
@@ -412,8 +412,8 @@
   },
   "year": 1996,
   "difficulty": 1,
-  "video": "Pallet Town Theme (From \"Pokémon Red/Blue/Green\")",
-  "channel": "Slumbermon - Topic",
+  "video": "Pokemon Blue/Red - Pallet Town",
+  "channel": "pokemonmusicmaster",
   "startSource": "heuristic"
  },
  {
@@ -473,27 +473,6 @@
   "channel": "NeoSigma18",
   "startSource": "heuristic",
   "review": true
- },
- {
-  "id": "g-067e4acf",
-  "workId": "w24f73d",
-  "kind": "OST",
-  "ytId": "Qn8awTgYoi4",
-  "start": 0,
-  "mid": 17,
-  "prompt": "這段配樂來自哪款遊戲？",
-  "answer": {
-   "title": "Vampire Killer",
-   "work": "惡魔城（Castlevania）",
-   "artist": "Kinuyo Yamashita"
-  },
-  "year": 1986,
-  "difficulty": 1,
-  "video": "Kinuyo Yamashita - Castlevania Vampire Killer Sequence",
-  "channel": "WillBakerMusic",
-  "startSource": "heuristic",
-  "review": true,
-  "disabled": true
  },
  {
   "id": "g-e682a6b8",

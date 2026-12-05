@@ -4414,6 +4414,106 @@
   "review": true
  },
  {
+  "id": "j-f7bc1824",
+  "workId": "w899a3f",
+  "kind": "JPOP",
+  "ytId": "rpVvPAFaoqM",
+  "start": 0,
+  "mid": 41,
+  "prompt": "這首歌的歌名是？",
+  "answer": {
+   "title": "サクラキミワタシ",
+   "work": "tuki.",
+   "artist": "tuki."
+  },
+  "year": 2024,
+  "difficulty": 2,
+  "video": "tuki.『サクラキミワタシ』Official Music Video",
+  "channel": "tuki.(17)",
+  "startSource": "heuristic",
+  "review": true
+ },
+ {
+  "id": "j-0c301acc",
+  "workId": "w899a3f",
+  "kind": "JPOP",
+  "ytId": "B5HD_FSyrWY",
+  "start": 0,
+  "mid": 46,
+  "prompt": "這首歌的歌名是？",
+  "answer": {
+   "title": "一輪花",
+   "work": "tuki.",
+   "artist": "tuki."
+  },
+  "year": 2024,
+  "difficulty": 2,
+  "video": "tuki.『一輪花』Official Music Video",
+  "channel": "tuki.(17)",
+  "startSource": "heuristic",
+  "review": true
+ },
+ {
+  "id": "j-631c3b23",
+  "workId": "w899a3f",
+  "kind": "JPOP",
+  "ytId": "ojJe-t0yU7g",
+  "start": 0,
+  "mid": 154,
+  "revealStart": 154,
+  "prompt": "這首歌的歌名是？",
+  "answer": {
+   "title": "ひゅるりらぱっぱ",
+   "work": "tuki.",
+   "artist": "tuki."
+  },
+  "year": 2024,
+  "difficulty": 2,
+  "video": "tuki.『ひゅるりらぱっぱ』Official Audio",
+  "channel": "tuki.(17)",
+  "startSource": "peak"
+ },
+ {
+  "id": "j-ada520ee",
+  "workId": "w899a3f",
+  "kind": "JPOP",
+  "ytId": "nmeccuUXs4Q",
+  "start": 0,
+  "mid": 43,
+  "prompt": "這首歌的歌名是？",
+  "answer": {
+   "title": "愛の賞味期限",
+   "work": "tuki.",
+   "artist": "tuki."
+  },
+  "year": 2024,
+  "difficulty": 2,
+  "video": "tuki.『愛の賞味期限』Official Music Video",
+  "channel": "tuki.(17)",
+  "startSource": "heuristic",
+  "review": true
+ },
+ {
+  "id": "j-37c59811",
+  "workId": "w899a3f",
+  "kind": "JPOP",
+  "ytId": "lXL_r9sFTdM",
+  "start": 0,
+  "mid": 116,
+  "revealStart": 116,
+  "prompt": "這首歌的歌名是？",
+  "answer": {
+   "title": "地獄恋文",
+   "work": "tuki.",
+   "artist": "tuki."
+  },
+  "year": 2024,
+  "difficulty": 2,
+  "video": "tuki.『地獄恋文』Official Audio",
+  "channel": "tuki.(17)",
+  "startSource": "peak"
+ },
+ {
   "id": "j-cd592c56",
   "workId": "w0130da",
   "kind": "JPOP",
@@ -5249,6 +5349,166 @@
   "year": 2001,
   "difficulty": 1,
   "video": "BUMP OF CHICKEN「天体観測」スペシャルMV",
+  "channel": "BUMP OF CHICKEN",
+  "startSource": "heuristic",
+  "review": true
+ },
+ {
+  "id": "j-9208184c",
+  "workId": "wbb8c57",
+  "kind": "JPOP",
+  "ytId": "mTdcxQZcQAE",
+  "start": 0,
+  "mid": 43,
+  "prompt": "這首歌的歌名是？",
+  "answer": {
+   "title": "カルマ",
+   "work": "BUMP OF CHICKEN",
+   "artist": "BUMP OF CHICKEN"
+  },
+  "year": 2005,
+  "difficulty": 1,
+  "video": "BUMP OF CHICKEN『カルマ』",
+  "channel": "BUMP OF CHICKEN",
+  "startSource": "heuristic",
+  "review": true
+ },
+ {
+  "id": "j-069bfab4",
+  "workId": "wbb8c57",
+  "kind": "JPOP",
+  "ytId": "GOPcjlY-gwE",
+  "start": 0,
+  "mid": 75,
+  "prompt": "這首歌的歌名是？",
+  "answer": {
+   "title": "花の名",
+   "work": "BUMP OF CHICKEN",
+   "artist": "BUMP OF CHICKEN"
+  },
+  "year": 2007,
+  "difficulty": 2,
+  "video": "BUMP OF CHICKEN「花の名」",
+  "channel": "BUMP OF CHICKEN",
+  "startSource": "heuristic",
+  "review": true
+ },
+ {
+  "id": "j-b20da9e3",
+  "workId": "wbb8c57",
+  "kind": "JPOP",
+  "ytId": "x9S9oygUEW0",
+  "start": 0,
+  "mid": 55,
+  "prompt": "這首歌的歌名是？",
+  "answer": {
+   "title": "車輪の唄",
+   "work": "BUMP OF CHICKEN",
+   "artist": "BUMP OF CHICKEN"
+  },
+  "year": 2004,
+  "difficulty": 1,
+  "video": "BUMP OF CHICKEN『車輪の唄』",
+  "channel": "BUMP OF CHICKEN",
+  "startSource": "heuristic",
+  "review": true
+ },
+ {
+  "id": "j-f69dbb54",
+  "workId": "wbb8c57",
+  "kind": "JPOP",
+  "ytId": "_4BLiOP1aaY",
+  "start": 0,
+  "mid": 210,
+  "revealStart": 210,
+  "prompt": "這首歌的歌名是？",
+  "answer": {
+   "title": "ray",
+   "work": "BUMP OF CHICKEN",
+   "artist": "BUMP OF CHICKEN"
+  },
+  "year": 2014,
+  "difficulty": 1,
+  "video": "BUMP OF CHICKEN「ray」",
+  "channel": "BUMP OF CHICKEN",
+  "startSource": "peak",
+  "review": true
+ },
+ {
+  "id": "j-dbc4aa6a",
+  "workId": "wbb8c57",
+  "kind": "JPOP",
+  "ytId": "4dnT-kKIO6Y",
+  "start": 0,
+  "mid": 52,
+  "prompt": "這首歌的歌名是？",
+  "answer": {
+   "title": "アカシア",
+   "work": "BUMP OF CHICKEN",
+   "artist": "BUMP OF CHICKEN"
+  },
+  "year": 2020,
+  "difficulty": 2,
+  "video": "Acacia",
+  "channel": "BUMP OF CHICKEN - Topic",
+  "startSource": "heuristic"
+ },
+ {
+  "id": "j-108b2156",
+  "workId": "wbb8c57",
+  "kind": "JPOP",
+  "ytId": "ILz87f2iX7M",
+  "start": 0,
+  "mid": 144,
+  "revealStart": 144,
+  "prompt": "這首歌的歌名是？",
+  "answer": {
+   "title": "虹を待つ人",
+   "work": "BUMP OF CHICKEN",
+   "artist": "BUMP OF CHICKEN"
+  },
+  "year": 2013,
+  "difficulty": 2,
+  "video": "BUMP OF CHICKEN「虹を待つ人」",
+  "channel": "BUMP OF CHICKEN",
+  "startSource": "peak",
+  "review": true
+ },
+ {
+  "id": "j-ff0a0e5b",
+  "workId": "wbb8c57",
+  "kind": "JPOP",
+  "ytId": "OEdUImB5XUk",
+  "start": 0,
+  "mid": 36,
+  "prompt": "這首歌的歌名是？",
+  "answer": {
+   "title": "ダンデライオン",
+   "work": "BUMP OF CHICKEN",
+   "artist": "BUMP OF CHICKEN"
+  },
+  "year": 2001,
+  "difficulty": 2,
+  "video": "Dandelion",
+  "channel": "BUMP OF CHICKEN - Topic",
+  "startSource": "heuristic"
+ },
+ {
+  "id": "j-a95c6c27",
+  "workId": "wbb8c57",
+  "kind": "JPOP",
+  "ytId": "C9vAUfSEh8Q",
+  "start": 0,
+  "mid": 55,
+  "prompt": "這首歌的歌名是？",
+  "answer": {
+   "title": "SOUVENIR",
+   "work": "BUMP OF CHICKEN",
+   "artist": "BUMP OF CHICKEN"
+  },
+  "year": 2022,
+  "difficulty": 2,
+  "video": "BUMP OF CHICKEN「SOUVENIR」",
   "channel": "BUMP OF CHICKEN",
   "startSource": "heuristic",
   "review": true
@@ -10673,6 +10933,82 @@
   "startSource": "peak"
  },
  {
+  "id": "j-3498f0e3",
+  "workId": "wf162fc",
+  "kind": "JPOP",
+  "ytId": "EvwRYGlJWfQ",
+  "start": 0,
+  "mid": 48,
+  "prompt": "這首歌的歌名是？",
+  "answer": {
+   "title": "愛唄",
+   "work": "GReeeeN",
+   "artist": "GReeeeN"
+  },
+  "year": 2007,
+  "difficulty": 1,
+  "video": "GReeeeN - 愛唄",
+  "channel": "GReeeeNVEVO",
+  "startSource": "heuristic"
+ },
+ {
+  "id": "j-670c58d0",
+  "workId": "wf162fc",
+  "kind": "JPOP",
+  "ytId": "46s0w_IInL0",
+  "start": 0,
+  "mid": 60,
+  "prompt": "這首歌的歌名是？",
+  "answer": {
+   "title": "扉",
+   "work": "GReeeeN",
+   "artist": "GReeeeN"
+  },
+  "year": 2008,
+  "difficulty": 2,
+  "video": "GReeeeN - 扉",
+  "channel": "GReeeeNVEVO",
+  "startSource": "heuristic"
+ },
+ {
+  "id": "j-a228fdb3",
+  "workId": "wf162fc",
+  "kind": "JPOP",
+  "ytId": "im2b4ZVwjzY",
+  "start": 0,
+  "mid": 60,
+  "prompt": "這首歌的歌名是？",
+  "answer": {
+   "title": "遥か",
+   "work": "GReeeeN",
+   "artist": "GReeeeN"
+  },
+  "year": 2009,
+  "difficulty": 1,
+  "video": "GReeeeN - 遥か",
+  "channel": "GReeeeNVEVO",
+  "startSource": "heuristic"
+ },
+ {
+  "id": "j-b6e0f5ea",
+  "workId": "wf162fc",
+  "kind": "JPOP",
+  "ytId": "q37sCyHqeqE",
+  "start": 0,
+  "mid": 60,
+  "prompt": "這首歌的歌名是？",
+  "answer": {
+   "title": "オレンジ",
+   "work": "GReeeeN",
+   "artist": "GReeeeN"
+  },
+  "year": 2012,
+  "difficulty": 2,
+  "video": "GReeeeN - オレンジ",
+  "channel": "GReeeeNVEVO",
+  "startSource": "heuristic"
+ },
+ {
   "id": "j-71ce906f",
   "workId": "wbeeba7",
   "kind": "JPOP",
@@ -12060,6 +12396,122 @@
   "startSource": "heuristic"
  },
  {
+  "id": "j-e0dca7be",
+  "workId": "wcd1313",
+  "kind": "JPOP",
+  "ytId": "fGlDHwlq5SQ",
+  "start": 0,
+  "mid": 52,
+  "prompt": "這首歌的歌名是？",
+  "answer": {
+   "title": "誘惑",
+   "work": "GLAY",
+   "artist": "GLAY"
+  },
+  "year": 1998,
+  "difficulty": 1,
+  "video": "GLAY / 誘惑",
+  "channel": "GLAY",
+  "startSource": "heuristic"
+ },
+ {
+  "id": "j-1bcac3f1",
+  "workId": "wcd1313",
+  "kind": "JPOP",
+  "ytId": "vy7sXRCidX4",
+  "start": 0,
+  "mid": 58,
+  "prompt": "這首歌的歌名是？",
+  "answer": {
+   "title": "SOUL LOVE",
+   "work": "GLAY",
+   "artist": "GLAY"
+  },
+  "year": 1998,
+  "difficulty": 1,
+  "video": "GLAY / SOUL LOVE",
+  "channel": "GLAY",
+  "startSource": "heuristic"
+ },
+ {
+  "id": "j-f273675e",
+  "workId": "wcd1313",
+  "kind": "JPOP",
+  "ytId": "IzqLX_KVK0Q",
+  "start": 0,
+  "mid": 60,
+  "prompt": "這首歌的歌名是？",
+  "answer": {
+   "title": "Winter,again",
+   "work": "GLAY",
+   "artist": "GLAY"
+  },
+  "year": 1999,
+  "difficulty": 1,
+  "video": "GLAY / Winter, again",
+  "channel": "GLAY",
+  "startSource": "heuristic"
+ },
+ {
+  "id": "j-8ec9c70e",
+  "workId": "wcd1313",
+  "kind": "JPOP",
+  "ytId": "2RY39bE8X78",
+  "start": 0,
+  "mid": 60,
+  "prompt": "這首歌的歌名是？",
+  "answer": {
+   "title": "BELOVED",
+   "work": "GLAY",
+   "artist": "GLAY"
+  },
+  "year": 1996,
+  "difficulty": 2,
+  "video": "GLAY / BELOVED",
+  "channel": "GLAY",
+  "startSource": "heuristic"
+ },
+ {
+  "id": "j-bfed87f6",
+  "workId": "wcd1313",
+  "kind": "JPOP",
+  "ytId": "AAXbLmAeAdk",
+  "start": 0,
+  "mid": 164,
+  "revealStart": 164,
+  "prompt": "這首歌的歌名是？",
+  "answer": {
+   "title": "口唇",
+   "work": "GLAY",
+   "artist": "GLAY"
+  },
+  "year": 1997,
+  "difficulty": 2,
+  "video": "GLAY / 口唇",
+  "channel": "GLAY",
+  "startSource": "peak",
+  "review": true
+ },
+ {
+  "id": "j-91f177e8",
+  "workId": "wcd1313",
+  "kind": "JPOP",
+  "ytId": "6ewGwJ63Nr4",
+  "start": 0,
+  "mid": 60,
+  "prompt": "這首歌的歌名是？",
+  "answer": {
+   "title": "グロリアス",
+   "work": "GLAY",
+   "artist": "GLAY"
+  },
+  "year": 1996,
+  "difficulty": 2,
+  "video": "GLAY / グロリアス",
+  "channel": "GLAY",
+  "startSource": "heuristic"
+ },
+ {
   "id": "j-3f5a842c",
   "workId": "wa195e8",
   "kind": "JPOP",
@@ -12641,5 +13093,150 @@
   "channel": "high_note Music Lounge",
   "startSource": "peak",
   "review": true
+ },
+ {
+  "id": "j-c286a1a0",
+  "workId": "wa8465a",
+  "kind": "JPOP",
+  "ytId": "yl8NdBP7cXQ",
+  "start": 0,
+  "mid": 51,
+  "prompt": "這首歌的歌名是？",
+  "answer": {
+   "title": "泡とベルベーヌ",
+   "work": "伊藤美来（Miku Ito）",
+   "artist": "伊藤美来",
+   "artistEn": "Miku Ito"
+  },
+  "year": 2016,
+  "difficulty": 2,
+  "video": "【MV】伊藤美来 / 泡とベルベーヌ",
+  "channel": "伊藤美来 Official Music Channel",
+  "startSource": "heuristic",
+  "review": true
+ },
+ {
+  "id": "j-60861f89",
+  "workId": "wa8465a",
+  "kind": "JPOP",
+  "ytId": "0KE_tvC0Atk",
+  "start": 0,
+  "mid": 72,
+  "revealStart": 72,
+  "prompt": "這首歌的歌名是？",
+  "answer": {
+   "title": "Shocking Blue",
+   "work": "伊藤美来（Miku Ito）",
+   "artist": "伊藤美来",
+   "artistEn": "Miku Ito"
+  },
+  "year": 2017,
+  "difficulty": 2,
+  "video": "【MV】伊藤美来 / Shocking Blue(TVアニメ「武装少女マキャヴェリズム」オープニング・テーマ)",
+  "channel": "伊藤美来 Official Music Channel",
+  "startSource": "peak"
+ },
+ {
+  "id": "j-eec398fc",
+  "workId": "wa8465a",
+  "kind": "JPOP",
+  "ytId": "4YFTPrt8OdM",
+  "start": 0,
+  "mid": 48,
+  "prompt": "這首歌的歌名是？",
+  "answer": {
+   "title": "閃きハートビート",
+   "work": "伊藤美来（Miku Ito）",
+   "artist": "伊藤美来",
+   "artistEn": "Miku Ito"
+  },
+  "year": 2018,
+  "difficulty": 2,
+  "video": "【MV】伊藤美来 / 閃きハートビート(TVアニメ「上野さんは不器用」オープニング・テーマ)",
+  "channel": "伊藤美来 Official Music Channel",
+  "startSource": "heuristic"
+ },
+ {
+  "id": "j-080d9f1b",
+  "workId": "wa8465a",
+  "kind": "JPOP",
+  "ytId": "4pfRvwdco3Y",
+  "start": 0,
+  "mid": 58,
+  "prompt": "這首歌的歌名是？",
+  "answer": {
+   "title": "恋はMovie",
+   "work": "伊藤美来（Miku Ito）",
+   "artist": "伊藤美来",
+   "artistEn": "Miku Ito"
+  },
+  "year": 2019,
+  "difficulty": 2,
+  "video": "【MV】伊藤美来 / 恋はMovie",
+  "channel": "伊藤美来 Official Music Channel",
+  "startSource": "heuristic",
+  "review": true
+ },
+ {
+  "id": "j-088dfa4b",
+  "workId": "wa8465a",
+  "kind": "JPOP",
+  "ytId": "0UdDMs8VZXg",
+  "start": 0,
+  "mid": 45,
+  "prompt": "這首歌的歌名是？",
+  "answer": {
+   "title": "孤高の光 Lonely dark",
+   "work": "伊藤美来（Miku Ito）",
+   "artist": "伊藤美来",
+   "artistEn": "Miku Ito"
+  },
+  "year": 2020,
+  "difficulty": 2,
+  "video": "【MV】伊藤美来 / 孤高の光 Lonely dark(TVアニメ「プランダラ」第2クールオープニング・テーマ)",
+  "channel": "伊藤美来 Official Music Channel",
+  "startSource": "heuristic"
+ },
+ {
+  "id": "j-bf622f1a",
+  "workId": "wa8465a",
+  "kind": "JPOP",
+  "ytId": "6aUaXTJrp9g",
+  "start": 0,
+  "mid": 191,
+  "revealStart": 191,
+  "prompt": "這首歌的歌名是？",
+  "answer": {
+   "title": "No.6",
+   "work": "伊藤美来（Miku Ito）",
+   "artist": "伊藤美来",
+   "artistEn": "Miku Ito"
+  },
+  "year": 2021,
+  "difficulty": 2,
+  "video": "【MV】伊藤美来 / No.6(TVアニメ「戦闘員、派遣します!」オープニング・テーマ)",
+  "channel": "伊藤美来 Official Music Channel",
+  "startSource": "peak"
+ },
+ {
+  "id": "j-207fa57e",
+  "workId": "wa8465a",
+  "kind": "JPOP",
+  "ytId": "yVpq5HufROU",
+  "start": 0,
+  "mid": 52,
+  "revealStart": 52,
+  "prompt": "這首歌的歌名是？",
+  "answer": {
+   "title": "青100色",
+   "work": "伊藤美来（Miku Ito）",
+   "artist": "伊藤美来",
+   "artistEn": "Miku Ito"
+  },
+  "year": 2021,
+  "difficulty": 2,
+  "video": "【MV】伊藤美来 / 青100色(TVアニメ「古見さんは、コミュ症です。」オープニング・テーマ)",
+  "channel": "伊藤美来 Official Music Channel",
+  "startSource": "peak"
  }
 ]

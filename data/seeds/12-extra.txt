@@ -1,0 +1,37 @@
+# A3!（A3!） | 2020
+OP | Act! Addict! Actors! | A3ders! d=2
+ED | Home | 春組 d=2
+ED | オレンジ・ハート | 夏組 d=2
+OP | Circle of Seasons | A3ders! d=2
+ED | ZERO LIMIT | 秋組 d=2
+ED | Thawing | 冬組 d=2
+
+# 鹽對應的佐藤同學只對我撒嬌（塩対応の佐藤さんが俺にだけ甘い） | 2026
+OP | シュガーソルト | オーイシマサヨシ d=2
+ED | 初恋リプライ | HoneyWorks feat.星川サラ d=2
+
+# 孤獨搖滾!（ぼっち・ざ・ろっく!） | 2022
+INSERT | 忘れてやらない | 結束バンド d=2
+INSERT | 星座になれたら | 結束バンド d=2
+OP | 月並みに輝け | 結束バンド d=2
+ED | 今、僕、アンダーグラウンドから | 結束バンド d=2
+OP | ドッペルゲンガー | 結束バンド d=2
+
+# 吹響吧!上低音號（響け!ユーフォニアム） | 2015
+ED | ToCoda | TRUE d=2
+OST | 三日月の舞 | 北宇治高校吹奏楽部 d=2
+OST | プロヴァンスの風 | 北宇治高校吹奏楽部 d=2
+OST | 宝島 | 北宇治高校吹奏楽部 d=2
+OST | 一年の詩 ～吹奏楽のための | 北宇治高校吹奏楽部 d=2
+OST | リズと青い鳥 第三楽章「愛ゆえの決断」 | 北宇治高校吹奏楽部 d=2
+OST | 響け！ユーフォニアム | 北宇治高校吹奏楽部 d=2
+
+# 搖曳露營△（ゆるキャン△） | 2018
+OST | キャンプ場のテーマ～本栖湖～ | 立山秋航 d=2
+OST | キャンプ場のテーマ～麓～ | 立山秋航 d=2
+
+# 歡迎來到實力至上主義的教室（ようこそ実力至上主義の教室へ） | 2017
+OST | Welcome to the Classroom of the Supreme Ability Doctrine | ? d=2
+
+# 鑽石王牌（ダイヤのA[エース]） | 2013
+OST | Grow stronger day by day ～Theme of Sawamura～ | ? d=2

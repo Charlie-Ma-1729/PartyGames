@@ -4,6 +4,7 @@ import { buildQueue, buildChoices, pickAsk, askPrompt, SONG_CATS, CATEGORIES } f
 import { scoreAnswer, rankPlayers, SCORE_MODES } from '../../js/scoring.js';
 import { bank, works, keyOf, byId, browseReply } from '../bank.mjs';
 import { recordRound } from '../songstats.mjs';
+import { isReported, addReport } from '../reports.mjs';
 import { MAX_PLAYERS, cleanId, num, oneOf, subset } from '../protocol.mjs';
 import { GameBase } from './base.mjs';
 
@@ -108,7 +109,7 @@ export class SongGame extends GameBase {
     if (s.playMode === 'screen' && this.hub.screens.length === 0) return { code: 'NO_SCREEN', msg: '「主畫面播放」需要有人在大廳把身分選為「主畫面」' };
     const catOf = new Map();
     const pool = [];
-    for (const c of s.categories) for (const q of bank[c] || []) { catOf.set(q.id, c); pool.push(q); }
+    for (const c of s.categories) for (const q of bank[c] || []) if (!isReported(q)) { catOf.set(q.id, c); pool.push(q); }
     const queue = buildQueue(pool, { kinds: s.kinds, maxDifficulty: s.difficulty, maxPerWork: s.perWork, count: s.count });
     if (s.questionSource === 'setter') {
       const m = this.hub.players.get(s.setterId);
@@ -188,6 +189,7 @@ export class SongGame extends GameBase {
   handle(conn, msg) {
     const member = conn.player;
     if (!member) return;
+    if (msg.t === 'report') return this._report(conn, msg); // 任何身分都能回報
     const p = this.seats.get(member.id);
     if (member.role === 'screen') this._handleScreen(conn, msg);
     if (p) {
@@ -219,6 +221,17 @@ export class SongGame extends GameBase {
     if (msg.t === 'ready' && this._cur(msg) && this.phase === 'preload') { conn.ready = true; this._checkBarrier(); }
     else if (msg.t === 'playing' && this._cur(msg) && this.phase === 'playing') this._screenPlaying();
     else if (msg.t === 'playError' && this._cur(msg) && (this.phase === 'preload' || this.phase === 'playing')) this._skipQuestion('主畫面無法播放這首影片');
+  }
+
+  /** 回報目前這題有問題：之後暫停出題（本題照常進行，要不要跳過由房主決定） */
+  _report(conn, msg) {
+    if (!this._cur(msg) || !['preload', 'playing', 'reveal'].includes(this.phase)) return;
+    const g = this.g;
+    if (g.reportIdx !== g.idx) { g.reportIdx = g.idx; g.reporters = new Set(); }
+    if (g.reporters.has(conn.player.id)) return;
+    g.reporters.add(conn.player.id);
+    addReport(g.q, g.cat);
+    this.send(conn, { t: 'reported', idx: g.idx });
   }
 
   // ===== 旁觀者：即時看到每個人選了什麼 =====
@@ -273,6 +286,7 @@ export class SongGame extends GameBase {
     for (;;) {
       if (g.queue.length === 0) return this._final();
       const q = g.queue.shift();
+      if (isReported(q)) continue; // 開局後才被回報的也跳過
       const cat = g.catOf.get(q.id);
       const ask = pickAsk(q, s.jpopAsk); // J-POP「一曲兩用」：這題問歌名還是歌手；其他題庫 ask = 'work'
       let choices = null;

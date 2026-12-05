@@ -1,4 +1,4 @@
-import { CATEGORIES, loadBank, buildQueue, buildChoices, assignAsk } from './questions.js';
+import { CATEGORIES, loadBank, buildQueue, buildChoices, assignAsk, loadBad, loadReported } from './questions.js';
 import { Game } from './game.js';
 import * as ui from './ui.js';
 import { getSharedPlayer } from './player.js';
@@ -76,7 +76,9 @@ async function init() {
 async function startGame() {
   const cats = selectedCategories();
   const kinds = selectedKinds();
-  const pool = cats.flatMap((c) => bank[c] || []);
+  const bad = loadBad(); // 這台裝置回報過的
+  const reported = await loadReported(); // 任何人回報過的（暫停出題）
+  const pool = cats.flatMap((c) => bank[c] || []).filter((q) => !bad.has(q.id) && reported[q.id] !== q.ytId);
   const count = Number($('opt-count').value);
   let queue = buildQueue(pool, {
     kinds,

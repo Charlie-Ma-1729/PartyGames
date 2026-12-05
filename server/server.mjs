@@ -8,7 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { WebSocketServer } from 'ws';
 import { ROOT, bank, byId } from './bank.mjs';
-import { loadReports, addReport, reportedMap, allowHttpReport } from './reports.mjs';
+import { loadReports, addReport, addNameReport, reportedMap, allowHttpReport } from './reports.mjs';
 import { loadStats, saveStats, applyToBank } from './songstats.mjs';
 import { Room } from './room.mjs';
 import { parseMsg, normCode, randomCode, cleanNick } from './protocol.mjs';
@@ -36,7 +36,7 @@ export const rooms = new Map();
 // 玩家回報有問題的歌曲
 const REPORTS_FILE = process.env.SONGREPORTS_FILE || path.join(ROOT, 'data', 'song-reports.json');
 
-/** 單人模式的回報：GET /api/reported 取暫停清單、POST /api/report {id} 回報 */
+/** 單人模式的回報：GET /api/reported 取暫停清單、POST /api/report {id, kind:'video'|'name'} 回報 */
 function handleReport(req, res) {
   const send = (code, obj) => res.writeHead(code, { 'content-type': 'application/json', 'cache-control': 'no-store' }).end(JSON.stringify(obj));
   if (req.method === 'GET') return send(200, reportedMap());
@@ -46,10 +46,11 @@ function handleReport(req, res) {
   req.on('data', (d) => { body += d; if (body.length > 200) req.destroy(); });
   req.on('end', () => {
     let hit;
-    try { hit = byId.get(JSON.parse(body).id); } catch { /* 格式錯誤 */ }
+    let kind;
+    try { const m = JSON.parse(body); hit = byId.get(m.id); kind = m.kind; } catch { /* 格式錯誤 */ }
     if (!hit) return send(400, { ok: false });
     if (!allowHttpReport()) return send(429, { ok: false });
-    addReport(hit.q, hit.cat);
+    (kind === 'name' ? addNameReport : addReport)(hit.q, hit.cat);
     send(200, { ok: true });
   });
 }

@@ -4,7 +4,7 @@ import { buildQueue, buildChoices, pickAsk, askPrompt, SONG_CATS, CATEGORIES } f
 import { scoreAnswer, rankPlayers, SCORE_MODES } from '../../js/scoring.js';
 import { bank, works, keyOf, byId, browseReply } from '../bank.mjs';
 import { recordRound } from '../songstats.mjs';
-import { isReported, addReport } from '../reports.mjs';
+import { isReported, addReport, addNameReport } from '../reports.mjs';
 import { MAX_PLAYERS, cleanId, num, oneOf, subset } from '../protocol.mjs';
 import { GameBase } from './base.mjs';
 
@@ -223,15 +223,18 @@ export class SongGame extends GameBase {
     else if (msg.t === 'playError' && this._cur(msg) && (this.phase === 'preload' || this.phase === 'playing')) this._skipQuestion('主畫面無法播放這首影片');
   }
 
-  /** 回報目前這題有問題：之後暫停出題（本題照常進行，要不要跳過由房主決定） */
+  /** 回報目前這題：kind 'video' 之後暫停出題；'name'（譯名，揭曉後才能報）只記錄。本題照常進行，要不要跳過由房主決定 */
   _report(conn, msg) {
     if (!this._cur(msg) || !['preload', 'playing', 'reveal'].includes(this.phase)) return;
     const g = this.g;
+    const kind = msg.kind === 'name' ? 'name' : 'video';
+    if (kind === 'name' && this.phase !== 'reveal') return;
     if (g.reportIdx !== g.idx) { g.reportIdx = g.idx; g.reporters = new Set(); }
-    if (g.reporters.has(conn.player.id)) return;
-    g.reporters.add(conn.player.id);
-    addReport(g.q, g.cat);
-    this.send(conn, { t: 'reported', idx: g.idx });
+    const who = `${conn.player.id}:${kind}`;
+    if (g.reporters.has(who)) return;
+    g.reporters.add(who);
+    (kind === 'name' ? addNameReport : addReport)(g.q, g.cat);
+    this.send(conn, { t: 'reported', idx: g.idx, kind });
   }
 
   // ===== 旁觀者：即時看到每個人選了什麼 =====

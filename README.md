@@ -277,7 +277,7 @@ curl -s http://127.0.0.1:6713/healthz
 
 ## 回報有問題的歌
 
-猜歌時（單人或多人）按「⚠ 回報問題」或 `X`，那首歌就暫停出題。清單存在伺服器的 `data/song-reports.json`（可用 `SONGREPORTS_FILE` 改位置，不進 git）。
+猜歌時（單人或多人）有兩種回報：「🈯 譯名有問題」（揭曉後可按，只記錄、照常出題；清單裡是 `type: "name"`，改 `data/seeds/names.tsv` 後重新建置）與「⚠ 影片有問題」。按後者或 `X`，那首歌就暫停出題。清單存在伺服器的 `data/song-reports.json`（可用 `SONGREPORTS_FILE` 改位置，不進 git）。
 
 審查方式：影片放錯就用 `scripts/pin.mjs` 換成正確的再重新建置，影片編號變了會自動恢復出題；原影片沒問題就先停伺服器、從清單刪掉那一筆再啟動。
 

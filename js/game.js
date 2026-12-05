@@ -1,7 +1,7 @@
 // 遊戲狀態機：loading → playing → (ended) → revealed → 下一題
 import { sharedPlayer } from './player.js';
 import * as ui from './ui.js';
-import { flagBad } from './questions.js';
+import { flagBad, sendReport } from './questions.js';
 
 export class Game {
   constructor(initialVolume) {
@@ -63,7 +63,16 @@ export class Game {
     this._present();
   }
 
-  /** 回報這題有問題（例如開頭不是音樂）：之後不再出現，並立刻換下一題 */
+  /** 揭曉後回報作品譯名有問題：只記錄，不跳題 */
+  async flagName() {
+    if (!this.current || this.state !== 'revealed') return;
+    const b = document.getElementById('btn-flag-name');
+    if (b.disabled || !confirm('回報這個作品的譯名有問題？')) return;
+    b.disabled = true;
+    ui.toast(await sendReport(this.current.id, 'name') ? '已回報譯名問題' : '回報失敗（需要伺服器）', true);
+  }
+
+  /** 回報這題影片有問題（例如開頭不是音樂）：之後不再出現，並立刻換下一題 */
   flagCurrent() {
     if (!this.current || this.state === 'idle' || this.state === 'over') return;
     flagBad(this.current.id);
@@ -84,6 +93,7 @@ export class Game {
     this.current = this.queue.shift();
     this.shown++;
     this.state = 'loading';
+    document.getElementById('btn-flag-name').disabled = true; // 揭曉前看不到作品名
     const choices = this.makeChoices ? this.makeChoices(this.current) : null;
     ui.showQuestion(this.current, this.shown, this.total, choices); // 同步蓋住影片、收起答案，之後才載入新影片
     ui.resetProgress(this.duration > 0);
@@ -96,6 +106,7 @@ export class Game {
 
   _reveal() {
     this.state = 'revealed';
+    document.getElementById('btn-flag-name').disabled = false;
     ui.showAnswer(this.current);
     ui.revealChoices();
     this.player.release(this.current.revealStart);

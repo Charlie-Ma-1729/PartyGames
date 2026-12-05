@@ -1,8 +1,11 @@
-// 玩家回報有問題的歌曲：回報後暫停出題，清單存 data/song-reports.json 供事後人工審查
+// 玩家回報：影片有問題（暫停出題）或作品譯名有問題（只記錄），清單存 data/song-reports.json 供事後人工審查
 import { readFileSync, writeFileSync, renameSync, mkdirSync, existsSync } from 'node:fs';
 import path from 'node:path';
 
-/** { [題目 id]: { ytId, title, work, cat, video, count, first, last } } */
+/**
+ * 影片問題：{ [題目 id]: { type:'video', ytId, title, work, cat, video, count, first, last } }
+ * 譯名問題：{ ['name:' + 作品名]: { type:'name', work, title, cat, id, count, first, last } }
+ */
 let reports = {};
 let file = null; // 只有直接執行 server.mjs 時才設定，測試不會寫到檔案
 
@@ -31,12 +34,21 @@ export function addReport(q, cat) {
   const now = new Date().toISOString();
   const old = isReported(q) ? reports[q.id] : null;
   const a = q.answer || {};
-  reports[q.id] = { ytId: q.ytId, title: a.title, work: a.work, cat, video: q.video, count: (old?.count || 0) + 1, first: old?.first || now, last: now };
+  reports[q.id] = { type: 'video', ytId: q.ytId, title: a.title, work: a.work, cat, video: q.video, count: (old?.count || 0) + 1, first: old?.first || now, last: now };
   save();
 }
 
-/** { [id]: ytId }：給單人模式過濾用 */
-export const reportedMap = () => Object.fromEntries(Object.entries(reports).map(([id, r]) => [id, r.ytId]));
+/** 作品譯名有問題：只記下來等人改，歌曲照常出題 */
+export function addNameReport(q, cat) {
+  const now = new Date().toISOString();
+  const work = q.answer?.work || '';
+  const old = reports[`name:${work}`];
+  reports[`name:${work}`] = { type: 'name', work, title: q.answer?.title, cat, id: q.id, count: (old?.count || 0) + 1, first: old?.first || now, last: now };
+  save();
+}
+
+/** { [id]: ytId }：暫停出題的清單，給單人模式過濾用 */
+export const reportedMap = () => Object.fromEntries(Object.entries(reports).filter(([, r]) => r.type !== 'name').map(([id, r]) => [id, r.ytId]));
 
 export const resetReports = () => { reports = {}; file = null; };
 

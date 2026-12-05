@@ -116,6 +116,7 @@ $('btn-main').addEventListener('click', () => solo() && game && game.press());
 $('btn-replay').addEventListener('click', () => solo() && game && game.replay());
 $('btn-skip').addEventListener('click', () => solo() && game && game.skip());
 $('btn-flag').addEventListener('click', () => solo() && game && game.flagCurrent());
+$('btn-flag-name').addEventListener('click', () => solo() && game && game.flagName());
 $('choices').addEventListener('click', (e) => {
   const d = e.target.closest('.choice');
   if (d && game && solo()) game.pick(Number(d.dataset.i));

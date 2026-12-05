@@ -36,9 +36,15 @@ const BAD_KEY = 'songguesser-bad';
 export function loadBad() {
   try { return new Set(JSON.parse(localStorage.getItem(BAD_KEY) || '[]')); } catch { return new Set(); }
 }
+/** 送回報給伺服器；沒有 Node 伺服器（GitHub Pages）時回傳 false */
+export async function sendReport(id, kind) {
+  try {
+    const res = await fetch('api/report', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id, kind }) });
+    return res.ok;
+  } catch { return false; }
+}
 export function flagBad(id) {
-  // 有 Node 伺服器時同時回報給伺服器（GitHub Pages 沒有伺服器，失敗就只記在本機）
-  fetch('api/report', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id }) }).catch(() => {});
+  sendReport(id, 'video'); // 失敗也沒關係，本機仍會記住
   const s = loadBad();
   s.add(id);
   try { localStorage.setItem(BAD_KEY, JSON.stringify([...s])); } catch { /* ignore */ }

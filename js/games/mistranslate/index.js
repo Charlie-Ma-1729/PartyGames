@@ -3,19 +3,20 @@ import { $, el, renderRanking } from '../../hub/view.js';
 
 let A = null;
 
-const LANG = { 'zh-TW': '中文', en: '英文', ja: '日文', ko: '韓文', fr: '法文', de: '德文', es: '西班牙文', ru: '俄文', it: '義大利文', pt: '葡萄牙文', th: '泰文', vi: '越南文', id: '印尼文', tr: '土耳其文', ar: '阿拉伯文' };
+const LANG = { 'zh-TW': '中文', en: '英文', ja: '日文', ko: '韓文', fr: '法文', de: '德文', es: '西班牙文', ru: '俄文', it: '義大利文', pt: '葡萄牙文', th: '泰文', vi: '越南文', id: '印尼文', tr: '土耳其文', ar: '阿拉伯文', cy: '威爾斯文', mt: '馬爾他文', sw: '斯瓦希里文', zu: '祖魯文', yo: '約魯巴文', ig: '伊博文', am: '阿姆哈拉文', ne: '尼泊爾文', haw: '夏威夷文', sm: '薩摩亞文', la: '拉丁文', eo: '世界語', ku: '庫德文', mi: '毛利文', jw: '爪哇文', su: '巽他文', gd: '蘇格蘭蓋爾文', ht: '海地克里奧爾文', lb: '盧森堡文', yi: '意第緒文', uz: '烏茲別克文', kk: '哈薩克文', mn: '蒙古文', si: '僧伽羅文', my: '緬甸文', km: '高棉文', lo: '寮文', ha: '豪薩文', sn: '修納文', st: '塞索托文', xh: '科薩文' };
 const D = { state: null, q: null, hints: [], result: null, reveal: null, final: null, tick: null, works: [], typedLeft: 3 };
 
 const SETTINGS_HTML = `
   <h2>亂翻台詞規則 <span id="mt-lockhint" class="note"></span></h2>
   <div class="grid">
     <label>題數<select id="mt-rounds">${[5, 8, 10, 15, 20, 30].map((n) => `<option value="${n}">${n} 題</option>`).join('')}</select></label>
-    <label>難度（翻譯跳數）<select id="mt-hops"><option value="2">2 跳：簡單</option><option value="3">3 跳：普通</option><option value="4">4 跳：困難</option><option value="5">5 跳：地獄</option></select></label>
+    <label>難度（翻譯跳數）<select id="mt-hops"><option value="5">5 跳：入門</option><option value="8">8 跳：普通</option><option value="10">10 跳：困難</option><option value="12">12 跳：很難</option><option value="15">15 跳：地獄</option><option value="20">20 跳：不可能</option></select></label>
     <label>作答方式<select id="mt-mode"><option value="choice">8 選 1</option><option value="typing">打字搜尋（最多猜 3 次）</option></select></label>
+    <label>題目來源<select id="mt-source"><option value="all">全部（作品台詞＋人物名言）</option><option value="work">只要作品台詞（猜作品）</option><option value="person">只要人物名言（猜是誰說的）</option></select></label>
     <label>每題時間<select id="mt-sec">${[20, 30, 40, 50].map((n) => `<option value="${n}">${n} 秒</option>`).join('')}</select></label>
   </div>
   <p id="mt-info" class="note"></p>
-  <p class="note cd-how">玩法：經典台詞被翻來翻去（中→英→日→…→中）變得怪怪的，猜猜它出自哪部作品！提示（類型 → 年份 → 角色）會隨時間公開，答得越快、用越少提示分數越高。最後揭曉每一跳的翻譯結果。單人也能玩。</p>`;
+  <p class="note cd-how">玩法：經典台詞被翻來翻去（中→英→日→…→中）變得怪怪的，猜猜它出自哪部作品；如果是名人名言，就選是誰說的！提示（類型／領域 → 年份 → 角色／身分）會隨時間公開，答得越快、用越少提示分數越高。最後揭曉每一跳的翻譯結果。單人也能玩。</p>`;
 
 const SCREENS_HTML = `
 <main id="screen-mt" class="screen cd mt">
@@ -83,13 +84,15 @@ function fillSettings(s, ctx) {
   $('mt-hops').value = String(s.hops);
   $('mt-mode').value = s.mode;
   $('mt-sec').value = String(s.answerSec);
-  for (const id of ['mt-rounds', 'mt-hops', 'mt-mode', 'mt-sec']) $(id).disabled = !ctx.host;
+  $('mt-source').value = s.source || 'all';
+  for (const id of ['mt-rounds', 'mt-hops', 'mt-mode', 'mt-sec', 'mt-source']) $(id).disabled = !ctx.host;
   const info = ctx.info || {};
   D.works = info.works || [];
   const n = (info.hops && info.hops[String(s.hops)]) || 0;
-  $('mt-info').textContent = info.lines ? `題庫共 ${info.lines} 句台詞（${s.hops} 跳可用 ${n} 句）` : '⚠ 題庫是空的：請在伺服器執行 node scripts/build-mistranslate.mjs';
+  const k = info.kinds || {};
+  $('mt-info').textContent = info.lines ? `題庫共 ${info.lines} 句（作品台詞 ${k.work ?? info.lines}、人物名言 ${k.person ?? 0}；${s.hops} 跳可用 ${n} 句）。同一系列每場最多 2 題` : '⚠ 題庫是空的：請在伺服器執行 node scripts/build-mistranslate.mjs';
 }
-const readSettings = () => ({ rounds: Number($('mt-rounds').value), hops: Number($('mt-hops').value), mode: $('mt-mode').value, answerSec: Number($('mt-sec').value) });
+const readSettings = () => ({ rounds: Number($('mt-rounds').value), hops: Number($('mt-hops').value), mode: $('mt-mode').value, answerSec: Number($('mt-sec').value), source: $('mt-source').value });
 
 // ===================== 進入／離開 =====================
 function enter() {
@@ -139,6 +142,7 @@ function onQuestion(m) {
   $('mt-hopbadge').textContent = `🌀 ${m.hops} 跳亂翻`;
   $('mt-feedback').textContent = ''; $('mt-feedback').className = 'mt-feedback';
   $('mt-input').value = '';
+  $('mt-input').placeholder = m.kind === 'person' ? '輸入人名（會即時搜尋）' : '輸入作品名（會即時搜尋）';
   buildChoices();
   renderHints();
   renderInputs();
@@ -191,7 +195,8 @@ function renderSuggest() {
   box.replaceChildren();
   const text = $('mt-input').value.trim().toLowerCase();
   if (!text) return;
-  const hits = D.works.filter((w) => [w.name, ...(w.aliases || [])].some((x) => x.toLowerCase().includes(text))).slice(0, 8);
+  const kind = D.q && D.q.kind === 'person' ? 'person' : 'work';
+  const hits = D.works.filter((w) => (w.kind || 'work') === kind).filter((w) => [w.name, ...(w.aliases || [])].some((x) => x.toLowerCase().includes(text))).slice(0, 8);
   hits.forEach((w) => {
     const b = el('button', 'mt-sug', w.name);
     b.type = 'button';
@@ -236,7 +241,7 @@ function onReveal(m) {
   $('mt-wait').textContent = '';
   $('mt-round').textContent = `第 ${m.idx} / ${m.total} 題`;
   const mine = m.results.find((r) => r.id === meId());
-  $('mt-result-title').textContent = `🎬 出自《${m.work}》`;
+  $('mt-result-title').textContent = m.kind === 'person' ? `🗣️ 這是 ${m.work} 說的` : `🎬 出自《${m.work}》`;
   if (mine && mine.ok) { $('mt-feedback').textContent = `✅ 你答對了！+${mine.gain} 分`; $('mt-feedback').className = 'mt-feedback ok'; } else if (mine) { $('mt-feedback').textContent = mine.answered ? '❌ 你答錯了' : '⏰ 你沒作答'; $('mt-feedback').className = 'mt-feedback bad'; }
   const chain = $('mt-chain'); chain.replaceChildren();
   m.chain.forEach((c, i) => {
@@ -245,7 +250,7 @@ function onReveal(m) {
     chain.append(row);
     if (i < m.chain.length - 1) chain.append(el('div', 'mt-arrow', '↓'));
   });
-  const bits = [m.genre, m.year ? `${m.year} 年` : '', m.character ? `角色：${m.character}` : '', m.aliases.length ? `別名：${m.aliases.join('、')}` : ''].filter(Boolean);
+  const bits = [m.genre, m.year ? `${m.year} 年` : '', m.character ? `${m.kind === 'person' ? '身分' : '角色'}：${m.character}` : '', m.aliases.length ? `別名：${m.aliases.join('、')}` : ''].filter(Boolean);
   $('mt-meta').textContent = bits.join('　・　');
   const pl = $('mt-players'); pl.replaceChildren();
   m.results.forEach((r) => pl.append(el('span', 'cd-pchip' + (r.ok ? ' mt-ok' : ''), `${r.ok ? '✅' : r.answered ? '❌' : '⏰'} ${r.nick}${r.ok ? ` +${r.gain}` : ''}`)));

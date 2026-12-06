@@ -1,7 +1,9 @@
 // 亂翻台詞：顯示一句被「亂翻」過的台詞（中→外語→…→中），大家猜它出自哪部作品。
 //
 // 題庫（data/mistranslate.json，由 scripts/build-mistranslate.mjs 預先翻好；遊戲中完全不呼叫翻譯）：原台詞、作品名、別名、年份、類型、角色、各跳數的翻譯鏈。
-// 難度由「翻譯跳數」決定：2 跳簡單、5 跳困難。
+// 題目有兩種（kind）：'work' 作品台詞（猜出自哪部作品）、'person' 現實人物名言（猜是誰說的；此時 work 欄位放人名、genre 放領域、character 放身分）。
+// 選項只會從同一種 kind 裡挑；每個系列（series，預設＝作品名）一場最多出 2 題，避免同一系列（例如魔戒）佔滿。
+// 難度由「翻譯跳數」決定：5 跳起步，最多 20 跳（題庫預產 5/8/10/12/15/20 跳；越多跳漂得越遠）。
 // 作答：沿用猜歌的 8 選 1（choice）或打字搜尋（typing，伺服器用模糊比對含別名判對）。
 // 提示：作答期間依時間逐步公開（類型 → 年份 → 角色名），全房間同步；越晚答對分數越低，每個已公開的提示扣 20 分。
 // 計分：答對 100 分 + 速度加成（最多 50）− 20 × 作答時已公開的提示數（最少 10 分）。
@@ -15,7 +17,8 @@ import { MAX_PLAYERS, num, oneOf, shuffle } from '../protocol.mjs';
 import { GameBase } from './base.mjs';
 import { matches, norm } from '../fuzzy.mjs';
 
-const DEFAULTS = { rounds: 10, hops: 3, mode: 'choice', answerSec: 30 };
+const DEFAULTS = { rounds: 10, hops: 5, mode: 'choice', answerSec: 30, source: 'all' };
+export const MAX_PER_SERIES = 2;
 export const SCORE = { base: 100, speed: 50, hintCost: 20, min: 10 };
 /** 提示公開的時間點（秒，以 30 秒為準；作答時間不同時依比例縮放）：類型、年份、角色名 */
 export const HINT_AT = [10, 20, 25];
@@ -37,11 +40,25 @@ export function loadMistranslate() {
 loadMistranslate();
 process.on('SIGHUP', () => { try { loadMistranslate(); } catch (e) { console.error(e); } });
 
-const works = () => {
+export const kindOf = (l) => (l && l.kind === 'person' ? 'person' : 'work');
+const seriesOf = (l) => l.series || l.work;
+/** 答案候選（作品或人物）；kind 不給就全部 */
+const works = (kind) => {
   const m = new Map();
-  for (const l of bank) if (!m.has(l.work)) m.set(l.work, { name: l.work, aliases: l.aliases || [], genre: l.genre, year: l.year });
+  for (const l of bank) if ((!kind || kindOf(l) === kind) && !m.has(l.work)) m.set(l.work, { name: l.work, aliases: l.aliases || [], genre: l.genre, year: l.year, kind: kindOf(l) });
   return [...m.values()];
 };
+
+/** 抽題：洗牌後同一系列最多 MAX_PER_SERIES 題；不夠 n 題才用被擋下的補滿 */
+export function pickDeck(pool, n, cap = MAX_PER_SERIES) {
+  const mixed = shuffle(pool.slice());
+  const count = new Map(); const deck = []; const rest = [];
+  for (const l of mixed) {
+    const k = seriesOf(l);
+    if ((count.get(k) || 0) < cap) { count.set(k, (count.get(k) || 0) + 1); deck.push(l); } else rest.push(l);
+  }
+  return deck.length >= n ? deck : deck.concat(rest);
+}
 
 /** 計分（純函式）：elapsedMs 作答用了多久、windowMs 作答時間、hints 作答當下已公開幾個提示 */
 export function scoreAnswer({ elapsedMs, windowMs, hints }) {
@@ -49,9 +66,9 @@ export function scoreAnswer({ elapsedMs, windowMs, hints }) {
   return Math.max(SCORE.min, SCORE.base + Math.round(SCORE.speed * ratio) - SCORE.hintCost * Math.max(0, hints));
 }
 
-/** 8 選 1 的選項（作品名）：正確作品 + 7 個干擾（優先同類型、年代相近） */
+/** 8 選 1 的選項（作品名；真人題則是人名）：正確答案 + 7 個干擾（同種類、優先同類型／領域、年代相近） */
 export function buildChoices(line, n = 8) {
-  const others = works().filter((w) => w.name !== line.work);
+  const others = works(kindOf(line)).filter((w) => w.name !== line.work);
   const scored = others.map((w) => ({ w, s: (w.genre && w.genre === line.genre ? -2 : 0) + (w.year && line.year && Math.abs(w.year - line.year) <= 10 ? -1 : 0) + Math.random() }));
   scored.sort((a, b) => a.s - b.s);
   const pick = scored.slice(0, n - 1).map((x) => x.w.name);
@@ -67,22 +84,25 @@ function rank(rows) {
 export class MistranslateGame extends GameBase {
   static meta = {
     id: 'mistranslate', name: '亂翻台詞', icon: '🌀', min: 1, max: MAX_PLAYERS, roles: ['player', 'spectator'],
-    desc: '電影、動漫的經典台詞被翻來翻去（中→英→日→…→中）變成怪怪的句子，猜猜它出自哪部作品！提示會隨時間逐步公開，答得越快、用越少提示分數越高。',
+    desc: '電影、動漫的經典台詞或名人名言被翻來翻去（中→英→日→…→中）變成怪怪的句子，猜猜它出自哪部作品、是誰說的！提示會隨時間逐步公開，答得越快、用越少提示分數越高。',
   };
   static defaults = DEFAULTS;
   static clean(input, prev = DEFAULTS) {
     const s = input && typeof input === 'object' ? input : {};
     return {
       rounds: num(s.rounds ?? prev.rounds, 3, 30, prev.rounds),
-      hops: num(s.hops ?? prev.hops, 2, 5, prev.hops),
+      hops: num(s.hops ?? prev.hops, 2, 20, prev.hops),
       mode: oneOf(s.mode ?? prev.mode, ['choice', 'typing'], prev.mode),
       answerSec: num(s.answerSec ?? prev.answerSec, 15, 60, prev.answerSec),
+      source: oneOf(s.source ?? prev.source ?? 'all', ['all', 'work', 'person'], prev.source ?? 'all'),
     };
   }
   static info() {
     const hops = {};
     for (const l of bank) for (const h of Object.keys(l.variants)) hops[h] = (hops[h] || 0) + 1;
-    return { lines: bank.length, hops, works: works().map((w) => ({ name: w.name, aliases: w.aliases })) };
+    const kinds = { work: 0, person: 0 };
+    for (const l of bank) kinds[kindOf(l)]++;
+    return { lines: bank.length, hops, kinds, works: works().map((w) => ({ name: w.name, aliases: w.aliases, kind: w.kind })) };
   }
   static restore() { return null; }
 
@@ -98,14 +118,18 @@ export class MistranslateGame extends GameBase {
   }
 
   _ms(key, sec) { return this.T[key] ?? sec * 1000; }
-  _pool() { return bank.filter((l) => l.variants[String(this.settings.hops)]); }
+  _pool() {
+    const src = this.settings.source || 'all';
+    return bank.filter((l) => l.variants[String(this.settings.hops)] && (src === 'all' || kindOf(l) === src));
+  }
   check() {
-    if (!this._pool().length) return { code: 'EMPTY', msg: `題庫裡沒有 ${this.settings.hops} 跳的台詞（請先執行 scripts/build-mistranslate.mjs 建立題庫）` };
+    if (!this._pool().length) return { code: 'EMPTY', msg: `題庫裡沒有符合條件（${this.settings.hops} 跳、${{ all: '全部', work: '作品台詞', person: '人物名言' }[this.settings.source || 'all']}）的台詞（請先執行 scripts/build-mistranslate.mjs 建立題庫）` };
     return null;
   }
 
   start() {
-    this.deck = shuffle(this._pool());
+    const pool = this._pool();
+    this.deck = pickDeck(pool, Math.min(this.settings.rounds, pool.length));
     this.total = Math.min(this.settings.rounds, this.deck.length);
     for (const m of this.hub.players.values()) this.seat(m, { score: 0, correct: 0, spectator: m.role !== 'player', ms: 0 });
     this.qi = -1;
@@ -140,16 +164,18 @@ export class MistranslateGame extends GameBase {
 
   _qMsg() {
     const q = this.q;
-    return { t: 'q', idx: q.idx, total: this.total, text: q.text, hops: this.settings.hops, mode: this.settings.mode, choices: q.choices, endsAt: q.endsAt, serverNow: Date.now(), hints: q.hints };
+    return { t: 'q', idx: q.idx, total: this.total, kind: kindOf(q.line), text: q.text, hops: this.settings.hops, mode: this.settings.mode, choices: q.choices, endsAt: q.endsAt, serverNow: Date.now(), hints: q.hints };
   }
 
   _hintList() {
     const l = this.q.line;
+    const person = kindOf(l) === 'person';
+    const len = person ? `人名共 ${[...l.work].length} 個字` : `作品名共 ${[...l.work].length} 個字`;
     return [
-      { kind: 'genre', text: l.genre ? `類型：${l.genre}` : null },
+      { kind: 'genre', text: l.genre ? `${person ? '領域' : '類型'}：${l.genre}` : null },
       { kind: 'year', text: l.year ? `年份：${l.year}` : null },
-      { kind: 'character', text: l.character ? `角色：${l.character}` : `作品名共 ${[...l.work].length} 個字` },
-    ].map((h, i) => ({ ...h, text: h.text || (i === 0 ? `作品名共 ${[...l.work].length} 個字` : '再想想看…') }));
+      { kind: 'character', text: l.character ? `${person ? '身分' : '角色'}：${l.character}` : len },
+    ].map((h, i) => ({ ...h, text: h.text || (i === 0 ? len : '再想想看…') }));
   }
 
   _scheduleHints() {
@@ -213,7 +239,7 @@ export class MistranslateGame extends GameBase {
     const last = this.qi + 1 >= this.total;
     this.lastReveal = {
       t: 'reveal', idx: q.idx, total: this.total, last, hops: this.settings.hops,
-      line: l.line, work: l.work, aliases: l.aliases || [], year: l.year, genre: l.genre, character: l.character,
+      kind: kindOf(l), line: l.line, work: l.work, aliases: l.aliases || [], year: l.year, genre: l.genre, character: l.character,
       chain: [{ lang: 'zh-TW', text: l.line }, ...q.chain],
       results: this._players().map((s) => { const a = q.answers.get(s.id); return { id: s.id, nick: s.nick, answered: !!a, ok: !!(a && a.ok), gain: a ? a.gain : 0, ms: a ? a.ms : null }; }),
       ranking: this._ranking(), nextAt: Date.now() + this.T.turnEndMs, serverNow: Date.now(),

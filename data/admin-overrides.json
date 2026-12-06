@@ -1,3 +1,10 @@
 {
- "overrides": {}
+ "overrides": {
+  "song:a-679234c9": {
+   "difficulty": 1
+  },
+  "song:a-214f5be0": {
+   "difficulty": 1
+  }
+ }
 }

@@ -74,6 +74,11 @@ function serveStatic(req, res) {
     return;
   }
   if (p === '/api/config') { res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }).end(JSON.stringify({ needPassword: !!CREATE_PASSWORD })); return; }
+  if (p === '/api/rooms') { // 公開大廳列表：只列公開、至少有一人在線的房間
+    const list = [...rooms.values()].map((r) => r.listing()).filter((x) => x && x.players > 0).sort((a, b) => b.players - a.players).slice(0, 50);
+    res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }).end(JSON.stringify({ rooms: list }));
+    return;
+  }
   if (p === '/api/report' || p === '/api/reported') { handleReport(req, res); return; }
   if (p === '/admin' || p === '/admin/') p = '/admin.html'; // 隱藏後台入口（沒有任何頁面連到這裡）
   if ((p.startsWith('/api/') || p.startsWith('/media/')) && (handleAdminHttp(req, res, url) || handleClipsHttp(req, res, url, rooms) || handleDubbingHttp(req, res, url, rooms))) return;
@@ -159,6 +164,7 @@ wss.on('connection', (ws) => {
       if (CREATE_PASSWORD && msg.password !== CREATE_PASSWORD) { conn.send({ t: 'error', code: 'PASSWORD', msg: '開房間的密碼不正確' }); return; }
       if (!cleanNick(msg.nick)) { conn.send({ t: 'error', code: 'NICK', msg: '請輸入暱稱' }); return; }
       const room = newRoom();
+      if (room) room.isPublic = msg.public === true;
       if (!room) { conn.send({ t: 'error', code: 'BUSY', msg: '伺服器房間已滿，請稍後再試' }); return; }
       const r = room.join(conn, { playerId: msg.playerId, nick: msg.nick });
       if (r.error) { conn.send({ t: 'error', ...r.error }); rooms.delete(room.code); }

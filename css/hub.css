@@ -67,3 +67,12 @@
 .rname { font-weight: 800; font-size: 17px; }
 .rdesc { font-size: 13px; color: var(--muted); line-height: 1.4; }
 @media (max-width: 600px) { .rolegrid { grid-template-columns: 1fr; } }
+
+/* 公開大廳列表 */
+.row.between { justify-content: space-between; align-items: center; }
+.roomlist { display: grid; gap: 8px; }
+.roomitem { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--border, rgba(255,255,255,.15)); border-radius: 12px; }
+.roomitem .ricon { font-size: 26px; grid-row: 1 / span 2; }
+.roomitem .rname { font-weight: 700; }
+.roomitem .rmeta { font-size: 13px; opacity: .75; }
+.roomitem button { grid-row: 1 / span 2; grid-column: 3; }

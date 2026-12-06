@@ -175,6 +175,9 @@ function exitGame() {
 function renderLobby() {
   const m = H.hub;
   const host = isHost();
+  $('l-vis').textContent = m.isPublic ? '🌐 公開大廳' : '🔒 私人大廳';
+  $('l-vis').disabled = !host;
+  $('l-vishint').textContent = m.isPublic ? '公開：會列在主頁的大廳列表，任何人都能加入。' : '私人：不會列出，必須有邀請碼（或邀請連結）才能加入。';
   renderPlayers(m, H.pid, host, (id, nick) => { if (confirm(`要把「${nick}」移出房間嗎？`)) api.sendHub({ t: 'kick', id }); },
   (id, nick) => { if (confirm(`要把房主交給「${nick}」嗎？交出去後你就不能操作房主功能了。`)) api.sendHub({ t: 'host', id }); });
   renderGameCards($('l-games'), H.games, m.gameId, host, (id) => api.sendHub({ t: 'pick', game: id }));
@@ -233,12 +236,43 @@ export function initHub(d) {
     const nick = nickValue();
     if (!nick) { homeMsg('請先輸入暱稱'); $('h-nick').focus(); return; }
     remember(nick); H.nick = nick; H.code = null; H.pid = null;
-    connect({ t: 'create', nick, password: $('h-pass').value });
+    connect({ t: 'create', nick, password: $('h-pass').value, public: $('h-vis').value === 'public' });
   });
+
+  // 公開大廳列表
+  const joinCode = (code) => {
+    const nick = nickValue();
+    if (!nick) { homeMsg('請先輸入暱稱'); $('h-nick').focus(); return; }
+    remember(nick);
+    H.nick = nick; H.code = null; H.pid = null;
+    connect({ t: 'join', code, nick });
+  };
+  const refreshRooms = async () => {
+    const box = $('h-rooms');
+    try {
+      const r = await (await fetch('/api/rooms', { cache: 'no-store' })).json();
+      box.replaceChildren();
+      if (!r.rooms.length) { const p = document.createElement('p'); p.className = 'note'; p.textContent = '目前沒有公開的大廳。建立房間時選「公開大廳」，別人就能在這裡看到你！'; box.append(p); return; }
+      for (const x of r.rooms) {
+        const el = document.createElement('div'); el.className = 'roomitem';
+        const mk = (cls, text) => { const s = document.createElement('span'); s.className = cls; s.textContent = text; return s; };
+        const b = document.createElement('button'); b.className = 'primary';
+        b.textContent = x.joinable ? '加入' : (x.players >= x.max ? '已滿' : '進行中');
+        b.disabled = !x.joinable;
+        b.addEventListener('click', () => joinCode(x.code));
+        el.append(mk('ricon', x.icon), mk('rname', `${x.host}的房間・${x.game}`), b, mk('rmeta', `${x.phase === 'game' ? '遊戲中' : '大廳等待中'}・${x.players}/${x.max} 人・代碼 ${x.code}`));
+        box.append(el);
+      }
+    } catch { box.textContent = ''; const p = document.createElement('p'); p.className = 'note'; p.textContent = '無法取得公開大廳列表（沒有連到伺服器）'; box.append(p); }
+  };
+  $('h-refresh').addEventListener('click', refreshRooms);
+  refreshRooms();
+  setInterval(() => { if ($('screen-home').classList.contains('active') && !H.code) refreshRooms(); }, 5000);
+
   const join = () => {
     const code = $('h-code').value.trim().toUpperCase();
     const nick = nickValue();
-    if (code.length !== 4) { homeMsg('請輸入 4 碼的房間代碼'); return; }
+    if (code.length < 4) { homeMsg('請輸入房間邀請碼'); return; }
     if (!nick) { homeMsg('請先輸入暱稱'); $('h-nick').focus(); return; }
     if (nick) remember(nick);
     H.nick = nick; H.code = null; H.pid = null;
@@ -255,12 +289,13 @@ export function initHub(d) {
     try { await navigator.clipboard.writeText(inviteLink()); toast('已複製邀請連結'); $('l-copy').textContent = '✅ 已複製'; setTimeout(() => { $('l-copy').textContent = '📋 複製邀請連結'; }, 1800); }
     catch { prompt('複製這個邀請連結：', inviteLink()); }
   });
+  $('l-vis').addEventListener('click', () => { if (isHost() && H.hub) api.sendHub({ t: 'visibility', public: !H.hub.isPublic }); });
   $('l-start').addEventListener('click', () => { sendSettings(); api.sendHub({ t: 'start' }); });
   $('l-settings').addEventListener('change', sendSettings);
 
   // 網址帶房間代碼：?room=ABCD（&screen=1 = 主畫面）；同分頁重新整理則自動回座
   const params = new URLSearchParams(location.search);
-  const room = (params.get('room') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4);
+  const room = (params.get('room') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
   if (room) {
     const sess = loadSession();
     deps.stopSingle();

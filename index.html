@@ -39,17 +39,28 @@
         <label id="h-passwrap" class="hidden">開房間密碼
           <input id="h-pass" type="password" autocomplete="off" placeholder="這台伺服器需要密碼才能開房間">
         </label>
+        <label>大廳類型
+          <select id="h-vis">
+            <option value="private" selected>🔒 私人大廳（只有知道邀請碼的人能加入）</option>
+            <option value="public">🌐 公開大廳（列在主頁，任何人都能加入）</option>
+          </select>
+        </label>
         <button id="h-create" class="big primary">建立房間</button>
       </section>
       <section class="card">
         <h2>加入房間</h2>
-        <label>房間代碼
-          <input id="h-code" class="code-input" maxlength="4" placeholder="AB3K" autocapitalize="characters" autocomplete="off" spellcheck="false">
+        <label>邀請碼
+          <input id="h-code" class="code-input" maxlength="6" placeholder="AB3K7Q" autocapitalize="characters" autocomplete="off" spellcheck="false">
         </label>
         <button id="h-join" class="big primary">加入</button>
       </section>
     </div>
     <p id="h-msg" class="toast warn"></p>
+
+    <section class="card">
+      <div class="row between"><h2>🌐 公開大廳</h2><button id="h-refresh" class="ghost">重新整理</button></div>
+      <div id="h-rooms" class="roomlist"><p class="note">載入中…</p></div>
+    </section>
 
     <section class="card">
       <h2>這裡有哪些遊戲</h2>
@@ -156,8 +167,10 @@
     <h1>房間 <span id="l-code" class="code">----</span></h1>
     <div class="row">
       <button id="l-copy" class="ghost">📋 複製邀請連結</button>
+      <button id="l-vis" class="ghost" disabled>🔒 私人</button>
       <button id="l-leave" class="ghost">離開房間</button>
     </div>
+    <p id="l-vishint" class="note"></p>
     <div class="lobby-cols">
       <section class="card lobby-players">
         <h2>玩家 <span id="l-count"></span></h2>

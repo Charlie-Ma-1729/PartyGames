@@ -3,7 +3,7 @@
 // 遊戲本身的規則在 server/games/*.mjs（介面見 games/base.mjs），這裡完全不知道各遊戲的細節。
 //
 // 傳輸協定（JSON）：
-//   用戶端 → 伺服器  create / join / leave / kick{id} / host{id}（轉移房主）/ pick{game} / role{role} / settings{settings} / start / lobby / g{m:遊戲訊息}
+//   用戶端 → 伺服器  create{public?:true=公開大廳} / join / visibility{public}（房主切換公開／私人）/ leave / kick{id} / host{id}（轉移房主）/ pick{game} / role{role} / settings{settings} / start / lobby / g{m:遊戲訊息}
 //   伺服器 → 用戶端  joined / hub（房間狀態）/ g{g:遊戲代號, m:遊戲訊息} / error / kicked
 import { randomBytes } from 'node:crypto';
 import { GAMES, DEFAULT_GAME, gameList, gameInfo } from './games/index.mjs';
@@ -25,7 +25,7 @@ export const TIMING = {
   turnEndMs: 12000, // 本輪結果停留多久後自動換下一輪
   pickMs: 20000, // 「每輪自選」時，選主題的時間（逾時自動選「全部混合」）
   // 維基競速
-  wrIntroMs: 12000, // 每回合開始前，讓大家看起點與目標的時間
+  wrIntroMs: 20000, // 每回合開始前，讓大家看起點與目標的時間
   wrEndMs: 30000, // 回合結果（含各人路徑）停留多久後自動下一回合
 };
 
@@ -46,6 +46,7 @@ export class Room {
     this.activeId = null;
     this.lastActive = Date.now();
     this.prevHost = null;
+    this.isPublic = false; // 公開大廳：列在主頁、可自由加入；私人（預設）：不列出，一定要知道邀請碼
   }
 
   get phase() { return this.game ? 'game' : 'lobby'; }
@@ -139,7 +140,7 @@ export class Room {
 
   _hubMsg() {
     return {
-      t: 'hub', code: this.code, phase: this.phase, hostId: this.hostId, gameId: this.gameId,
+      t: 'hub', code: this.code, phase: this.phase, hostId: this.hostId, gameId: this.gameId, isPublic: this.isPublic,
       settings: this.getSettings(), screens: this.screens.length,
       players: [...this.players.values()].map((p) => ({ id: p.id, nick: p.nick, role: p.role, connected: p.connected })),
     };
@@ -174,6 +175,7 @@ export class Room {
       case 'settings':
         if (isHost && !this.game) { this.settings[this.gameId] = GAMES[this.gameId].clean(msg.settings, this.getSettings()); this._broadcastHub(); }
         break;
+      case 'visibility': if (isHost) { this.isPublic = !!msg.public; this._broadcastHub(); } break;
       case 'role': if (!this.game) this._setRole(p, msg.role); break;
       case 'start': if (isHost && !this.game) this._start(conn); break;
       case 'lobby': if (isHost && this.game) this._toLobby(); break;
@@ -264,7 +266,7 @@ export class Room {
   serialize() {
     const gd = this.game ? this.game.serialize() : null;
     return {
-      code: this.code, hostId: this.hostId, gameId: this.gameId, settings: this.settings, banned: [...this.banned],
+      code: this.code, isPublic: this.isPublic, hostId: this.hostId, gameId: this.gameId, settings: this.settings, banned: [...this.banned],
       players: [...this.players.values()].map((p) => ({ id: p.id, nick: p.nick, role: p.role, joinedAt: p.joinedAt })),
       game: gd && { id: this.activeId, data: gd },
     };
@@ -274,6 +276,7 @@ export class Room {
   static restore(d, env = {}, timing = {}) {
     const r = new Room(d.code, timing);
     r.hostId = d.hostId;
+    r.isPublic = !!d.isPublic;
     r.prevHost = d.hostId ? { id: d.hostId, at: Date.now() } : null; // 重啟後誰先連上都先代理，原房主一回來（時限內）就拿回房主
     r.gameId = GAMES[d.gameId] ? d.gameId : DEFAULT_GAME;
     for (const [id, s] of Object.entries(d.settings || {})) if (GAMES[id]) r.settings[id] = GAMES[id].clean(s, GAMES[id].defaults);
@@ -286,6 +289,16 @@ export class Room {
       if (g) { r.game = g; r.activeId = gd.id; r.gameId = gd.id; }
     }
     return r;
+  }
+
+  /** 公開大廳列表用的摘要（不含任何祕密資料）；私人房間回傳 null */
+  listing() {
+    if (!this.isPublic) return null;
+    const host = this.players.get(this.hostId);
+    const G = GAMES[this.gameId];
+    const full = this.players.size >= MAX_PLAYERS;
+    const joinable = !full && (!this.game || this.game.canJoin() === true);
+    return { code: this.code, host: host ? host.nick : '', gameId: this.gameId, game: G.meta.name, icon: G.meta.icon || '', phase: this.phase, players: this.connectedCount, max: MAX_PLAYERS, joinable };
   }
 
   get connectedCount() {

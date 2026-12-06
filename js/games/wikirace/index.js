@@ -25,6 +25,19 @@ function ensureDisp(x) {
   }).catch(() => {});
 }
 const norm = (s) => String(s || '').replace(/_/g, ' ').trim();
+/** 目標條目的簡介（第一段，繁體）；抓不到就回空字串，不影響遊戲 */
+const BLURB = new Map();
+function getBlurb(x) {
+  const key = norm(x.title);
+  if (!BLURB.has(key)) {
+    const url = `${API}?action=query&prop=extracts&exintro=1&explaintext=1&exchars=260&redirects=1&variant=zh-tw&titles=${encodeURIComponent(key)}&format=json&formatversion=2&origin=*`;
+    BLURB.set(key, fetch(url).then((r) => r.json()).then((j) => {
+      const pg = j.query && j.query.pages && j.query.pages[0];
+      return ((pg && pg.extract) || '').replace(/\s*\n+\s*/g, ' ').trim();
+    }).catch(() => ''));
+  }
+  return BLURB.get(key);
+}
 const meId = () => A.me().id;
 const fmtMs = (ms) => { const s = ms / 1000; return s >= 60 ? `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, '0')}` : `${s.toFixed(1)} 秒`; };
 const fmtLeft = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
@@ -55,6 +68,7 @@ const SCREENS_HTML = `
   <section id="wr-intro" class="wr-panel hidden">
     <div class="wr-big">準備出發！ <span id="wr-diff-tag" class="wr-chip"></span></div>
     <p class="wr-tip">從<b id="wr-intro-start"></b>出發，點條目裡的連結走到<b id="wr-intro-target"></b>。先想想目標是什麼、跟哪些東西有關。</p>
+    <div id="wr-blurb" class="wr-blurb hidden"><small>🎯 目標簡介</small><p id="wr-blurb-text"></p></div>
     <div id="wr-intro-count" class="wr-count">10</div>
   </section>
   <section id="wr-play" class="wr-panel hidden">
@@ -350,6 +364,12 @@ function onState(m) {
     if (W.roundKey !== key) { // 新回合：清掉快取，背景先載入起點（開賽那刻才顯示，所以不會有人搶先看）
       W.roundKey = key; W.done = false; W.stack = []; W.cache.clear(); $('wr-find').value = '';
       W.startP = getPage(m.start.title); W.startP.catch(() => {});
+      $('wr-blurb').classList.add('hidden');
+      getBlurb(m.target).then((t) => {
+        if (W.roundKey !== key || !t) return;
+        $('wr-blurb-text').textContent = t;
+        $('wr-blurb').classList.remove('hidden');
+      });
     }
   } else if (m.phase === 'play') {
     W.roundEnd = null;

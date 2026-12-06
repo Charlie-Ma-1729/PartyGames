@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm test)",
+      "Bash(node --test:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)"
+    ],
+    "deny": [
+      "Read(./node_modules/**)",
+      "Read(./package-lock.json)",
+      "Read(./*.log)",
+      "Read(./data/cache/**)",
+      "Read(./data/anime.json)",
+      "Read(./data/song.json)",
+      "Read(./data/tw.json)",
+      "Read(./data/en.json)",
+      "Read(./data/movie.json)",
+      "Read(./data/ost.json)",
+      "Read(./data/vocaloid.json)",
+      "Read(./data/images/**)",
+      "Read(./data/cartoons/**)",
+      "Read(./data/dubbing/videos/**)",
+      "Read(./data/dubbing/outputs/**)",
+      "Read(./data/dubbing/temp_audio/**)",
+      "Read(./state/**)"
+    ]
+  }
+}

@@ -39,6 +39,7 @@ export function parseSeeds({ exclude = [] } = {}) {
   const works = [];
   const seenWork = new Map();
   const nameMap = loadNames(); // 譯名對照也參與「同一部作品」的合併判斷
+  const excluded = loadExcluded(); // exclude-works.tsv：不收的作品
   let cur = null;
   let curHdr = null;
   for (const f of files) {
@@ -49,6 +50,12 @@ export function parseSeeds({ exclude = [] } = {}) {
       const h = line.match(/^#\s+(.+?)\s*\|\s*(\d{4})\s*$/);
       if (h) {
         const work = h[1].trim();
+        const wm = work.match(/^(.*?)（(.*)）$/);
+        if (excluded.has(norm(work)) || (wm && (excluded.has(norm(wm[1])) || excluded.has(norm(wm[2]))))) {
+          cur = { songs: [] }; // 被排除的作品：歌曲丟進一個不會輸出的暫存物件
+          curHdr = work;
+          return;
+        }
         curHdr = work; // 歌曲 key 一律用「檔案裡寫的標題」，快取才不會失效
         // 中文名相同（只差日文原名寫法、季數）視為同一部作品
         const hm = work.match(/^(.*?)（(.*)）$/);
@@ -112,6 +119,20 @@ export function parseSeeds({ exclude = [] } = {}) {
   applyCredits(works);
   applyNames(works);
   return works;
+}
+
+/** 讀 data/seeds/exclude-works.tsv → Set(正規化後的作品名)：不收進題庫的作品 */
+function loadExcluded() {
+  const set = new Set();
+  let text;
+  try { text = readFileSync(path.join(SEED_DIR, 'exclude-works.tsv'), 'utf8'); } catch { return set; }
+  for (const raw of text.split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line || line.startsWith('#')) continue;
+    const name = line.split('|')[0].trim();
+    if (name) set.add(norm(name));
+  }
+  return set;
 }
 
 /** 讀 data/seeds/names.tsv → Map(正規化後的日文原名 → 台灣譯名) */

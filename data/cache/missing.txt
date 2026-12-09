@@ -48,7 +48,7 @@ Code Geass 反叛的魯魯修 / INSERT 美しき獣たちのための
 靈魂食者 / OP 愛がほしいよ
 靈魂食者 / ED ノーザンライツ
 蟲師 / ED 露を吸う群れ
-武士道Champloo / ED Who's Theme
+混沌武士 / ED Who's Theme
 遊戲王 / ED Rakuen
 幽遊白書 / ED Homework ga Owaranai
 魔法禁書目錄 / INSERT 雨
@@ -192,7 +192,7 @@ GATE 奇幻自衛隊 / ED ぷりずむコミュニケート
 歡迎來到NHK / OP パズル -extra hot mix-
 歡迎來到NHK / INSERT ふしぎ・プルプル・プルリン・リン!
 歡迎來到NHK / INSERT 夏の日にようこそ!
-Trigun / ED スターダスト
+槍神 TRIGUN / ED スターダスト
 藍色恐懼 / ED Season
 青春豬頭少年不會夢到懷夢美少女 / ED 不可思議のカルテ movie ver.
 平凡職業造就世界最強 / OP Daylight
@@ -277,10 +277,10 @@ Absolute Duo / ED 44229
 從Death March開始的異世界狂想曲 / ED 美少女天使マジカルロス
 從Death March開始的異世界狂想曲 / INSERT 美少女天使マジカルローズ
 比宇宙更遠的地方 / INSERT ハルカトオク」 / 「宇宙を見上げて」 / 「またね
-Hinamatsuri / ED 鮭とイクラと893と娘
-Hinamatsuri / ED 写真帖
-Hinamatsuri / ED たいせつなひと
-Hinamatsuri / ED 初めてのキモチ
+極道超女 / ED 鮭とイクラと893と娘
+極道超女 / ED 写真帖
+極道超女 / ED たいせつなひと
+極道超女 / ED 初めてのキモチ
 虛構推理 / INSERT 火炎放射器とわたし
 不時輕聲地用俄語遮羞的鄰座艾莉同學 / ED 学園天国
 妖狐X僕SS / ED 楽園のPhotograph
@@ -337,7 +337,7 @@ WORKING!! / ED ゴールデン・デイ
 弱角友崎同學 / ED あやふわアスタリスク for日南葵
 弱角友崎同學 / ED あやふわアスタリスク for 泉優鈴
 弱角友崎同學 / ED あやふわアスタリスク for 七海みなみ
-头文字D First Stage / ED Flower of Miracles
+頭文字D First Stage / ED Flower of Miracles
 所以我無法H / OP Reason why XXX
 乒乓 / ED Ano Yoake Mae no' Bokura ni Tsuite ("あの夜明け前の" 僕らについて)"
 只有我能進入的隱藏地下城 / ED ネモフィラ
@@ -351,77 +351,77 @@ WORKING!! / ED ゴールデン・デイ
 名偵探已經死了 / INSERT 九星号は急停車！」「さふぁいあ☆ふぁんたずむ」「らずべりー×ぐりずりー
 未確認進行式 / ED 16歳っていうのは特別な感じだ
 阿福武士 / ED Afro Outro
-The Misfit of Demon King Academy Ⅱ / ED 魔王讃美歌第五番≪平和≫
+魔王學院的不適任者 II / ED 魔王讃美歌第五番≪平和≫
 少女終末旅行 / ED Seijaku no Tabiji
-Yamada's First Time: B Gata H Kei / OP おしえて A to Z
-Yamada's First Time: B Gata H Kei / ED 裸足のプリンセス
-Yamada's First Time: B Gata H Kei / INSERT コンドーさんなら鬼印
-Yamada's First Time: B Gata H Kei / INSERT DOUTEI☆ロケンロール
-Yamada's First Time: B Gata H Kei / INSERT ノノノノン
+B型H系 / OP おしえて A to Z
+B型H系 / ED 裸足のプリンセス
+B型H系 / INSERT コンドーさんなら鬼印
+B型H系 / INSERT DOUTEI☆ロケンロール
+B型H系 / INSERT ノノノノン
 Corpse Party: Tortured Souls / INSERT 闇に濡れたCatastrophe
 Corpse Party: Tortured Souls / INSERT シャングリラ -ballad ver.-
 Corpse Party: Tortured Souls / INSERT 白い風景
 棺姬嘉依卡 / OP DARAKENA
-动物新世代 BNA / INSERT NIGHT RUNNING feat.Dēesse louve
-The Kawai Complex Guide to Manors and Hostel Behavior / INSERT 昆虫たちも祝福する森のウエディング
+BNA 動物新世代 / INSERT NIGHT RUNNING feat.Dēesse louve
+我們大家的河合莊 / INSERT 昆虫たちも祝福する森のウエディング
 Hundred / INSERT いつかあなたを・・・
-Berserk (2016) / INSERT 遠征
-Love Tyrant / ED 「スキ」を教えてください
-亚尔斯兰战记 / INSERT 告死天使II
-亚尔斯兰战记 / INSERT 天空に舞う鳥よ
-亚尔斯兰战记 / INSERT カイ・ホスロー武勲詩 〜ROCK VERSION〜
-Blade Dance of the Elementalers / OP 共鳴のTrue Force
-O Maidens in Your Savage Season / ED ユメシンデレラ
-Mushoku Tensei: Jobless Reincarnation Season 3 / OP 芽吹の唄
+烙印勇士（2016） / INSERT 遠征
+戀愛暴君 / ED 「スキ」を教えてください
+亞爾斯蘭戰記 / INSERT 告死天使II
+亞爾斯蘭戰記 / INSERT 天空に舞う鳥よ
+亞爾斯蘭戰記 / INSERT カイ・ホスロー武勲詩 〜ROCK VERSION〜
+精靈使的劍舞 / OP 共鳴のTrue Force
+騷亂時節的少女們。 / ED ユメシンデレラ
+無職轉生 第三季 / OP 芽吹の唄
 Nyaruko: Crawling With Love! / ED Sister, Friend，Lover
-Arakawa Under the Bridge / OP Title nante Jibun de Kangaenasaina （タイトルなんて自分で考えなさいな)
-A Sister's All You Need / ED 第六感のミストレス
-A Sister's All You Need / ED イノセント・ラブリー
-Black Rock Shooter / INSERT 僕らのあしあと Pf Ver
-Blue Box / INSERT 渚
-Blue Box / INSERT Blues Drive
-Blue Box / OP あなたの花の色
+荒川爆笑TALK / OP Title nante Jibun de Kangaenasaina （タイトルなんて自分で考えなさいな)
+只要有妹妹就好。 / ED 第六感のミストレス
+只要有妹妹就好。 / ED イノセント・ラブリー
+黑★岩射手 / INSERT 僕らのあしあと Pf Ver
+青之箱 / INSERT 渚
+青之箱 / INSERT Blues Drive
+青之箱 / OP あなたの花の色
 Hensuki: Are you willing to Fall in Love with a Pervert, as long as she's a Cutie? / OP ダイスキ。
-Mysterious Girlfriend X / OP 恋のオーケストラ
-Mysterious Girlfriend X / ED 放課後の約束
+謎之彼女X / OP 恋のオーケストラ
+謎之彼女X / ED 放課後の約束
 The Faraway Paladin / INSERT 春呼びの詩」 / 「三英傑の序詩」 / 「最果ての武勲詩」 / 「竜殺しの英雄の歌
-Kino's Journey / OP All the Way
-Kino's Journey / OP here and there
-Kakushigoto / OP ちいさな日々
+奇諾之旅 -the Beautiful World- / OP All the Way
+奇諾之旅 -the Beautiful World- / OP here and there
+隱瞞之事 / OP ちいさな日々
 輕鬆百合 / OP いぇす！ゆゆゆ☆ゆるゆり♪♪
 凱洛與塔斯黛 / INSERT La ballade
 凱洛與塔斯黛 / INSERT Give Yout The World
 凱洛與塔斯黛 / INSERT Give Yout The World C&T ver.
 凱洛與塔斯黛 / INSERT Crash The Server
 超超超超超喜歡你的100個女朋友 / INSERT Love Love 妄想パレード
-The Qwaser of Stigmata / ED Mimei no Inori
-The Qwaser of Stigmata / ED 未明の祈り
-The Qwaser of Stigmata / INSERT 正義のKISSで勝負して
-The Qwaser of Stigmata / OP 螺旋、或いは聖なる欲望。
+聖痕鍊金士 / ED Mimei no Inori
+聖痕鍊金士 / ED 未明の祈り
+聖痕鍊金士 / INSERT 正義のKISSで勝負して
+聖痕鍊金士 / OP 螺旋、或いは聖なる欲望。
 彼方的阿斯特拉 / INSERT Star of Hope」 / 「アストラ号の冒険
-校园迷糊大王 / OP 海の男はよ
-校园迷糊大王 / ED Onna no Ko Otoko no Ko
-校园迷糊大王 / ED Hatenkou Robo Dojibiron no Teema
-校园迷糊大王 / ED Hatenkou Robo Dojibiron no Tema
-校园迷糊大王 / ED School Rumble 4 Ever
-校园迷糊大王 / INSERT 恋のKimochi
-校园迷糊大王 / INSERT Feel my feeling
-校园迷糊大王 / INSERT 君へ 〜風にのせて〜
-校园迷糊大王 / INSERT 銀河沿線'05
-校园迷糊大王 / INSERT 17's Heart
-校园迷糊大王 / INSERT The super girl has the super heart
-校园迷糊大王 / ED School Rumble Forever
-情热传说 the X / INSERT Journey's End
+校園迷糊大王 / OP 海の男はよ
+校園迷糊大王 / ED Onna no Ko Otoko no Ko
+校園迷糊大王 / ED Hatenkou Robo Dojibiron no Teema
+校園迷糊大王 / ED Hatenkou Robo Dojibiron no Tema
+校園迷糊大王 / ED School Rumble 4 Ever
+校園迷糊大王 / INSERT 恋のKimochi
+校園迷糊大王 / INSERT Feel my feeling
+校園迷糊大王 / INSERT 君へ 〜風にのせて〜
+校園迷糊大王 / INSERT 銀河沿線'05
+校園迷糊大王 / INSERT 17's Heart
+校園迷糊大王 / INSERT The super girl has the super heart
+校園迷糊大王 / ED School Rumble Forever
+熱情傳奇 ZESTIRIA THE X / INSERT Journey's End
 尼爾：自動人形 Ver1.1a / INSERT Weight of the World / English Version
 即使如此世界依然美麗 / INSERT 雨おくりの歌
-The Summer Hikaru Died / INSERT Rêve de ballon
-The Summer Hikaru Died / INSERT ぼくはたい焼き
-KenIchi: The Mightiest Disciple / ED RunOver
-KenIchi: The Mightiest Disciple / ED Catch Your Dream☆
-KenIchi: The Mightiest Disciple / ED 心からのメッセージ
+光死去的夏天 / INSERT Rêve de ballon
+光死去的夏天 / INSERT ぼくはたい焼き
+史上最強弟子兼一 / ED RunOver
+史上最強弟子兼一 / ED Catch Your Dream☆
+史上最強弟子兼一 / ED 心からのメッセージ
 Majikoi: Oh! Samurai Girls / ED 君の真剣をちょうだい
-回转企鹅罐 / ED DEAR FUTURE feat. Yui Horie
-回转企鹅罐 / ED Private Girl
+迴轉企鵝罐 / ED DEAR FUTURE feat. Yui Horie
+迴轉企鵝罐 / ED Private Girl
 My Wife is the Student Council President! / ED 恋×愛＝イクエイション
-Hybrid x Heart Magias Academy Ataraxia / ED ちッ
-Hybrid x Heart Magias Academy Ataraxia / INSERT 夏恋ズッキュンハート☆
+魔裝學園 H×H / ED ちッ
+魔裝學園 H×H / INSERT 夏恋ズッキュンハート☆
